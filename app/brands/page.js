@@ -1,0 +1,1 @@
+import {BrandCards,SectionHeading} from "../components"; export const metadata={title:"Our Brands"}; export default function Brands(){return <main className="section wrap inner"><SectionHeading label="OUR ECOSYSTEM" title="Explore our brands.">Media, komunitas, perdagangan digital, dan teknologi dalam satu ekosistem.</SectionHeading><BrandCards/></main>}
