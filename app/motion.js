@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useState,useRef,useLayoutEffect} from "react";
 import {usePathname} from "next/navigation";
 export function SiteMotion(){const path=usePathname();useEffect(()=>{const main=document.querySelector("main");if(!main)return;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduced)return;
 const hero=main.querySelector(".hero");let stopOrbit=()=>{};
@@ -41,16 +41,48 @@ export function RotatingWords(){const words=["digital culture.","creative commun
 
 export function HeroTypewriter(){
  const first="Where interests become",second="possibilities.";
- const [count,setCount]=useState(first.length+second.length);
- useEffect(()=>{
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  setCount(0);let i=0,timer;
-  const type=()=>{i++;setCount(i);if(i<first.length+second.length)timer=setTimeout(type,i===first.length?180:i<first.length?43:75)};
-  timer=setTimeout(type,240);return()=>clearTimeout(timer);
+ const total=first.length+second.length;
+ const [count,setCount]=useState(total);
+ const [phase,setPhase]=useState("static");
+ const root=useRef(null);
+ useLayoutEffect(()=>{
+  const el=root.current,hero=el?.closest(".hero"),content=el?.closest(".hero-content");
+  if(!hero||!content||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let timer,disposed=false;
+  const measure=()=>{
+   const bounds=hero.getBoundingClientRect();
+   const transform=getComputedStyle(el).transform;
+   const shift=transform==="none"?0:new DOMMatrixReadOnly(transform).m42;
+   const a=el.querySelector(".typewriter-first").getBoundingClientRect();
+   const b=el.querySelector(".typewriter-second").getBoundingClientRect();
+   const center=bounds.top+bounds.height/2;
+   el.style.setProperty("--headline-start",Math.max(0,center-(a.top+a.height/2-shift))+"px");
+   el.style.setProperty("--headline-middle",Math.max(0,center-(b.top+b.height/2-shift))+"px");
+  };
+  measure();
+  const observer=new ResizeObserver(measure);observer.observe(hero);observer.observe(el);
+  document.fonts?.ready.then(()=>{if(!disposed)measure()});
+  content.dataset.headlinePhase="first";
+  setCount(0);setPhase("first");
+  let i=0;
+  const typeFirst=()=>{
+   i++;setCount(i);
+   if(i<first.length){timer=setTimeout(typeFirst,43);return}
+   timer=setTimeout(()=>{
+    content.dataset.headlinePhase="second";setPhase("second");
+    timer=setTimeout(typeSecond,460);
+   },160);
+  };
+  const typeSecond=()=>{
+   i++;setCount(i);
+   if(i<total){timer=setTimeout(typeSecond,75);return}
+   timer=setTimeout(()=>{content.dataset.headlinePhase="final";setPhase("final")},180);
+  };
+  timer=setTimeout(typeFirst,240);
+  return()=>{disposed=true;clearTimeout(timer);observer.disconnect();delete content.dataset.headlinePhase;el.style.removeProperty("--headline-start");el.style.removeProperty("--headline-middle")};
  },[]);
- const firstDone=count>=first.length;
- return <span className="hero-type" aria-label={first+" "+second}>
-  <span className="typewriter typewriter-first"><span className="typewriter-reserve" aria-hidden="true">{first}</span><span className="typewriter-live" aria-hidden="true">{first.slice(0,count)}{!firstDone&&<span className="typewriter-caret"/>}</span></span>
-  <span className="typewriter typewriter-second"><span className="typewriter-reserve" aria-hidden="true">{second}</span><span className="typewriter-live" aria-hidden="true"><em>{second.slice(0,Math.max(0,count-first.length))}</em>{firstDone&&<span className="typewriter-caret"/>}</span></span>
+ return <span ref={root} className="hero-type" data-type-phase={phase} aria-label={first+" "+second}>
+  <span className="typewriter typewriter-first"><span className="typewriter-reserve" aria-hidden="true">{first}</span><span className="typewriter-live" aria-hidden="true">{first.slice(0,count)}{phase==="first"&&<span className="typewriter-caret"/>}</span></span>
+  <span className="typewriter typewriter-second"><span className="typewriter-reserve" aria-hidden="true">{second}</span><span className="typewriter-live" aria-hidden="true"><em>{second.slice(0,Math.max(0,count-first.length))}</em>{(phase==="second"||phase==="final"||phase==="static")&&<span className="typewriter-caret"/>}</span></span>
  </span>
 }

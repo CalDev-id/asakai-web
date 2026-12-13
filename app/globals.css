@@ -197,3 +197,14 @@ body{font-family:Outfit,Arial,sans-serif}
  .mobile-navigation>.pill{justify-self:stretch}
 }
 @keyframes nav-open{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:translateY(0)}}
+
+/* Three-stage headline choreography; transform only, no document reflow. */
+.hero h1 .hero-type{transform:translateY(0);transition:transform .45s cubic-bezier(.22,.8,.28,1)}
+.hero h1 .hero-type[data-type-phase=first]{transform:translateY(var(--headline-start,0px));transition:none}
+.hero h1 .hero-type[data-type-phase=second]{transform:translateY(var(--headline-middle,0px))}
+.hero .hero-content>p,.hero .hero-content>.actions{animation:none}
+.hero .hero-content[data-headline-phase=first]>p,.hero .hero-content[data-headline-phase=second]>p,
+.hero .hero-content[data-headline-phase=first]>.actions,.hero .hero-content[data-headline-phase=second]>.actions{opacity:0;visibility:hidden;pointer-events:none}
+.hero .hero-content[data-headline-phase=final]>p{animation:hero-rise .55s .42s both}
+.hero .hero-content[data-headline-phase=final]>.actions{animation:hero-rise .55s .60s both}
+@media(prefers-reduced-motion:reduce){.hero h1 .hero-type{transform:none!important;transition:none!important}.hero .hero-content>p,.hero .hero-content>.actions{opacity:1!important;visibility:visible!important;animation:none!important;pointer-events:auto}}
