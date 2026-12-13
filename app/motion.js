@@ -14,7 +14,10 @@ if(hero){
   const animate=now=>{
    if(!start)start=now;
    const ms=now-start,w=layer.clientWidth,h=layer.clientHeight,cx=w/2,cy=h/2,mobile=w<681;
-   const spawn=easeOut(clamp(ms/380)),spin=clamp((ms-180)/1900);
+   // Grow the entire ring and each logo together while rotating from frame one.
+   const growth=clamp(ms/1300);
+   const spawn=growth*growth*(3-2*growth);
+   const spin=clamp(ms/2080);
    // One shared start signal for the subtitle, both buttons and brand retreat.
    if(splitStart===null&&content?.dataset.headlinePhase==="final"&&subtitle&&actions){
     if(finalStart===null)finalStart=now;
@@ -36,7 +39,7 @@ if(hero){
    positions.forEach(({el,fx,fy},i)=>{
     const a=firstAngle+i*Math.PI*2/positions.length-(1-spin)*Math.PI*2;
     const x=cx+Math.cos(a)*radius*spawn,y=cy+Math.sin(a)*radius*spawn;
-    const px=x+(fx-x)*split,py=y+(fy-y)*split,scale=.28+.49*spawn+.23*split;
+    const px=x+(fx-x)*split,py=y+(fy-y)*split,scale=.04+.73*spawn+.23*split;
     el.style.transform="translate3d("+(px-fx)+"px,"+(py-fy)+"px,0) scale("+scale+")";
     el.style.opacity=String(clamp(ms/280));
    });
