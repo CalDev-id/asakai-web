@@ -1,0 +1,43 @@
+"use client";
+import Link from "next/link";
+import {usePathname} from "next/navigation";
+import {useEffect,useRef,useState} from "react";
+import {ThemeToggle} from "./theme";
+
+const links=[["/","Home"],["/brands/","Our Brands"],["/about/","About"],["/contact/","Contact"]];
+export default function Header(){
+ const pathname=usePathname();
+ const [open,setOpen]=useState(false);
+ const menuButton=useRef(null);
+ const headerRef=useRef(null);
+ const current=(href)=>href==="/"?pathname==="/":pathname===href.slice(0,-1)||pathname.startsWith(href);
+ useEffect(()=>{setOpen(false)},[pathname]);
+ useEffect(()=>{
+  if(!open)return;
+  function onKey(e){if(e.key==="Escape"){setOpen(false);menuButton.current?.focus()}}
+  function onOutside(e){if(!headerRef.current?.contains(e.target))setOpen(false)}
+  const media=window.matchMedia("(min-width: 761px)");
+  const onResize=()=>{if(media.matches)setOpen(false)};
+  document.addEventListener("keydown",onKey);document.addEventListener("pointerdown",onOutside);media.addEventListener("change",onResize);
+  return()=>{document.removeEventListener("keydown",onKey);document.removeEventListener("pointerdown",onOutside);media.removeEventListener("change",onResize)}
+ },[open]);
+ return <header className="header site-header" ref={headerRef}>
+  <div className="nav wrap">
+   <Link href="/" className="wordmark" aria-label="Asakai home" onClick={()=>setOpen(false)}>asakai<span>.</span></Link>
+   <nav className="desktop-nav" aria-label="Main navigation">
+    {links.map(([href,label])=><Link key={href} href={href} className={"nav-link"+(current(href)?" is-current":"")} aria-current={current(href)?"page":undefined}>{label}</Link>)}
+   </nav>
+   <div className="nav-actions">
+    <ThemeToggle/>
+    <Link className="pill primary nav-cta" href="/contact/">Get in Touch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></Link>
+    <button ref={menuButton} className="mobile-menu-toggle" type="button" aria-label={open?"Close menu":"Open menu"} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(v=>!v)}><span/><span/></button>
+   </div>
+  </div>
+  <div className="mobile-navigation" id="mobile-navigation" hidden={!open}>
+   <nav aria-label="Mobile navigation">
+    {links.map(([href,label])=><Link key={href} href={href} className={"mobile-nav-link"+(current(href)?" is-current":"")} aria-current={current(href)?"page":undefined} onClick={()=>setOpen(false)}>{label}<span aria-hidden="true">↗</span></Link>)}
+   </nav>
+   <Link href="/contact/" className="pill primary" onClick={()=>setOpen(false)}>Get in Touch <span aria-hidden="true">↗</span></Link>
+  </div>
+ </header>
+}
