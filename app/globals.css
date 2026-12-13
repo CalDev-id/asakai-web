@@ -36,3 +36,23 @@
 @keyframes typing-caret{0%,52%{opacity:1}53%,100%{opacity:0}}
 @media(max-width:680px){.hero.orbit-active .orbit-layer{z-index:1}.hero.orbit-active .hero-content{z-index:2}.hero h1 .typewriter{font-size:.96em}.typewriter-caret{width:2px}}
 @media(prefers-reduced-motion:reduce){.typewriter-caret{display:none}}
+
+/* One-shot hero opening: cluster, short spin, retreat, settle. */
+.hero .orbit{animation:none;will-change:auto}
+.hero.orbit-intro .orbit{pointer-events:none;will-change:transform,opacity}
+.hero.orbit-intro .orbit-layer{z-index:3}
+.hero.orbit-settled .orbit-layer{z-index:1}
+.hero.orbit-settled .orbit{transform:none;opacity:1}
+.hero.orbit-settled .orbit:hover{transform:translateY(-3px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.hero h1{animation:none}
+.hero h1 .hero-type{display:grid;justify-items:center;gap:0}
+.hero h1 .typewriter{display:grid;max-width:100%;line-height:1.08}
+.hero h1 .typewriter-first{max-width:100%}
+.typewriter-first .typewriter-reserve,.typewriter-first .typewriter-live{white-space:normal;overflow-wrap:normal;text-align:left}
+.hero h1 .typewriter-live{display:block;align-self:start}
+.typewriter-caret{vertical-align:-.06em;height:.86em}
+.hero p{animation:hero-rise .65s 2.65s both}
+.hero .actions{animation:hero-rise .65s 2.85s both}
+.scroll-cue{animation:cue-bob 1.8s 3.1s infinite}
+@media(max-width:680px){.hero h1 .typewriter-first{font-size:1em}.hero h1 .typewriter-second{font-size:.96em}.hero.orbit-intro .orbit-layer{z-index:3}}
+@media(prefers-reduced-motion:reduce){.hero .orbit{animation:none!important}.typewriter-caret{display:none}}

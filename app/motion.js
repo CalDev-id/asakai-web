@@ -6,35 +6,28 @@ const hero=main.querySelector(".hero");let stopOrbit=()=>{};
 if(hero){
  const layer=hero.querySelector(".orbit-layer"),items=[...hero.querySelectorAll(".orbit")];
  if(layer&&items.length){
-  let frame=0,last=0,elapsed=0,hovered=false,visible=true;
-  const pause=()=>{hovered=true},resume=()=>{hovered=layer.contains(document.activeElement)};
-  const focus=()=>{hovered=true},blur=()=>{requestAnimationFrame(resume)};
-  layer.addEventListener("pointerover",pause);layer.addEventListener("pointerout",resume);layer.addEventListener("focusin",focus);layer.addEventListener("focusout",blur);
-  const view=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting},{threshold:0});view.observe(hero);
+  let frame=0,start=0;
+  const easeOut=t=>1-Math.pow(1-t,3);
+  const clamp=t=>Math.max(0,Math.min(1,t));
+  const finish=()=>{hero.classList.remove("orbit-intro");hero.classList.add("orbit-settled");items.forEach(el=>{el.style.removeProperty("transform");el.style.removeProperty("opacity")})};
   const animate=now=>{
-   const dt=last?Math.min(now-last,50):0;last=now;
-   if(visible&&!hovered)elapsed+=dt;
-   const w=layer.clientWidth,h=layer.clientHeight,mobile=w<681;
-   const launch=Math.min(1,elapsed/850),ease=1-Math.pow(1-launch,3);
+   if(!start)start=now;
+   const ms=now-start,w=layer.clientWidth,h=layer.clientHeight,cx=w/2,cy=h/2,mobile=w<681;
+   const spawn=easeOut(clamp(ms/380)),spin=clamp((ms-180)/1900),split=easeOut(clamp((ms-2080)/950));
+   const rx=Math.min(mobile?105:175,w*.24),ry=Math.min(mobile?100:145,h*.22);
    items.forEach((el,i)=>{
-    const t=elapsed/23000*Math.PI*2+i*Math.PI*2/items.length-Math.PI/2;
-    let x,y;
-    if(mobile){
-     const lane=i<3?0:1,slot=i%3,phase=elapsed/6500*Math.PI*2+slot*Math.PI*2/3;
-     x=w*(.18+slot*.32)+Math.sin(phase)*Math.min(12,w*.026);
-     y=h*(lane===0?.10:.90)+Math.cos(phase)*8;
-    }else{
-     const rx=Math.max(0,w/2-92),ry=Math.max(0,h/2-55),c=Math.cos(t),v=Math.sin(t);
-     x=w/2+Math.sign(c)*Math.pow(Math.abs(c),.72)*rx;
-     y=h/2+Math.sign(v)*Math.pow(Math.abs(v),.72)*ry;
-    }
-    const xx=w/2+(x-w/2)*ease,yy=h/2+(y-h/2)*ease;
-    el.style.transform="translate3d("+xx+"px,"+yy+"px,0) translate(-50%,-50%) scale("+(.55+.45*ease)+")";
-    el.style.opacity=String(Math.min(1,launch*2));
-   });frame=requestAnimationFrame(animate);
+    const fx=el.offsetLeft+el.offsetWidth/2,fy=el.offsetTop+el.offsetHeight/2;
+    const endAngle=Math.atan2((fy-cy)/ry,(fx-cx)/rx);
+    const a=endAngle-(1-spin)*Math.PI*1.65;
+    const x=cx+Math.cos(a)*rx*spawn,y=cy+Math.sin(a)*ry*spawn;
+    const px=x+(fx-x)*split,py=y+(fy-y)*split,scale=.28+.49*spawn+.23*split;
+    el.style.transform="translate3d("+(px-fx)+"px,"+(py-fy)+"px,0) scale("+scale+")";
+    el.style.opacity=String(clamp((ms-i*28)/280));
+   });
+   if(ms<3030){frame=requestAnimationFrame(animate)}else{finish()}
   };
-  hero.classList.add("orbit-active");frame=requestAnimationFrame(animate);
-  stopOrbit=()=>{cancelAnimationFrame(frame);view.disconnect();layer.removeEventListener("pointerover",pause);layer.removeEventListener("pointerout",resume);layer.removeEventListener("focusin",focus);layer.removeEventListener("focusout",blur);hero.classList.remove("orbit-active");items.forEach(el=>{el.style.removeProperty("transform");el.style.removeProperty("opacity")})};
+  hero.classList.add("orbit-intro");items.forEach(el=>{el.style.opacity="0"});frame=requestAnimationFrame(animate);
+  stopOrbit=()=>{cancelAnimationFrame(frame);finish();hero.classList.remove("orbit-settled")};
  }
 }
 const selectors=".section-heading,.pillar,.brand-strip a,.facts>div,.feature-grid>div,.values article,.timeline article,.about-marks a,.contact-card,.inquiry,.closing>.pill,.marquee-section";
@@ -44,13 +37,17 @@ const timeline=main.querySelector(".timeline");const update=()=>{raf=0;if(timeli
 export function RotatingWords(){const words=["digital culture.","creative communities.","new possibilities."];const [index,setIndex]=useState(0);useEffect(()=>{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const id=setInterval(()=>setIndex(i=>(i+1)%words.length),3200);return()=>clearInterval(id)},[]);return <span className="rotating-wrap" aria-label="digital culture, creative communities, new possibilities"><em key={index} aria-hidden="true" className="rotating-word">{words[index]}</em></span>}
 
 export function HeroTypewriter(){
- const full="possibilities.";
- const [typed,setTyped]=useState(full);
+ const first="Where interests become",second="possibilities.";
+ const [count,setCount]=useState(first.length+second.length);
  useEffect(()=>{
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  setTyped("");let i=0;let timer;
-  const type=()=>{i++;setTyped(full.slice(0,i));if(i<full.length)timer=setTimeout(type,i===full.length-1?140:95)};
-  timer=setTimeout(type,650);return()=>clearTimeout(timer);
+  setCount(0);let i=0,timer;
+  const type=()=>{i++;setCount(i);if(i<first.length+second.length)timer=setTimeout(type,i===first.length?180:i<first.length?43:75)};
+  timer=setTimeout(type,240);return()=>clearTimeout(timer);
  },[]);
- return <span className="typewriter" aria-label={full}><span className="typewriter-reserve" aria-hidden="true">{full}</span><span className="typewriter-live" aria-hidden="true"><em>{typed}</em><span className="typewriter-caret"/></span></span>
+ const firstDone=count>=first.length;
+ return <span className="hero-type" aria-label={first+" "+second}>
+  <span className="typewriter typewriter-first"><span className="typewriter-reserve" aria-hidden="true">{first}</span><span className="typewriter-live" aria-hidden="true">{first.slice(0,count)}{!firstDone&&<span className="typewriter-caret"/>}</span></span>
+  <span className="typewriter typewriter-second"><span className="typewriter-reserve" aria-hidden="true">{second}</span><span className="typewriter-live" aria-hidden="true"><em>{second.slice(0,Math.max(0,count-first.length))}</em>{firstDone&&<span className="typewriter-caret"/>}</span></span>
+ </span>
 }
