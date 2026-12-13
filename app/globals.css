@@ -24,7 +24,7 @@
 
 /* Hero orbital movement and actual character-by-character typing. */
 .hero.orbit-active .orbit{left:0;top:0;right:auto;bottom:auto;animation:none;will-change:transform,opacity}
-.hero.orbit-active .orbit-layer{z-index:3}
+.hero.orbit-active .orbit-layer{z-index:1}
 .hero.orbit-active .hero-content{z-index:2}
 .hero h1 .typewriter{display:inline-grid;position:relative;vertical-align:bottom;max-width:100%;line-height:1.12}
 .typewriter-reserve,.typewriter-live{grid-area:1/1;text-align:left;white-space:nowrap}
@@ -40,7 +40,7 @@
 /* One-shot hero opening: cluster, short spin, retreat, settle. */
 .hero .orbit{animation:none;will-change:auto}
 .hero.orbit-intro .orbit{pointer-events:none;will-change:transform,opacity}
-.hero.orbit-intro .orbit-layer{z-index:3}
+.hero.orbit-intro .orbit-layer{z-index:1}
 .hero.orbit-settled .orbit-layer{z-index:1}
 .hero.orbit-settled .orbit{transform:none;opacity:1}
 .hero.orbit-settled .orbit:hover{transform:translateY(-3px);transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -54,5 +54,13 @@
 .hero p{animation:hero-rise .65s 2.65s both}
 .hero .actions{animation:hero-rise .65s 2.85s both}
 .scroll-cue{animation:cue-bob 1.8s 3.1s infinite}
-@media(max-width:680px){.hero h1 .typewriter-first{font-size:1em}.hero h1 .typewriter-second{font-size:.96em}.hero.orbit-intro .orbit-layer{z-index:3}}
+@media(max-width:680px){.hero h1 .typewriter-first{font-size:1em}.hero h1 .typewriter-second{font-size:.96em}.hero.orbit-intro .orbit-layer{z-index:1}}
 @media(prefers-reduced-motion:reduce){.hero .orbit{animation:none!important}.typewriter-caret{display:none}}
+
+/* Keep the brand intro behind the headline for the entire sequence. */
+.hero .orbit-layer,.hero.orbit-intro .orbit-layer,.hero.orbit-settled .orbit-layer{z-index:1}
+.hero .hero-content{position:relative;z-index:4}
+.hero .scroll-cue{z-index:5}
+/* Both typing lines grow from the visual center, as in the reference. */
+.hero h1 .typewriter-live{justify-self:stretch;text-align:center}
+.hero h1 .typewriter-reserve{text-align:center}
