@@ -32,14 +32,19 @@ if(hero){
    const split=splitStart===null?0:easeOut(clamp((now-splitStart)/950));
    // One true circle with equally spaced brand positions.
    // Sort by final bearing so the retreat doesn't make adjacent paths cross.
-   const radius=Math.min(mobile?112:155,w*.30,h*.24);
+   // Reference proportions: a wide ring around the headline, not a tight cluster.
+   const headlineWidth=content?.querySelector(".typewriter-first")?.offsetWidth||w*.65;
+   const radius=mobile?Math.min(132,w*.34,h*.26):Math.min(280,w*.30,h*.36,Math.max(215,headlineWidth*.27));
+   const orbitSize=mobile?Math.min(60,radius*.46):Math.min(104,radius*.42);
    const positions=items.map(el=>({el,fx:el.offsetLeft+el.offsetWidth/2,fy:el.offsetTop+el.offsetHeight/2}));
    positions.sort((a,b)=>Math.atan2(a.fy-cy,a.fx-cx)-Math.atan2(b.fy-cy,b.fx-cx));
-   const firstAngle=Math.atan2(positions[0].fy-cy,positions[0].fx-cx);
+   const step=Math.PI*2/positions.length;
+   const firstAngle=Math.round(Math.atan2(positions[0].fy-cy,positions[0].fx-cx)/step)*step;
    positions.forEach(({el,fx,fy},i)=>{
     const a=firstAngle+i*Math.PI*2/positions.length-(1-spin)*Math.PI*2;
     const x=cx+Math.cos(a)*radius*spawn,y=cy+Math.sin(a)*radius*spawn;
-    const px=x+(fx-x)*split,py=y+(fy-y)*split,scale=.04+.73*spawn+.23*split;
+    const orbitScale=orbitSize/el.offsetWidth;
+    const px=x+(fx-x)*split,py=y+(fy-y)*split,scale=.04+(orbitScale-.04)*spawn+(1-orbitScale)*split;
     el.style.transform="translate3d("+(px-fx)+"px,"+(py-fy)+"px,0) scale("+scale+")";
     el.style.opacity=String(clamp(ms/280));
    });
