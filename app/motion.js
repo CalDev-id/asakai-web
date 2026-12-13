@@ -6,15 +6,22 @@ const hero=main.querySelector(".hero");let stopOrbit=()=>{};
 if(hero){
  const layer=hero.querySelector(".orbit-layer"),items=[...hero.querySelectorAll(".orbit")];
  if(layer&&items.length){
-  let frame=0,start=0;
+  let frame=0,start=0,splitStart=null;
+  const content=hero.querySelector(".hero-content"),subtitle=content?.querySelector(":scope > p"),actions=content?.querySelector(":scope > .actions");
   const easeOut=t=>1-Math.pow(1-t,3);
   const clamp=t=>Math.max(0,Math.min(1,t));
   const finish=()=>{hero.classList.remove("orbit-intro");hero.classList.add("orbit-settled");items.forEach(el=>{el.style.removeProperty("transform");el.style.removeProperty("opacity")})};
   const animate=now=>{
    if(!start)start=now;
    const ms=now-start,w=layer.clientWidth,h=layer.clientHeight,cx=w/2,cy=h/2,mobile=w<681;
-   const spawn=easeOut(clamp(ms/380)),spin=clamp((ms-180)/1900),split=easeOut(clamp((ms-2080)/950));
-   // One true circle, six equally spaced positions (60 degrees apart).
+   const spawn=easeOut(clamp(ms/380)),spin=clamp((ms-180)/1900);
+   // Stay in the circle until both subtitle and CTA reveal actually begin.
+   if(splitStart===null&&content?.dataset.headlinePhase==="final"&&subtitle&&actions){
+    const sub=getComputedStyle(subtitle),cta=getComputedStyle(actions);
+    if(sub.visibility==="visible"&&cta.visibility==="visible"&&Number(sub.opacity)>0.015&&Number(cta.opacity)>0.015)splitStart=now;
+   }
+   const split=splitStart===null?0:easeOut(clamp((now-splitStart)/950));
+   // One true circle with equally spaced brand positions.
    // Sort by final bearing so the retreat doesn't make adjacent paths cross.
    const radius=Math.min(mobile?112:155,w*.30,h*.24);
    const positions=items.map(el=>({el,fx:el.offsetLeft+el.offsetWidth/2,fy:el.offsetTop+el.offsetHeight/2}));
@@ -27,7 +34,7 @@ if(hero){
     el.style.transform="translate3d("+(px-fx)+"px,"+(py-fy)+"px,0) scale("+scale+")";
     el.style.opacity=String(clamp(ms/280));
    });
-   if(ms<3030){frame=requestAnimationFrame(animate)}else{finish()}
+   if(split<1){frame=requestAnimationFrame(animate)}else{finish()}
   };
   hero.classList.add("orbit-intro");items.forEach(el=>{el.style.opacity="0"});frame=requestAnimationFrame(animate);
   stopOrbit=()=>{cancelAnimationFrame(frame);finish();hero.classList.remove("orbit-settled")};
