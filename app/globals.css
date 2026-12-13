@@ -130,10 +130,7 @@
 
 /* Typography and color refinement: compact headline, brighter solid accent. */
 @font-face{font-family:Outfit;src:url('/fonts/outfit-latin.woff2') format('woff2');font-style:normal;font-weight:300 900;font-display:swap}
-:root{--accent:#38bdf8;--accent2:#38bdf8;--button:#38bdf8;--buttonText:#081524;--grid:rgba(148,163,184,.105)}
-:root[data-theme=light]{--bg:#fff;--ink:#11192b;--muted:#526174;--accent:#0089df;--accent2:#0089df;--button:#0079c8;--buttonText:#fff;--grid:rgba(100,116,139,.105);--hero-bg:#f8fafc}
 body{font-family:Outfit,Arial,sans-serif}
-.hero{background-color:var(--hero-bg,var(--bg))}
 .hero-content{width:min(1180px,82%)}
 .hero h1{font-weight:900;font-size:clamp(44px,5.1vw,88px);letter-spacing:-.038em;line-height:1.06;margin:0 0 24px}
 .hero h1 .hero-type{display:flex;flex-direction:column;align-items:center;gap:0}
@@ -141,10 +138,8 @@ body{font-family:Outfit,Arial,sans-serif}
 .hero h1 .typewriter-first .typewriter-reserve,.hero h1 .typewriter-first .typewriter-live{white-space:nowrap}
 .hero h1 .typewriter-second{margin-top:-.045em}
 .hero h1 .typewriter-reserve,.hero h1 .typewriter-live{line-height:inherit}
-.hero h1 .typewriter em{background:none;color:var(--accent);-webkit-text-fill-color:currentColor}
 .hero p{font-size:18px;line-height:1.65;max-width:590px}
 .hero .actions{margin-top:29px}
-.hero .secondary{background:var(--bg)}
 .orbit-layer{max-width:none}
 @media(min-width:1501px){
  .hero .orbit-0{left:10%;top:12%}
