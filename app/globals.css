@@ -118,3 +118,12 @@
 .brand-mark,.hero .orbit{border:0}
 .brand-mark:has(img),.hero .orbit-image,.hero .orbit-image .brand-mark{background:transparent;padding:0;overflow:hidden;border:0}
 .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:50%}
+
+/* Reference-style soft floating logo shadows, without rings or borders. */
+:root{--logo-shadow:0 5px 13px rgba(0,0,0,.44),0 2px 5px rgba(0,0,0,.28),0 0 13px rgba(148,163,184,.16)}
+:root[data-theme=light]{--logo-shadow:0 5px 13px rgba(30,41,59,.13),0 1px 5px rgba(30,41,59,.09)}
+.hero .orbit,:root[data-theme=light] .hero .orbit,
+.brand-mark,:root[data-theme=light] .brand-mark,
+.brand-strip .brand-mark,.brand-card .brand-mark,.about-marks .brand-mark,.marquee-group .brand-mark{box-shadow:var(--logo-shadow)}
+.hero .orbit .brand-mark,:root[data-theme=light] .hero .orbit .brand-mark{box-shadow:none}
+.hero .orbit:hover,.hero.orbit-settled .orbit:hover{box-shadow:var(--logo-shadow)}
