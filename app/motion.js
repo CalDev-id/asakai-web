@@ -14,15 +14,18 @@ if(hero){
    if(!start)start=now;
    const ms=now-start,w=layer.clientWidth,h=layer.clientHeight,cx=w/2,cy=h/2,mobile=w<681;
    const spawn=easeOut(clamp(ms/380)),spin=clamp((ms-180)/1900),split=easeOut(clamp((ms-2080)/950));
-   const rx=Math.min(mobile?105:175,w*.24),ry=Math.min(mobile?100:145,h*.22);
-   items.forEach((el,i)=>{
-    const fx=el.offsetLeft+el.offsetWidth/2,fy=el.offsetTop+el.offsetHeight/2;
-    const endAngle=Math.atan2((fy-cy)/ry,(fx-cx)/rx);
-    const a=endAngle-(1-spin)*Math.PI*1.65;
-    const x=cx+Math.cos(a)*rx*spawn,y=cy+Math.sin(a)*ry*spawn;
+   // One true circle, six equally spaced positions (60 degrees apart).
+   // Sort by final bearing so the retreat doesn't make adjacent paths cross.
+   const radius=Math.min(mobile?112:155,w*.30,h*.24);
+   const positions=items.map(el=>({el,fx:el.offsetLeft+el.offsetWidth/2,fy:el.offsetTop+el.offsetHeight/2}));
+   positions.sort((a,b)=>Math.atan2(a.fy-cy,a.fx-cx)-Math.atan2(b.fy-cy,b.fx-cx));
+   const firstAngle=Math.atan2(positions[0].fy-cy,positions[0].fx-cx);
+   positions.forEach(({el,fx,fy},i)=>{
+    const a=firstAngle+i*Math.PI*2/positions.length-(1-spin)*Math.PI*2;
+    const x=cx+Math.cos(a)*radius*spawn,y=cy+Math.sin(a)*radius*spawn;
     const px=x+(fx-x)*split,py=y+(fy-y)*split,scale=.28+.49*spawn+.23*split;
     el.style.transform="translate3d("+(px-fx)+"px,"+(py-fy)+"px,0) scale("+scale+")";
-    el.style.opacity=String(clamp((ms-i*28)/280));
+    el.style.opacity=String(clamp(ms/280));
    });
    if(ms<3030){frame=requestAnimationFrame(animate)}else{finish()}
   };
