@@ -112,3 +112,9 @@
 .hero .orbit-image>span:last-child{display:none}
 @media(max-width:1000px){.hero .orbit-6,.hero .orbit-7{left:calc(50% - 37px)}}
 @media(max-width:680px){.hero h1 .typewriter{line-height:.91}.hero h1 .typewriter-second{margin-top:-.12em}.hero .orbit-6,.hero .orbit-7{left:calc(50% - 30px)}.hero .orbit-6{top:8%}.hero .orbit-7{bottom:15%}}
+
+
+/* Keep circular artwork edge-to-edge, without a white outline. */
+.brand-mark,.hero .orbit{border:0}
+.brand-mark:has(img),.hero .orbit-image,.hero .orbit-image .brand-mark{background:transparent;padding:0;overflow:hidden;border:0}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border:0;border-radius:50%}
