@@ -17,7 +17,8 @@ export const brands = [
     "color": "#111827",
     "desc": "Komunitas dan konten anime, meme, gaming, serta kultur digital.",
     "status": "Media sosial",
-    "domain": null
+    "domain": null,
+    "image": "/brands/websekai.webp"
   },
   {
     "slug": "merch",
@@ -58,5 +59,27 @@ export const brands = [
     "desc": "Pengalaman percakapan interaktif dengan karakter AI.",
     "status": "Direncanakan",
     "domain": "waifu.asakai.id"
+  },
+  {
+    "slug": "shitpostsuki",
+    "name": "Shitpostsuki",
+    "mark": "S",
+    "category": "Media & Community",
+    "color": "#a7798d",
+    "desc": "Konten meme dan humor komunitas anime.",
+    "status": "Media sosial",
+    "domain": null,
+    "image": "/brands/shitpostsuki.webp"
+  },
+  {
+    "slug": "wibusekai",
+    "name": "Wibusekai",
+    "mark": "W",
+    "category": "Media & Community",
+    "color": "#bc424b",
+    "desc": "Konten anime dan budaya pop Jepang untuk komunitas wibu.",
+    "status": "Media sosial",
+    "domain": null,
+    "image": "/brands/wibusekai.webp"
   }
 ];

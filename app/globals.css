@@ -98,3 +98,17 @@
 .hero h1 .typewriter{position:relative}
 .hero h1 .typewriter-live{position:absolute;inset:0;display:block;width:100%;text-align:center;pointer-events:none}
 .hero h1 .typewriter-reserve{display:block}
+
+/* Eight-brand hero, close-set headline and soft badge shadows. */
+.hero h1 .typewriter{line-height:.86}
+.hero h1 .typewriter-second{margin-top:-.15em}
+.hero .orbit,.brand-strip .brand-mark,.brand-card .brand-mark,.about-marks .brand-mark,.marquee-group .brand-mark{box-shadow:0 5px 15px #00000024,0 2px 5px #00000018}
+:root[data-theme=light] .hero .orbit,:root[data-theme=light] .brand-mark{box-shadow:0 5px 15px #16253a12,0 2px 5px #16253a0a}
+.hero .orbit .brand-mark{box-shadow:none}
+.hero .orbit-6{left:calc(50% - 43px);top:7%;right:auto;bottom:auto}
+.hero .orbit-7{left:calc(50% - 43px);bottom:12%;top:auto;right:auto}
+.hero .orbit-image{padding:0;overflow:hidden}
+.hero .orbit-image .brand-mark{width:100%;height:100%;border-radius:50%;flex-shrink:0;padding:0}
+.hero .orbit-image>span:last-child{display:none}
+@media(max-width:1000px){.hero .orbit-6,.hero .orbit-7{left:calc(50% - 37px)}}
+@media(max-width:680px){.hero h1 .typewriter{line-height:.91}.hero h1 .typewriter-second{margin-top:-.12em}.hero .orbit-6,.hero .orbit-7{left:calc(50% - 30px)}.hero .orbit-6{top:8%}.hero .orbit-7{bottom:15%}}
