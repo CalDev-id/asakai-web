@@ -75,10 +75,8 @@ export function HeroTypewriter(){
   const typeFirst=()=>{
    i++;setCount(i);
    if(i<first.length){timer=setTimeout(typeFirst,43);return}
-   timer=setTimeout(()=>{
-    content.dataset.headlinePhase="second";setPhase("second");
-    timer=setTimeout(typeSecond,460);
-   },160);
+   content.dataset.headlinePhase="second";setPhase("second");
+   timer=setTimeout(typeSecond,43);
   };
   const typeSecond=()=>{
    i++;setCount(i);
