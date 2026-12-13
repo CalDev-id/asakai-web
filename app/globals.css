@@ -205,6 +205,6 @@ body{font-family:Outfit,Arial,sans-serif}
 .hero .hero-content>p,.hero .hero-content>.actions{animation:none}
 .hero .hero-content[data-headline-phase=first]>p,.hero .hero-content[data-headline-phase=second]>p,
 .hero .hero-content[data-headline-phase=first]>.actions,.hero .hero-content[data-headline-phase=second]>.actions{opacity:0;visibility:hidden;pointer-events:none}
-.hero .hero-content[data-headline-phase=final]>p{animation:hero-rise .55s .42s both}
-.hero .hero-content[data-headline-phase=final]>.actions{animation:hero-rise .55s .60s both}
+.hero .hero-content[data-headline-phase=final]:not([data-hero-reveal=true])>p,.hero .hero-content[data-headline-phase=final]:not([data-hero-reveal=true])>.actions{opacity:0;visibility:hidden;pointer-events:none}
+.hero .hero-content[data-headline-phase=final][data-hero-reveal=true]>p,.hero .hero-content[data-headline-phase=final][data-hero-reveal=true]>.actions{animation:hero-rise .55s 0s both}
 @media(prefers-reduced-motion:reduce){.hero h1 .hero-type{transform:none!important;transition:none!important}.hero .hero-content>p,.hero .hero-content>.actions{opacity:1!important;visibility:visible!important;animation:none!important;pointer-events:auto}}

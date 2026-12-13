@@ -6,7 +6,7 @@ const hero=main.querySelector(".hero");let stopOrbit=()=>{};
 if(hero){
  const layer=hero.querySelector(".orbit-layer"),items=[...hero.querySelectorAll(".orbit")];
  if(layer&&items.length){
-  let frame=0,start=0,splitStart=null;
+  let frame=0,start=0,splitStart=null,finalStart=null;
   const content=hero.querySelector(".hero-content"),subtitle=content?.querySelector(":scope > p"),actions=content?.querySelector(":scope > .actions");
   const easeOut=t=>1-Math.pow(1-t,3);
   const clamp=t=>Math.max(0,Math.min(1,t));
@@ -15,10 +15,16 @@ if(hero){
    if(!start)start=now;
    const ms=now-start,w=layer.clientWidth,h=layer.clientHeight,cx=w/2,cy=h/2,mobile=w<681;
    const spawn=easeOut(clamp(ms/380)),spin=clamp((ms-180)/1900);
-   // Stay in the circle until both subtitle and CTA reveal actually begin.
+   // One shared start signal for the subtitle, both buttons and brand retreat.
    if(splitStart===null&&content?.dataset.headlinePhase==="final"&&subtitle&&actions){
-    const sub=getComputedStyle(subtitle),cta=getComputedStyle(actions);
-    if(sub.visibility==="visible"&&cta.visibility==="visible"&&Number(sub.opacity)>0.015&&Number(cta.opacity)>0.015)splitStart=now;
+    if(finalStart===null)finalStart=now;
+    const headline=content.querySelector(".hero-type");
+    const matrix=headline?getComputedStyle(headline).transform:"none";
+    const shift=matrix==="none"?0:new DOMMatrixReadOnly(matrix).m42;
+    if(Math.abs(shift)<.5||now-finalStart>=500){
+     splitStart=now;
+     content.dataset.heroReveal="true";
+    }
    }
    const split=splitStart===null?0:easeOut(clamp((now-splitStart)/950));
    // One true circle with equally spaced brand positions.
@@ -37,7 +43,7 @@ if(hero){
    if(split<1){frame=requestAnimationFrame(animate)}else{finish()}
   };
   hero.classList.add("orbit-intro");items.forEach(el=>{el.style.opacity="0"});frame=requestAnimationFrame(animate);
-  stopOrbit=()=>{cancelAnimationFrame(frame);finish();hero.classList.remove("orbit-settled")};
+  stopOrbit=()=>{cancelAnimationFrame(frame);finish();hero.classList.remove("orbit-settled");if(content)delete content.dataset.heroReveal};
  }
 }
 const selectors=".section-heading,.pillar,.brand-strip a,.facts>div,.feature-grid>div,.values article,.timeline article,.about-marks a,.contact-card,.inquiry,.closing>.pill,.marquee-section";
