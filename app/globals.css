@@ -64,3 +64,16 @@
 /* Both typing lines grow from the visual center, as in the reference. */
 .hero h1 .typewriter-live{justify-self:stretch;text-align:center}
 .hero h1 .typewriter-reserve{text-align:center}
+
+/* Hero typography and circular brand badges. */
+.hero h1 .hero-type{row-gap:0}
+.hero h1 .typewriter{line-height:.96}
+.hero h1 .typewriter-second{margin-top:-.055em}
+.hero h1 .typewriter-reserve,.hero h1 .typewriter-live{line-height:inherit}
+.brand-mark{border-radius:50%}
+.hero .orbit{width:86px;height:86px;aspect-ratio:1;box-sizing:border-box;border-radius:50%;padding:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;text-align:center;box-shadow:var(--shadow)}
+.hero .orbit .brand-mark{width:36px;height:36px;flex-shrink:0;border-radius:50%;font-size:19px;background:transparent;border:0}
+.hero .orbit>span:last-child{font-size:9px;line-height:1.12;font-weight:800;max-width:68px;overflow-wrap:normal}
+.marquee-group .brand-mark{border-radius:50%}
+@media(max-width:1000px){.hero .orbit{width:74px;height:74px;padding:6px;gap:3px}.hero .orbit .brand-mark{width:30px;height:30px;font-size:16px}.hero .orbit>span:last-child{font-size:8px;max-width:60px}}
+@media(max-width:680px){.hero h1 .typewriter{line-height:.98}.hero h1 .typewriter-second{margin-top:-.035em}.hero .orbit{width:60px;height:60px;padding:4px;gap:2px}.hero .orbit .brand-mark{width:26px;height:26px;font-size:14px}.hero .orbit>span:last-child{font-size:7px;max-width:50px}}
