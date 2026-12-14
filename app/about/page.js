@@ -5,49 +5,37 @@ import {brands} from "../data";
 
 export const metadata={title:"About",description:"Discover Asakai, an ecosystem connecting anime, digital communities, commerce, and technology."};
 const values=[
- ["Community first","Build around the people who share our interests."],
- ["Creative culture","Celebrate creativity and the stories that inspire us."],
- ["Digital innovation","Make technology useful, accessible, and meaningful."],
- ["Grow together","Create opportunities through collaboration."]
+ ["01","Community first","Build around the people who share our interests."],
+ ["02","Creative culture","Celebrate creativity and the stories that inspire us."],
+ ["03","Digital innovation","Make technology useful, accessible, and meaningful."],
+ ["04","Grow together","Create opportunities through collaboration."]
 ];
 const stages=[
- {label:"ESTABLISHED COMMUNITY",desc:"Anime-focused social media and community content.",slugs:["websekai","shitpostsuki","wibusekai"]},
- {label:"IN DEVELOPMENT",desc:"Editorial media and Discord automation tools.",slugs:["media","disbot"]},
- {label:"PLANNED",desc:"Expanding into merchandise, digital commerce, and AI interaction.",slugs:["merch","topup","waifu"]}
+ {label:"ESTABLISHED COMMUNITY",name:"Websekai",desc:"Anime-focused social media and community content."},
+ {label:"IN DEVELOPMENT",name:"Asakai Media & Disbot",desc:"Editorial media and Discord automation tools."},
+ {label:"PLANNED",name:"Merch, Top Up & Waifu Chat",desc:"Expanding into merchandise, digital commerce, and AI interaction."}
 ];
 export default function About(){return <main className="about-page">
  <section className="about-intro">
   <div className="wrap"><div className="eyebrow"><T>OUR STORY</T></div><h1><T>Built for</T> <em><T>digital culture.</T></em></h1><p><T id="Asakai adalah ekosistem digital yang menghubungkan komunitas anime, media, produk kreatif, dan teknologi untuk membuka peluang baru bagi generasi digital.">Asakai is a digital ecosystem connecting anime communities, media, creative products, and technology to unlock new possibilities for the digital generation.</T></p></div>
  </section>
- <section className="about-mission-band">
-  <div className="wrap about-mission-layout">
+ <section className="feature-band about-mission-band">
+  <div className="wrap feature-grid about-mission-layout">
    <div className="about-mission-copy">
     <div className="eyebrow"><T>OUR MISSION</T></div>
     <h2><T id="Menciptakan ruang untuk">Creating spaces for</T> <em><T id="minat yang menyatukan kita.">the things we love.</T></em></h2>
-    <p><T id="Kami percaya bahwa minat yang sama dapat mempertemukan orang dan membuka peluang baru. Berawal dari komunitas anime dan budaya digital, Asakai membangun ruang untuk menemukan, berbagi, dan merayakan hal yang kita cintai.">We believe shared interests bring people together and open up new possibilities. Rooted in anime communities and digital culture, Asakai builds spaces to discover, share, and celebrate the things we love.</T></p>
-    <p><T id="Melalui delapan brand dan inisiatif, kami menghubungkan media, produk kreatif, dan teknologi dalam satu ekosistem. Setiap brand memiliki identitas sendiri, dengan tujuan bersama untuk menciptakan pengalaman digital yang lebih bermakna.">Through eight brands and initiatives, we connect media, creative products, and technology in one ecosystem. Each brand has its own identity, united by a shared purpose: creating more meaningful digital experiences.</T></p>
-    <div className="about-mission-numbers"><div><strong>85K+</strong><span><T>Total Followers</T></span></div><div><strong>{brands.length}</strong><span><T>Brands & Initiatives</T></span></div></div>
+    <p><T id="Kami membangun brand yang mencerminkan minat komunitas digital, mulai dari anime dan produk kreatif hingga berbagai alat yang membuat pengalaman online menjadi lebih baik.">We build brands that reflect the interests of digital communities, from anime and creative products to tools that make online experiences better.</T></p>
    </div>
-   <div className="about-collage" aria-label="Asakai brands">
-    <svg className="about-collage-lines" viewBox="0 0 500 440" fill="none" aria-hidden="true"><circle cx="335" cy="123" r="117"/><circle cx="145" cy="246" r="96"/><circle cx="345" cy="343" r="80"/><path d="M95 66 335 123 455 224 345 343 215 396 60 374 145 246 95 66M145 246 335 123M145 246 345 343"/></svg>
-    {[
-     ["websekai",67,28,39],["shitpostsuki",29,56,32],["wibusekai",69,78,26],
-     ["media",19,15,16],["merch",43,12,13],["disbot",91,51,13],["topup",12,85,14],["waifu",43,90,13]
-    ].map(([slug,x,y,size])=>{const b=brands.find(item=>item.slug===slug);return <Link key={slug} href={"/brands/"+slug+"/"} className={"about-collage-brand"+(b.image?" has-art":"")} style={{"--x":x+"%","--y":y+"%","--size":size+"%"}} aria-label={b.name}><BrandMark brand={b}/></Link>})}
-   </div>
+   <div className="about-marks" aria-label="Asakai brands">{brands.map(brand=><Link href={"/brands/"+brand.slug+"/"} key={brand.slug}><BrandMark brand={brand}/><small>{brand.name}</small></Link>)}</div>
   </div>
  </section>
- <section className="wrap about-vision">
-  <div className="eyebrow"><T id="VISI KAMI">OUR VISION</T></div><h2><T id="Ekosistem penuh">An ecosystem of</T> <em><T id="peluang baru.">possibilities.</T></em></h2>
-  <p><T id="Menjadi ekosistem digital yang menghubungkan komunitas, kreativitas, dan teknologi untuk membuka peluang baru bagi generasi digital.">To become a digital ecosystem that connects communities, creativity, and technology to unlock new opportunities for the digital generation.</T></p>
+ <section className="section wrap about-original-values">
+  <div className="section-heading"><div className="eyebrow"><T>OUR VALUES</T></div><h2><T>What drives</T> <em>Asakai.</em></h2></div>
+  <div className="values about-original-values-grid">{values.map(([number,title,desc])=><article key={number}><span>{number}</span><h3><T>{title}</T></h3><p><T>{desc}</T></p></article>)}</div>
  </section>
- <section className="wrap about-values">
-  <div className="eyebrow"><T>OUR VALUES</T></div><h2><T>What drives</T> <em>Asakai.</em></h2>
-  <div className="about-values-grid">{values.map(([title,desc])=><article key={title}><span className="about-value-mark" aria-hidden="true"/><h3><T>{title}</T></h3><p><T>{desc}</T></p></article>)}</div>
- </section>
- <section className="wrap about-direction">
-  <div className="eyebrow"><T>OUR DIRECTION</T></div><h2><T>Building</T> <em><T>the ecosystem.</T></em></h2><p><T>A look at our current initiatives and what we are working towards.</T></p>
-  <div className="timeline about-timeline">{stages.map(stage=>{const stageBrands=stage.slugs.map(slug=>brands.find(brand=>brand.slug===slug)).filter(Boolean);return <article key={stage.label}><small><T>{stage.label}</T></small><h3>{stageBrands.map(brand=>brand.name).join(" · ")}</h3><p><T>{stage.desc}</T></p><div className="about-timeline-brands">{stageBrands.map(brand=><Link href={"/brands/"+brand.slug+"/"} key={brand.slug}><BrandMark brand={brand}/><span>{brand.name}</span></Link>)}</div></article>})}</div>
+ <section className="section wrap journey about-original-direction">
+  <div className="section-heading"><div className="eyebrow"><T>OUR DIRECTION</T></div><h2><T>Building</T> <em><T>the ecosystem.</T></em></h2><p><T>A look at our current initiatives and what we are working towards.</T></p></div>
+  <div className="timeline about-original-timeline">{stages.map(stage=><article key={stage.label}><small><T>{stage.label}</T></small><h3><T>{stage.name}</T></h3><p><T>{stage.desc}</T></p></article>)}</div>
  </section>
  <section className="about-closing"><div className="wrap"><div><div className="eyebrow"><T>WORK WITH US</T></div><h2><T>Let's create</T> <em><T>together.</T></em></h2><p><T>Explore opportunities for collaboration and discover what we are building.</T></p></div><Link className="pill primary" href="/contact/"><T>Get in Touch</T> ↗</Link></div></section>
  </main>}
