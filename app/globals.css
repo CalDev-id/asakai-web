@@ -504,3 +504,9 @@ body{font-family:Outfit,Arial,sans-serif}
  .about-page .about-timeline-brands a{font-size:10px;padding-right:8px}
  .about-page .about-timeline-brands .brand-mark{width:27px;height:27px;min-width:27px}
 }
+
+
+/* Four dated milestones: place the fourth event on the fourth timeline row. */
+.about-page .about-timeline article:nth-child(4){grid-column:2;grid-row:4}
+.about-page .about-timeline .about-timeline-year{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:5px 11px;margin-bottom:8px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--accent);font-size:13px;font-weight:850;letter-spacing:.04em}
+@media(max-width:680px){.about-page .about-timeline article:nth-child(4){grid-column:1;grid-row:auto}}
