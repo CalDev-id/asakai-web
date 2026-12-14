@@ -1,6 +1,51 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/en/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "/en/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands",
+      "destination": "/en/brands/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/",
+      "destination": "/en/brands/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/:slug",
+      "destination": "/en/brands/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/:slug/",
+      "destination": "/en/brands/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/en/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact/",
+      "destination": "/en/contact/",
+      "statusCode": 301
+    },
+    {
       "source": "/disbot",
       "destination": "https://disbot.asakai.id/",
       "statusCode": 301

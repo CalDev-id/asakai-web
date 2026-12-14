@@ -1,7 +1,7 @@
 "use client";
 import {LanguageToggle,useLanguage} from "./language";
 
-import Link from "next/link";
+import LocalizedLink from "./localized-link";
 import {usePathname} from "next/navigation";
 import {useEffect,useRef,useState} from "react";
 import {ThemeToggle} from "./theme";
@@ -13,7 +13,8 @@ export default function Header(){
  const [open,setOpen]=useState(false);
  const menuButton=useRef(null);
  const headerRef=useRef(null);
- const current=(href)=>href==="/"?pathname==="/":pathname===href.slice(0,-1)||pathname.startsWith(href);
+ const routePath=pathname?.replace(/^\/(?:en|id)(?=\/|$)/,"")||"/";
+ const current=(href)=>href==="/"?routePath==="/":routePath===href.slice(0,-1)||routePath.startsWith(href);
  useEffect(()=>{setOpen(false)},[pathname]);
  useEffect(()=>{
   if(!open)return;
@@ -26,21 +27,21 @@ export default function Header(){
  },[open]);
  return <header className="header site-header" ref={headerRef}>
   <div className="nav wrap">
-   <Link href="/" className="wordmark" aria-label={t("Asakai home")} onClick={()=>setOpen(false)}>asakai<span>.</span></Link>
+   <LocalizedLink href="/" className="wordmark" aria-label={t("Asakai home")} onClick={()=>setOpen(false)}>asakai<span>.</span></LocalizedLink>
    <nav className="desktop-nav" aria-label={t("Main navigation")}>
-    {links.map(([href,label])=><Link key={href} href={href} className={"nav-link"+(current(href)?" is-current":"")} aria-current={current(href)?"page":undefined}>{t(label)}</Link>)}
+    {links.map(([href,label])=><LocalizedLink key={href} href={href} className={"nav-link"+(current(href)?" is-current":"")} aria-current={current(href)?"page":undefined}>{t(label)}</LocalizedLink>)}
    </nav>
    <div className="nav-actions">
     <LanguageToggle/><ThemeToggle/>
-    <Link className="pill primary nav-cta" href="/contact/">{t("Get in Touch")} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></Link>
+    <LocalizedLink className="pill primary nav-cta" href="/contact/">{t("Get in Touch")} <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></LocalizedLink>
     <button ref={menuButton} className="mobile-menu-toggle" type="button" aria-label={t(open?"Close menu":"Open menu")} aria-expanded={open} aria-controls="mobile-navigation" onClick={()=>setOpen(v=>!v)}><span/><span/></button>
    </div>
   </div>
   <div className="mobile-navigation" id="mobile-navigation" hidden={!open}>
    <nav aria-label={t("Mobile navigation")}>
-    {links.map(([href,label])=><Link key={href} href={href} className={"mobile-nav-link"+(current(href)?" is-current":"")} aria-current={current(href)?"page":undefined} onClick={()=>setOpen(false)}>{t(label)}<span aria-hidden="true">↗</span></Link>)}
+    {links.map(([href,label])=><LocalizedLink key={href} href={href} className={"mobile-nav-link"+(current(href)?" is-current":"")} aria-current={current(href)?"page":undefined} onClick={()=>setOpen(false)}>{t(label)}<span aria-hidden="true">↗</span></LocalizedLink>)}
    </nav>
-   <Link href="/contact/" className="pill primary" onClick={()=>setOpen(false)}>{t("Get in Touch")} <span aria-hidden="true">↗</span></Link>
+   <LocalizedLink href="/contact/" className="pill primary" onClick={()=>setOpen(false)}>{t("Get in Touch")} <span aria-hidden="true">↗</span></LocalizedLink>
   </div>
  </header>
 }

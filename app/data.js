@@ -3,6 +3,7 @@ export const brands = [
     "slug": "media",
     "name": "Asakai Media",
     "mark": "A",
+    "image": "/brands/asakai-media.webp",
     "category": "Media & Community",
     "color": "#e24c58",
     "desc": "Informasi anime, manga, hiburan, dan budaya pop Jepang.",

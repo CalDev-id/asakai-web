@@ -1,5 +1,5 @@
 import {T} from "../../language";
-import Link from "next/link";
+import LocalizedLink from "../../localized-link";
 import {notFound} from "next/navigation";
 import {brands} from "../../data";
 import {BrandMark} from "../../components";
@@ -19,7 +19,7 @@ export default async function Brand({params}){
  return <main className="brand-profile" style={{"--profile-accent":b.color}}>
   <section className="profile-hero">
    <div className="wrap">
-    <Link className="profile-back" href="/brands/">← <span><T>All Brands</T></span></Link>
+    <LocalizedLink className="profile-back" href="/brands/">← <span><T>All Brands</T></span></LocalizedLink>
     <div className="profile-intro">
      <div className="profile-art"><BrandMark brand={b}/></div>
      <div className="profile-heading">
@@ -31,7 +31,7 @@ export default async function Brand({params}){
    </div>
   </section>
   <section className="wrap profile-info" aria-labelledby="profile-info-title">
-   <div><div className="eyebrow"><T>PART OF ASAKAI</T></div><h2 id="profile-info-title"><T>Discover</T> <em>{b.name}</em></h2><p><T>{b.slug==="media"?"Asakai Media is live. Explore our editorial platform for anime, manga, entertainment, and Japanese pop culture.":b.slug==="disbot"?"Disbot is live and ready to use. Open the platform to create and manage your Discord bots.":b.domain?"Platform ini merupakan bagian dari ekosistem Asakai. Informasi akses layanan akan diperbarui setelah siap digunakan.":"Brand media dan komunitas dalam ekosistem Asakai. Tautan kanal resmi akan ditambahkan setelah tersedia."}</T></p>{b.slug==="media"?<a className="pill primary" href="https://media.asakai.id/" target="_blank" rel="noopener noreferrer"><T>Open Asakai Media</T> <span aria-hidden="true">↗︎</span></a>:b.slug==="disbot"?<a className="pill primary" href="https://disbot.asakai.id/" target="_blank" rel="noopener noreferrer"><T>Open Disbot</T> <span aria-hidden="true">↗︎</span></a>:b.instagram?<a className="pill primary" href={b.instagram} target="_blank" rel="noopener noreferrer"><T>Visit Instagram</T> <span aria-hidden="true">↗︎</span></a>:<Link className="pill secondary" href="/contact/"><T>Get in Touch</T> <span aria-hidden="true">↗︎</span></Link>}</div>
+   <div><div className="eyebrow"><T>PART OF ASAKAI</T></div><h2 id="profile-info-title"><T>Discover</T> <em>{b.name}</em></h2><p><T>{b.slug==="media"?"Asakai Media is live. Explore our editorial platform for anime, manga, entertainment, and Japanese pop culture.":b.slug==="disbot"?"Disbot is live and ready to use. Open the platform to create and manage your Discord bots.":b.domain?"Platform ini merupakan bagian dari ekosistem Asakai. Informasi akses layanan akan diperbarui setelah siap digunakan.":"Brand media dan komunitas dalam ekosistem Asakai. Tautan kanal resmi akan ditambahkan setelah tersedia."}</T></p>{b.slug==="media"?<a className="pill primary" href="https://media.asakai.id/" target="_blank" rel="noopener noreferrer"><T>Open Asakai Media</T> <span aria-hidden="true">↗︎</span></a>:b.slug==="disbot"?<a className="pill primary" href="https://disbot.asakai.id/" target="_blank" rel="noopener noreferrer"><T>Open Disbot</T> <span aria-hidden="true">↗︎</span></a>:b.instagram?<a className="pill primary" href={b.instagram} target="_blank" rel="noopener noreferrer"><T>Visit Instagram</T> <span aria-hidden="true">↗︎</span></a>:<LocalizedLink className="pill secondary" href="/contact/"><T>Get in Touch</T> <span aria-hidden="true">↗︎</span></LocalizedLink>}</div>
    <dl className="profile-facts">
     <div><dt><T>Category</T></dt><dd><T>{b.category}</T></dd></div>
     <div><dt><T>Status</T></dt><dd><T>{b.status}</T></dd></div>
@@ -40,8 +40,8 @@ export default async function Brand({params}){
    </dl>
   </section>
   <section className="wrap profile-related" aria-labelledby="profile-related-title">
-   <div className="profile-related-heading"><h2 id="profile-related-title"><T>Explore more</T> <em><T>brands.</T></em></h2><Link className="text-link" href="/brands/"><T>View All Brands</T> →</Link></div>
-   <div className="profile-related-grid">{related.map(x=><Link key={x.slug} href={"/brands/"+x.slug+"/"} className="profile-related-item"><BrandMark brand={x}/><div><h3>{x.name}</h3><p><T>{x.category}</T></p></div><span aria-hidden="true">↗︎</span></Link>)}</div>
+   <div className="profile-related-heading"><h2 id="profile-related-title"><T>Explore more</T> <em><T>brands.</T></em></h2><LocalizedLink className="text-link" href="/brands/"><T>View All Brands</T> →</LocalizedLink></div>
+   <div className="profile-related-grid">{related.map(x=><LocalizedLink key={x.slug} href={"/brands/"+x.slug+"/"} className="profile-related-item"><BrandMark brand={x}/><div><h3>{x.name}</h3><p><T>{x.category}</T></p></div><span aria-hidden="true">↗︎</span></LocalizedLink>)}</div>
   </section>
  </main>
 }

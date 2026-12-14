@@ -1,5 +1,5 @@
 import {T} from "../language";
-import Link from "next/link";
+import LocalizedLink from "../localized-link";
 import {BrandMark} from "../components";
 import {brands} from "../data";
 
@@ -33,7 +33,7 @@ export default function About(){return <main className="about-page">
     {[
      ["websekai",67,28,39],["shitpostsuki",29,56,32],["wibusekai",69,78,26],
      ["media",19,15,16],["merch",43,12,13],["disbot",91,51,13],["topup",12,85,14],["waifu",43,90,13]
-    ].map(([slug,x,y,size])=>{const b=brands.find(item=>item.slug===slug);return <Link key={slug} href={"/brands/"+slug+"/"} className={"about-collage-brand"+(b.image?" has-art":"")} style={{"--x":x+"%","--y":y+"%","--size":size+"%"}} aria-label={b.name}><BrandMark brand={b}/></Link>})}
+    ].map(([slug,x,y,size])=>{const b=brands.find(item=>item.slug===slug);return <LocalizedLink key={slug} href={"/brands/"+slug+"/"} className={"about-collage-brand"+(b.image?" has-art":"")} style={{"--x":x+"%","--y":y+"%","--size":size+"%"}} aria-label={b.name}><BrandMark brand={b}/></LocalizedLink>})}
    </div>
   </div>
  </section>
@@ -43,6 +43,6 @@ export default function About(){return <main className="about-page">
  </section>
  <section className="wrap about-direction">
   <div className="eyebrow"><T>JOURNEY</T></div><h2><T>Our</T> <em><T>Milestones</T></em></h2><p><T>From our early community roots to the ecosystem we are building next.</T></p>
-  <div className="timeline about-timeline">{stages.map((stage,index)=>{const brand=brands.find(item=>item.slug===stage.slug);if(!brand)return null;const markBrand=stage.image?{...brand,image:stage.image}:brand;return <article key={stage.year+"-"+stage.slug+"-"+index} className={stage.future?"is-future":""} style={{"--milestone-row":index+1}}><div className="about-timeline-meta"><small className="about-timeline-year"><T>{stage.year}</T></small>{stage.future&&<span className="about-timeline-status"><T>FUTURE DEVELOPMENT</T></span>}</div><Link className="about-timeline-logo" href={"/brands/"+brand.slug+"/"} aria-label={stage.title||brand.name}><BrandMark brand={markBrand}/></Link><h3><Link href={"/brands/"+brand.slug+"/"}>{stage.title||brand.name}</Link></h3><p><T>{stage.desc}</T></p></article>})}</div>
+  <div className="timeline about-timeline">{stages.map((stage,index)=>{const brand=brands.find(item=>item.slug===stage.slug);if(!brand)return null;const markBrand=stage.image?{...brand,image:stage.image}:brand;return <article key={stage.year+"-"+stage.slug+"-"+index} className={stage.future?"is-future":""} style={{"--milestone-row":index+1}}><div className="about-timeline-meta"><small className="about-timeline-year"><T>{stage.year}</T></small>{stage.future&&<span className="about-timeline-status"><T>FUTURE DEVELOPMENT</T></span>}</div><LocalizedLink className="about-timeline-logo" href={"/brands/"+brand.slug+"/"} aria-label={stage.title||brand.name}><BrandMark brand={markBrand}/></LocalizedLink><h3><LocalizedLink href={"/brands/"+brand.slug+"/"}>{stage.title||brand.name}</LocalizedLink></h3><p><T>{stage.desc}</T></p></article>})}</div>
  </section>
  </main>}
