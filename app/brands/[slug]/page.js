@@ -3,6 +3,7 @@ import LocalizedLink from "../../localized-link";
 import {notFound} from "next/navigation";
 import {brands} from "../../data";
 import {BrandMark} from "../../components";
+import {brandSeoContent} from "../../brand-content";
 
 export const dynamicParams=false;
 export function generateStaticParams(){return brands.map(b=>({slug:b.slug}))}
@@ -11,11 +12,12 @@ export async function generateMetadata({params}){
  const b=brands.find(x=>x.slug===slug);
  return {title:b?.name||"Brand",description:b?.desc};
 }
-export default async function Brand({params}){
+export default async function Brand({params,locale="en"}){
  const {slug}=await params;
  const b=brands.find(x=>x.slug===slug);
  if(!b)notFound();
  const related=brands.filter(x=>x.slug!==slug&&x.category===b.category);
+ const story=brandSeoContent[slug]?.[locale]||brandSeoContent[slug]?.en;
  return <main className="brand-profile" style={{"--profile-accent":b.color}}>
   <section className="profile-hero">
    <div className="wrap">
@@ -38,6 +40,13 @@ export default async function Brand({params}){
     {b.domain&&<div><dt><T>{b.slug==="disbot"||b.slug==="media"?"Live platform":"Planned platform"}</T></dt><dd>{b.domain}</dd></div>}
     <div><dt><T>{b.domain?"Access":"Social channels"}</T></dt><dd>{b.slug==="media"?<a href="https://media.asakai.id/" target="_blank" rel="noopener noreferrer"><T>Open Asakai Media</T> ↗</a>:b.slug==="disbot"?<a href="https://disbot.asakai.id/" target="_blank" rel="noopener noreferrer"><T>Open Disbot</T> ↗</a>:b.instagram?<a href={b.instagram} target="_blank" rel="noopener noreferrer"><T>Visit Instagram</T> ↗</a>:<T>Link belum tersedia</T>}</dd></div>
    </dl>
+  </section>
+  <section className="wrap profile-story" aria-labelledby="profile-story-title">
+   <div className="profile-story-copy">
+    <div className="eyebrow"><T>PART OF ASAKAI</T></div>
+    <h2 id="profile-story-title">{story?.heading||b.name}</h2>
+    {story?.paragraphs?.map((paragraph,index)=><p key={index}>{paragraph}</p>)}
+   </div>
   </section>
   <section className="wrap profile-related" aria-labelledby="profile-related-title">
    <div className="profile-related-heading"><h2 id="profile-related-title"><T>Explore more</T> <em><T>brands.</T></em></h2><LocalizedLink className="text-link" href="/brands/"><T>View All Brands</T> →</LocalizedLink></div>

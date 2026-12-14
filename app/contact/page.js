@@ -32,6 +32,11 @@ export default function Contact(){
      </div>
     </aside>
    </div>
+   <div className="contact-guidance-simple">
+    <h2><T>Make your inquiry clear</T></h2>
+    <p><T id="Asakai menerima pertanyaan mengenai kemitraan dan sponsorship, kolaborasi brand dan kreatif, kebutuhan media dan editorial, serta proyek teknologi atau produk digital. Pilih kategori yang paling sesuai pada formulir dan jelaskan pihak atau proyek yang terlibat agar konteks permintaan mudah dipahami.">Asakai welcomes inquiries about partnerships and sponsorships, brand and creative collaborations, media and editorial requests, and technology or digital product projects. Choose the closest category in the form and describe the organization or project involved so the context is clear.</T></p>
+    <p><T id="Untuk memulai percakapan, sertakan tujuan pertanyaan, tautan yang relevan, bentuk kerja sama yang diharapkan, dan tanggal penting jika ada. Formulir ini menyiapkan pesan untuk disalin ke perangkat Anda; pesan tidak dikirim secara otomatis.">To make a useful first message, include the purpose of your inquiry, relevant links, the type of collaboration you have in mind, and any important dates. The form prepares a message for you to copy; it does not submit it automatically.</T></p>
+   </div>
   </section>
  </main>
 }

@@ -696,3 +696,17 @@ footer>.wrap{position:relative;}
 /* Disbot original logo: preserve the complete artwork without cropping. */
 .brand-mark.mark-disbot:has(img){background:#fff!important;padding:0!important;border:0!important;border-radius:50%!important;overflow:hidden;box-shadow:var(--logo-shadow)}
 .brand-mark.mark-disbot img{width:100%;height:100%;display:block;object-fit:contain!important;object-position:center;border-radius:50%!important}
+
+/* SEO content sections: readable editorial copy, consistent with the brand profile system. */
+.brand-profile .profile-story{padding:24px 0 52px;border-top:1px solid var(--line)}
+.brand-profile .profile-story-copy{max-width:820px}
+.brand-profile .profile-story h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.035em;line-height:1.2;margin:12px 0 17px}
+.brand-profile .profile-story p{max-width:780px;color:var(--muted);line-height:1.8;margin:0 0 14px;font-size:15px}
+.contact-guidance-simple{max-width:820px;margin:38px auto 0;padding:27px 0 0;border-top:1px solid var(--line)}
+.contact-guidance-simple h2{font-size:clamp(22px,2.5vw,30px);letter-spacing:-.03em;margin:0 0 13px}
+.contact-guidance-simple p{color:var(--muted);line-height:1.8;font-size:14px;margin:0 0 12px}
+@media(max-width:680px){.brand-profile .profile-story{padding:23px 0 36px}.brand-profile .profile-story h2{font-size:27px}.brand-profile .profile-story p{font-size:14px}.contact-guidance-simple{margin-top:30px;padding-top:22px}}
+
+.gallery-section-heading{margin:0 0 22px}
+.gallery-section-heading h2{font-size:clamp(23px,2.8vw,32px);letter-spacing:-.035em;line-height:1.2;margin:0 0 8px}
+.gallery-section-heading p{max-width:650px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}

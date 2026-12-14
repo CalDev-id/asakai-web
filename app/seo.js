@@ -9,7 +9,7 @@ export function createPageMetadata(locale,{path="/",title="Asakai - Media Anime 
  const lang=locale==="id"?"id":"en";
  const cleanPath=path==="/"?"":"/"+path.split("/").filter(Boolean).join("/");
  const canonical=`${SITE_URL}/${lang}${cleanPath}/`;
- const fullTitle=title==="Asakai - Media Anime Indonesia"?title:`${title} | Asakai`;
+ const fullTitle=title.toLowerCase().includes("asakai")?title:title+" | Asakai";
  const pageDescription=description||"Asakai connects anime communities, media, creativity, and technology in Indonesia.";
  return {
   title:{absolute:fullTitle},

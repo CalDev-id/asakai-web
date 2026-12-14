@@ -6,7 +6,7 @@ export async function generateMetadata({params}){
  const isId=locale==="id";
  return createPageMetadata(locale,{
   path:"/",
-  title:"Asakai - Media Anime Indonesia",
+  title:isId?"Asakai - Media Anime Indonesia":"Asakai - Indonesian Anime Media",
   description:isId
    ?"Asakai adalah ekosistem media anime Indonesia untuk berita anime, informasi anime terbaru, manga, komunitas penggemar, dan budaya pop Jepang."
    :"Asakai is an Indonesian anime media ecosystem for anime news, updates, manga, fan communities, and Japanese pop culture.",
