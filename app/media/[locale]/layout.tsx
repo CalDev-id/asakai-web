@@ -1,0 +1,22 @@
+import type { ReactNode } from "react";
+import { notFound } from "next/navigation";
+import { PublicShell } from "@media/components/public-shell";
+import type { Locale } from "@media/lib/site";
+
+export const dynamic = "force-dynamic";
+
+export function generateStaticParams() {
+  return [{ locale: "id" }, { locale: "en" }];
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (locale !== "id" && locale !== "en") notFound();
+  return <PublicShell locale={locale as Locale}>{children}</PublicShell>;
+}

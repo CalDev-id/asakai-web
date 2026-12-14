@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import MediaLink from "@media/components/media-link";
+import { ArrowRight, BookOpen, FileImage, FileText, Globe2 } from "lucide-react";
+import { getMediaAdminData, requireMediaAdmin } from "@media/lib/server-api";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Ringkasan Admin", robots: { index: false, follow: false } };
+
+type DashboardData = {
+  stats: { postsCount: number; publishedCount: number; draftCount: number; mediaCount: number };
+  recentPosts: { id: string; title: string; slug: string; updatedAt: string }[];
+};
+
+export default async function MediaAdminDashboard() {
+  const [user, data] = await Promise.all([
+    requireMediaAdmin(),
+    getMediaAdminData<DashboardData>("dashboard"),
+  ]);
+
+  return (
+    <>
+      <div className="admin-topline">
+        <span className="admin-breadcrumb">Workspace / Overview</span>
+        <span className="admin-status">{user.role === "SUPER_ADMIN" ? "Super Admin" : "Admin"}</span>
+      </div>
+      <h1 className="admin-title">Selamat datang, {user.name}.</h1>
+      <p className="admin-intro">Ringkasan aktivitas editorial Asakai Media. Kelola artikel bilingual dari satu workspace.</p>
+      <div className="admin-stats-grid">
+        <div className="admin-stat-card"><span><BookOpen size={17} /></span><strong>{data.stats.postsCount}</strong><small>Total artikel</small></div>
+        <div className="admin-stat-card"><span><Globe2 size={17} /></span><strong>{data.stats.publishedCount}</strong><small>Terjemahan terbit</small></div>
+        <div className="admin-stat-card"><span><FileText size={17} /></span><strong>{data.stats.draftCount}</strong><small>Terjemahan draft</small></div>
+        <div className="admin-stat-card"><span><FileImage size={17} /></span><strong>{data.stats.mediaCount}</strong><small>Media tersimpan</small></div>
+      </div>
+      <section className="admin-recent-section">
+        <div className="admin-section-heading">
+          <div><p className="admin-form-eyebrow">EDITORIAL WORKFLOW</p><h2>Artikel terbaru</h2></div>
+          <MediaLink className="admin-text-link" href="/admin/articles">Lihat semua <ArrowRight size={14} /></MediaLink>
+        </div>
+        <div className="admin-recent-list">
+          {data.recentPosts.map((post) => (
+            <MediaLink className="admin-recent-item" href={"/admin/articles/" + post.id} key={post.id}>
+              <span><strong>{post.title}</strong><small>{post.slug}</small></span>
+              <span className="admin-recent-date">{new Date(post.updatedAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short" })}</span>
+            </MediaLink>
+          ))}
+          {data.recentPosts.length === 0 ? (
+            <div className="admin-recent-empty">
+              <p>Belum ada artikel yang dibuat.</p>
+              <MediaLink className="admin-button admin-button-primary" href="/admin/articles/new">Tulis artikel pertama</MediaLink>
+            </div>
+          ) : null}
+        </div>
+      </section>
+    </>
+  );
+}
