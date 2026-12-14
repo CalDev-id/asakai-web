@@ -31,12 +31,12 @@ export default async function Brand({params}){
    </div>
   </section>
   <section className="wrap profile-info" aria-labelledby="profile-info-title">
-   <div><div className="eyebrow"><T>PART OF ASAKAI</T></div><h2 id="profile-info-title"><T>Discover</T> <em>{b.name}</em></h2><p><T>{b.domain?"Platform ini merupakan bagian dari ekosistem Asakai. Informasi akses layanan akan diperbarui setelah siap digunakan.":"Brand media dan komunitas dalam ekosistem Asakai. Tautan kanal resmi akan ditambahkan setelah tersedia."}</T></p><Link className="pill secondary" href="/contact/"><T>Get in Touch</T> <span aria-hidden="true">↗︎</span></Link></div>
+   <div><div className="eyebrow"><T>PART OF ASAKAI</T></div><h2 id="profile-info-title"><T>Discover</T> <em>{b.name}</em></h2><p><T>{b.slug==="disbot"?"Disbot is live and ready to use. Open the platform to create and manage your Discord bots.":b.domain?"Platform ini merupakan bagian dari ekosistem Asakai. Informasi akses layanan akan diperbarui setelah siap digunakan.":"Brand media dan komunitas dalam ekosistem Asakai. Tautan kanal resmi akan ditambahkan setelah tersedia."}</T></p>{b.slug==="disbot"?<a className="pill primary" href="https://disbot.asakai.id/" target="_blank" rel="noopener noreferrer"><T>Open Disbot</T> <span aria-hidden="true">↗︎</span></a>:<Link className="pill secondary" href="/contact/"><T>Get in Touch</T> <span aria-hidden="true">↗︎</span></Link>}</div>
    <dl className="profile-facts">
     <div><dt><T>Category</T></dt><dd><T>{b.category}</T></dd></div>
     <div><dt><T>Status</T></dt><dd><T>{b.status}</T></dd></div>
-    {b.domain&&<div><dt><T>Planned platform</T></dt><dd>{b.domain}</dd></div>}
-    <div><dt><T>{b.domain?"Access":"Social channels"}</T></dt><dd><T>Link belum tersedia</T></dd></div>
+    {b.domain&&<div><dt><T>{b.slug==="disbot"?"Live platform":"Planned platform"}</T></dt><dd>{b.domain}</dd></div>}
+    <div><dt><T>{b.domain?"Access":"Social channels"}</T></dt><dd>{b.slug==="disbot"?<a href="https://disbot.asakai.id/" target="_blank" rel="noopener noreferrer"><T>Open Disbot</T> ↗</a>:<T>Link belum tersedia</T>}</dd></div>
    </dl>
   </section>
   <section className="wrap profile-related" aria-labelledby="profile-related-title">

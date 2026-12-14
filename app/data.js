@@ -37,8 +37,8 @@ export const brands = [
     "category": "Technology & SaaS",
     "color": "#5865f2",
     "desc": "Platform untuk membuat dan mengelola Discord bot dengan mudah.",
-    "status": "Dalam pengembangan",
-    "domain": "bots.asakai.id"
+    "status": "Live",
+    "domain": "disbot.asakai.id"
   },
   {
     "slug": "topup",

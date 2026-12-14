@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/disbot",
+      "destination": "https://disbot.asakai.id/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disbot/",
+      "destination": "https://disbot.asakai.id/",
+      "statusCode": 301
+    }
+  ]
+}
