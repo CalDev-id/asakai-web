@@ -19,14 +19,22 @@ export default function About(){return <main className="about-page">
  <section className="about-intro">
   <div className="wrap"><div className="eyebrow"><T>OUR STORY</T></div><h1><T>Built for</T> <em><T>digital culture.</T></em></h1><p><T id="Asakai adalah ekosistem digital yang menghubungkan komunitas anime, media, produk kreatif, dan teknologi untuk membuka peluang baru bagi generasi digital.">Asakai is a digital ecosystem connecting anime communities, media, creative products, and technology to unlock new possibilities for the digital generation.</T></p></div>
  </section>
- <section className="feature-band about-mission-band">
-  <div className="wrap feature-grid about-mission-layout">
+ <section className="about-mission-band">
+  <div className="wrap about-mission-layout">
    <div className="about-mission-copy">
     <div className="eyebrow"><T>OUR MISSION</T></div>
     <h2><T id="Menciptakan ruang untuk">Creating spaces for</T> <em><T id="minat yang menyatukan kita.">the things we love.</T></em></h2>
-    <p><T id="Kami membangun brand yang mencerminkan minat komunitas digital, mulai dari anime dan produk kreatif hingga berbagai alat yang membuat pengalaman online menjadi lebih baik.">We build brands that reflect the interests of digital communities, from anime and creative products to tools that make online experiences better.</T></p>
+    <p><T id="Kami percaya bahwa minat yang sama dapat mempertemukan orang dan membuka peluang baru. Berawal dari komunitas anime dan budaya digital, Asakai membangun ruang untuk menemukan, berbagi, dan merayakan hal yang kita cintai.">We believe shared interests bring people together and open up new possibilities. Rooted in anime communities and digital culture, Asakai builds spaces to discover, share, and celebrate the things we love.</T></p>
+    <p><T id="Melalui delapan brand dan inisiatif, kami menghubungkan media, produk kreatif, dan teknologi dalam satu ekosistem. Setiap brand memiliki identitas sendiri, dengan tujuan bersama untuk menciptakan pengalaman digital yang lebih bermakna.">Through eight brands and initiatives, we connect media, creative products, and technology in one ecosystem. Each brand has its own identity, united by a shared purpose: creating more meaningful digital experiences.</T></p>
+    <div className="about-mission-numbers"><div><strong>85K+</strong><span><T>Total Followers</T></span></div><div><strong>{brands.length}</strong><span><T>Brands & Initiatives</T></span></div></div>
    </div>
-   <div className="about-marks" aria-label="Asakai brands">{brands.map(brand=><Link href={"/brands/"+brand.slug+"/"} key={brand.slug}><BrandMark brand={brand}/><small>{brand.name}</small></Link>)}</div>
+   <div className="about-collage" aria-label="Asakai brands">
+    <svg className="about-collage-lines" viewBox="0 0 500 440" fill="none" aria-hidden="true"><circle cx="335" cy="123" r="117"/><circle cx="145" cy="246" r="96"/><circle cx="345" cy="343" r="80"/><path d="M95 66 335 123 455 224 345 343 215 396 60 374 145 246 95 66M145 246 335 123M145 246 345 343"/></svg>
+    {[
+     ["websekai",67,28,39],["shitpostsuki",29,56,32],["wibusekai",69,78,26],
+     ["media",19,15,16],["merch",43,12,13],["disbot",91,51,13],["topup",12,85,14],["waifu",43,90,13]
+    ].map(([slug,x,y,size])=>{const b=brands.find(item=>item.slug===slug);return <Link key={slug} href={"/brands/"+slug+"/"} className={"about-collage-brand"+(b.image?" has-art":"")} style={{"--x":x+"%","--y":y+"%","--size":size+"%"}} aria-label={b.name}><BrandMark brand={b}/></Link>})}
+   </div>
   </div>
  </section>
  <section className="section wrap about-original-values">

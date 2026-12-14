@@ -506,28 +506,7 @@ body{font-family:Outfit,Arial,sans-serif}
 }
 
 
-/* Restore the original About layout below the mission heading. */
-.about-page .about-mission-band{background:var(--surface);color:var(--ink);border-block:1px solid var(--line);padding:75px 0}
-.about-page .about-mission-layout{grid-template-columns:1.2fr 1fr;gap:55px;align-items:center}
-.about-page .about-mission-copy .eyebrow{color:var(--accent)}
-.about-page .about-mission-copy h2{font-size:clamp(32px,4vw,51px);line-height:1.17;letter-spacing:-.05em;margin:11px 0 13px;color:var(--ink)}
-.about-page .about-mission-copy h2 em{color:var(--accent)}
-.about-page .about-mission-copy p{font-size:15px;line-height:1.8;color:var(--muted);max-width:650px;margin:0 0 16px}
-.about-page .about-marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.about-page .about-marks a{display:grid;justify-items:center;align-content:center;gap:8px;text-align:center;color:var(--muted);font-size:12px;font-weight:700;padding:10px;transition:color .2s}
-.about-page .about-marks a:hover{color:var(--accent)}
-.about-page .about-marks .brand-mark{width:54px;height:54px;font-size:23px;border-radius:50%;transition:transform .2s}
-.about-page .about-marks a:hover .brand-mark{transform:translateY(-4px)}
-.about-page .about-marks small{font-size:11px;line-height:1.3}
-.about-page .about-original-values{padding:88px 0}
-.about-page .about-original-values .section-heading{margin-bottom:38px}
-.about-page .about-original-values-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.about-page .about-original-values-grid article{padding:23px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.about-page .about-original-values-grid article>span{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:1px}
-.about-page .about-original-values-grid h3{font-size:20px;line-height:1.3;margin:12px 0 7px}
-.about-page .about-original-values-grid p{color:var(--muted);font-size:13px;margin:0}
-.about-page .about-original-direction{padding:15px 0 88px}
-.about-page .about-original-direction .section-heading{margin-bottom:38px}
+/* Original three-column milestone cards below the current mission section. */
 .about-page .about-original-timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:none;margin:0;padding:0}
 .about-page .about-original-timeline:before,.about-page .about-original-timeline:after{display:none}
 .about-page .about-original-timeline article,.about-page .about-original-timeline article:nth-child(even),.about-page .about-original-timeline article:nth-child(3){position:relative;grid-column:auto;grid-row:auto;align-self:stretch;padding:23px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transform:none}
@@ -535,22 +514,6 @@ body{font-family:Outfit,Arial,sans-serif}
 .about-page .about-original-timeline article>small{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:1px}
 .about-page .about-original-timeline h3{font-size:20px;line-height:1.3;margin:12px 0 7px}
 .about-page .about-original-timeline p{color:var(--muted);font-size:13px;margin:0}
-@media(max-width:900px){
- .about-page .about-mission-layout{gap:28px}
- .about-page .about-original-values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
 @media(max-width:680px){
- .about-page .about-mission-band{padding:48px 0}
- .about-page .about-mission-layout{grid-template-columns:1fr;gap:20px}
- .about-page .about-mission-copy h2{font-size:clamp(32px,8vw,42px)}
- .about-page .about-marks{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
- .about-page .about-marks a{padding:6px 2px;font-size:10px}
- .about-page .about-marks .brand-mark{width:45px;height:45px;font-size:20px}
- .about-page .about-original-values{padding:53px 0}
- .about-page .about-original-values-grid{gap:10px}
- .about-page .about-original-values-grid article{padding:16px}
- .about-page .about-original-values-grid h3{font-size:17px}
- .about-page .about-original-direction{padding:0 0 53px}
  .about-page .about-original-timeline{grid-template-columns:1fr;gap:15px}
- .about-page .about-original-direction .section-heading{margin-bottom:25px}
 }
