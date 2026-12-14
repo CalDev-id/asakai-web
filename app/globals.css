@@ -270,3 +270,50 @@ body{font-family:Outfit,Arial,sans-serif}
  .hero .orbit:not(.orbit-image) .brand-mark{width:24px;height:24px;font-size:14px}
  .hero .orbit:not(.orbit-image)>span:last-child{font-size:6.5px;max-width:44px}
 }
+
+/* Our Brands directory: an open editorial catalogue, scoped to this route. */
+.brands-directory{min-height:70vh}
+.brands-directory .directory-intro{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:50px;padding:86px 0 52px;border-bottom:1px solid var(--line)}
+.brands-directory .directory-intro h1{font-size:clamp(52px,6vw,86px);line-height:1.04;letter-spacing:-.055em;font-weight:900;margin:12px 0 0}
+.brands-directory .directory-intro p{color:var(--muted);font-size:18px;line-height:1.65;max-width:440px;margin:0 0 5px}
+.brands-directory .directory-section{padding:24px 0 92px}
+.directory-toolbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:48px}
+.directory-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.directory-filters button{background:transparent;border:1px solid transparent;color:var(--muted);border-radius:999px;font-size:13px;font-weight:500;padding:9px 15px;transition:background .2s,color .2s,border-color .2s}
+.directory-filters button:hover{color:var(--ink);background:var(--surface)}
+.directory-filters button.selected{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);border-color:color-mix(in srgb,var(--accent) 20%,transparent);font-weight:600}
+.directory-count{font-size:13px;color:var(--muted);white-space:nowrap}
+.directory-group+.directory-group{margin-top:50px}
+.directory-group h2{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:700;letter-spacing:-.025em;line-height:1.4;margin:0 0 14px}
+.directory-group h2 span{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+.directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:38px;border-top:1px solid var(--line)}
+.directory-brand{display:grid;grid-template-columns:90px minmax(0,1fr) 34px;align-items:center;gap:20px;padding:25px 6px;border-bottom:1px solid var(--line);min-height:162px;transition:background .2s;animation:directory-arrive .4s cubic-bezier(.2,.75,.25,1) both;animation-delay:calc(var(--entry-index)*55ms)}
+.directory-art{display:grid;place-items:center}
+.directory-art .brand-mark{width:82px;height:82px;font-size:35px;transition:transform .25s}
+.directory-copy h3{font-size:23px;line-height:1.2;letter-spacing:-.025em;margin:0 0 7px;font-weight:700}
+.directory-copy p{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 9px}
+.directory-status{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted)}
+.directory-status i{width:6px;height:6px;flex:none;border-radius:50%;background:var(--brand)}
+.directory-arrow{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;font-size:18px;color:var(--muted);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.directory-brand:hover{background:color-mix(in srgb,var(--surface) 65%,transparent)}
+.directory-brand:hover .directory-art .brand-mark{transform:scale(1.06)}
+.directory-brand:hover .directory-arrow{color:var(--buttonText);background:var(--button);border-color:transparent;transform:translate(2px,-2px)}
+@keyframes directory-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.directory-grid{column-gap:22px}.directory-brand{grid-template-columns:66px minmax(0,1fr) 30px;gap:13px}.directory-art .brand-mark{width:62px;height:62px;font-size:27px}.directory-copy h3{font-size:20px}.directory-arrow{width:30px;height:30px}}
+@media(max-width:680px){
+ .brands-directory .directory-intro{grid-template-columns:1fr;gap:17px;padding:48px 0 30px}
+ .brands-directory .directory-intro h1{font-size:clamp(48px,11vw,68px)}
+ .brands-directory .directory-intro p{font-size:15px;margin:0}
+ .brands-directory .directory-section{padding:18px 0 60px}
+ .directory-toolbar{display:block;margin-bottom:30px}
+ .directory-filters{gap:4px}
+ .directory-filters button{padding:7px 11px;font-size:11px}
+ .directory-count{display:block;margin-top:12px;font-size:12px}
+ .directory-group+.directory-group{margin-top:34px}
+ .directory-group h2{font-size:20px;margin-bottom:11px}
+ .directory-grid{grid-template-columns:1fr}
+ .directory-brand{min-height:128px;padding:19px 2px;grid-template-columns:64px minmax(0,1fr) 30px;gap:12px}
+ .directory-copy h3{font-size:19px}
+ .directory-copy p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.directory-brand{animation:none}.directory-brand,.directory-arrow,.directory-art .brand-mark{transition:none}}
