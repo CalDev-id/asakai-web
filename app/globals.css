@@ -28,7 +28,7 @@
 .hero.orbit-active .hero-content{z-index:2}
 .hero h1 .typewriter{display:inline-grid;position:relative;vertical-align:bottom;max-width:100%;line-height:1.12}
 .typewriter-reserve,.typewriter-live{grid-area:1/1;text-align:left;white-space:nowrap}
-.typewriter-reserve{visibility:hidden;padding-right:.08em}
+.typewriter-reserve{visibility:hidden;padding-right:.08em}.typewriter-reserve::before{content:attr(data-text)}
 .typewriter-live{display:inline-flex;align-items:center;justify-self:start}
 .hero h1 .typewriter em{animation:none;clip-path:none;display:inline;background:linear-gradient(110deg,var(--accent),var(--accent2));background-clip:text;-webkit-text-fill-color:transparent}
 .hero h1 .typewriter em:after{display:none}

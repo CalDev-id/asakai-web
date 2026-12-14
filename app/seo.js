@@ -1,8 +1,9 @@
 const SITE_URL="https://asakai.id";
 const SOCIAL_IMAGE="/brands/asakai-media.webp";
+// Shared brand terms stay concise; each route adds its own search intent.
 const KEYWORDS={
- id:["anime","media anime Indonesia","berita anime","informasi anime","anime terbaru","manga","budaya pop Jepang","komunitas anime Indonesia"],
- en:["anime","Indonesian anime media","anime news Indonesia","anime information","latest anime updates","manga","Japanese pop culture","anime community Indonesia"]
+ id:["Asakai","media anime Indonesia","komunitas anime Indonesia"],
+ en:["Asakai","Indonesian anime media","anime community Indonesia"]
 };
 export function createPageMetadata(locale,{path="/",title="Asakai - Media Anime Indonesia",description,keywords=[]}){
  const lang=locale==="id"?"id":"en";

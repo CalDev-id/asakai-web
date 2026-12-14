@@ -3,15 +3,50 @@ import {brands} from "../../../data";
 import {createPageMetadata} from "../../../seo";
 export const dynamicParams=false;
 export function generateStaticParams(){return getBrandParams()}
-const copy={
- media:{id:"Asakai Media menyajikan berita anime, informasi anime terbaru, manga, dan budaya pop Jepang untuk penggemar di Indonesia.",en:"Asakai Media covers anime news, anime updates, manga, and Japanese pop culture for fans in Indonesia."},
- websekai:{id:"Websekai adalah komunitas anime Indonesia yang berbagi konten anime, gaming, meme, dan budaya digital.",en:"Websekai is an Indonesian anime community sharing anime, gaming, memes, and digital culture."},
- shitpostsuki:{id:"Shitpostsuki menghadirkan meme anime dan humor untuk komunitas penggemar anime Indonesia.",en:"Shitpostsuki brings anime memes and humor to Indonesia's anime community."},
- wibusekai:{id:"Wibusekaindo membagikan konten anime dan budaya pop Jepang untuk penggemar di Indonesia.",en:"Wibusekaindo shares anime and Japanese pop culture content for fans in Indonesia."},
- disbot:{id:"Disbot adalah platform otomasi Discord untuk membuat dan mengelola bot komunitas.",en:"Disbot is a Discord automation platform for creating and managing community bots."},
- merch:{id:"Asakai Merch mengembangkan pakaian dan merchandise yang terinspirasi budaya anime.",en:"Asakai Merch develops apparel and merchandise inspired by anime culture."},
- topup:{id:"Asakai Top Up menyediakan layanan top up game dan produk digital.",en:"Asakai Top Up provides game top-ups and digital products."},
- waifu:{id:"Waifu Chat menghadirkan pengalaman percakapan interaktif dengan karakter AI.",en:"Waifu Chat offers interactive conversations with AI characters."}
+const seoContent={
+ media:{
+  id:{description:"Asakai Media menyajikan berita anime Indonesia, informasi anime terbaru, manga, hiburan, dan budaya pop Jepang.",keywords:["berita anime Indonesia","informasi anime terbaru","update anime","berita manga","budaya pop Jepang"]},
+  en:{description:"Asakai Media covers anime news, the latest anime updates, manga, entertainment, and Japanese pop culture for Indonesian fans.",keywords:["anime news Indonesia","latest anime updates","manga news","Japanese pop culture"]}
+ },
+ websekai:{
+  id:{description:"Websekai adalah komunitas anime Indonesia dengan konten anime, meme, gaming, dan budaya digital untuk para penggemar.",keywords:["komunitas anime Indonesia","konten anime","meme anime","gaming anime"]},
+  en:{description:"Websekai is an Indonesian anime community featuring anime content, memes, gaming, and digital culture for fans.",keywords:["Indonesian anime community","anime content","anime memes","anime gaming"]}
+ },
+ shitpostsuki:{
+  id:{description:"Shitpostsuki menghadirkan meme anime Indonesia, humor, dan konten hiburan untuk komunitas penggemar anime.",keywords:["meme anime Indonesia","humor anime","konten meme anime"]},
+  en:{description:"Shitpostsuki shares anime memes, humor, and entertainment for Indonesia's anime fan community.",keywords:["anime memes Indonesia","anime humor","anime meme content"]}
+ },
+ wibusekai:{
+  id:{description:"Wibusekai, juga dikenal sebagai Wibusekaindo, membagikan konten anime dan budaya pop Jepang untuk penggemar di Indonesia.",keywords:["Wibusekaindo","konten anime Indonesia","budaya pop Jepang","komunitas anime"]},
+  en:{description:"Wibusekai, also known as Wibusekaindo, shares anime content and Japanese pop culture with fans in Indonesia.",keywords:["Wibusekai","Wibusekaindo","anime content Indonesia","Japanese pop culture"]}
+ },
+ disbot:{
+  id:{description:"Disbot adalah platform bot Discord untuk membuat, mengelola, dan mengotomasi kebutuhan komunitas Discord.",keywords:["bot Discord Indonesia","platform bot Discord","otomasi Discord","Discord community bot"]},
+  en:{description:"Disbot is a Discord bot platform for creating, managing, and automating tools for online communities.",keywords:["Discord bot platform","Discord automation","community Discord bots"]}
+ },
+ merch:{
+  id:{description:"Asakai Merch mengembangkan merchandise anime dan streetwear yang terinspirasi budaya pop Jepang.",keywords:["merchandise anime","streetwear anime","pakaian anime"]},
+  en:{description:"Asakai Merch is developing anime-inspired merchandise, apparel, and streetwear.",keywords:["anime merchandise","anime streetwear","anime apparel"]}
+ },
+ topup:{
+  id:{description:"Asakai Top Up direncanakan sebagai layanan top up game dan produk digital untuk komunitas gamer.",keywords:["top up game Indonesia","produk digital game","layanan top up game"]},
+  en:{description:"Asakai Top Up is planned as a service for game top-ups and digital products for gaming communities.",keywords:["game top up Indonesia","digital game products","game top-up service"]}
+ },
+ waifu:{
+  id:{description:"Waifu Chat direncanakan sebagai pengalaman chat AI interaktif dengan karakter virtual.",keywords:["chat AI karakter","waifu AI chat","karakter virtual AI"]},
+  en:{description:"Waifu Chat is planned as an interactive AI character chat experience.",keywords:["AI character chat","waifu AI chat","virtual character chatbot"]}
+ }
 };
 export default BrandPage;
-export async function generateMetadata({params}){const {locale,slug}=await params;const brand=brands.find(item=>item.slug===slug);if(!brand)return createPageMetadata(locale,{path:`/brands/${slug}/`,title:"Brand Asakai",description:"Explore Asakai brands and digital communities."});return createPageMetadata(locale,{path:`/brands/${slug}/`,title:brand.name,description:copy[slug]?.[locale]||brand.desc,keywords:slug==="media"?["berita anime Indonesia","informasi anime terbaru","anime manga"]:[]})}
+export async function generateMetadata({params}){
+ const {locale,slug}=await params;
+ const brand=brands.find(item=>item.slug===slug);
+ const content=seoContent[slug]?.[locale];
+ if(!brand)return createPageMetadata(locale,{path:`/brands/${slug}/`,title:"Brand Asakai",description:"Explore Asakai brands and digital communities."});
+ return createPageMetadata(locale,{
+  path:`/brands/${slug}/`,
+  title:brand.name,
+  description:content?.description||brand.desc,
+  keywords:content?.keywords||[]
+ });
+}

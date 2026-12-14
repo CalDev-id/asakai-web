@@ -104,7 +104,7 @@ function LocalizedHeroTypewriter({first,second}){
   return()=>{disposed=true;clearTimeout(timer);observer.disconnect();delete content.dataset.headlinePhase;el.style.removeProperty("--headline-start");el.style.removeProperty("--headline-middle")};
  },[]);
  return <span ref={root} className="hero-type" data-type-phase={phase} aria-label={first+" "+second}>
-  <span className="typewriter typewriter-first"><span className="typewriter-reserve" aria-hidden="true">{first}</span><span className="typewriter-live" aria-hidden="true">{first.slice(0,count)}{phase==="first"&&<span className="typewriter-caret"/>}</span></span>
-  <span className="typewriter typewriter-second"><span className="typewriter-reserve" aria-hidden="true">{second}</span><span className="typewriter-live" aria-hidden="true"><em>{second.slice(0,Math.max(0,count-first.length))}</em>{(phase==="second"||phase==="final"||phase==="static")&&<span className="typewriter-caret"/>}</span></span>
+  <span className="typewriter typewriter-first"><span className="typewriter-reserve" aria-hidden="true" data-text={first}/><span className="typewriter-live" aria-hidden="true">{first.slice(0,count)}{phase==="first"&&<span className="typewriter-caret"/>}</span></span>
+  <span className="typewriter typewriter-second"><span className="typewriter-reserve" aria-hidden="true" data-text={second}/><span className="typewriter-live" aria-hidden="true"><em>{second.slice(0,Math.max(0,count-first.length))}</em>{(phase==="second"||phase==="final"||phase==="static")&&<span className="typewriter-caret"/>}</span></span>
  </span>
 }
