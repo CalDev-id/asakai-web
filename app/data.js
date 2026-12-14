@@ -20,7 +20,7 @@ export const brands = [
     "status": "Media sosial",
     "domain": null,
     "instagram": "https://www.instagram.com/websekai/",
-    "image": "/brands/websekai.jpg"
+    "image": "/brands/websekai.webp"
   },
   {
     "slug": "merch",
@@ -73,7 +73,7 @@ export const brands = [
     "status": "Media sosial",
     "domain": null,
     "instagram": "https://www.instagram.com/shitpostsuki/",
-    "image": "/brands/shitpostsuki.png"
+    "image": "/brands/shitpostsuki.webp"
   },
   {
     "slug": "wibusekai",
@@ -85,6 +85,6 @@ export const brands = [
     "status": "Media sosial",
     "domain": null,
     "instagram": "https://www.instagram.com/wibusekaindo/",
-    "image": "/brands/wibusekai.png"
+    "image": "/brands/wibusekai.webp"
   }
 ];

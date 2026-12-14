@@ -1,6 +1,6 @@
 import {T} from "./language";
 import LocalizedLink from "./localized-link";import {brands} from "./data";
-export function BrandMark({brand}){return <span className={"brand-mark mark-"+brand.slug} style={{"--brand":brand.color}} aria-hidden="true">{brand.image?<img src={brand.image} width="144" height="144" alt="" />:brand.mark}</span>}
+export function BrandMark({brand,priority=false}){return <span className={"brand-mark mark-"+brand.slug} style={{"--brand":brand.color}} aria-hidden="true">{brand.image?<img src={brand.image} width="144" height="144" alt="" loading={priority?"eager":"lazy"} decoding="async" />:brand.mark}</span>}
 export function BrandCards({items=brands}){return <div className="cards">{items.map((b,i)=><LocalizedLink key={b.slug} href={"/brands/"+b.slug+"/"} className="brand-card" style={{"--brand":b.color,"--card-index":i}}><div className="card-top"><span className="category"><i/><T>{b.category}</T></span><span className="card-arrow" aria-hidden="true">↗</span></div><BrandMark brand={b}/><h3>{b.name}</h3><p><T>{b.desc}</T></p><div className="card-bottom"><T>{b.status}</T></div></LocalizedLink>)}</div>}
 export function SectionHeading({label,title,children}){return <div className="section-heading"><div className="eyebrow">{label}</div><h2>{title}</h2>{children&&<p>{children}</p>}</div>}
 export function PageHero({label,title,children}){return <section className="page-hero"><div className="wrap"><div className="eyebrow">{label}</div><h1>{title}</h1><p>{children}</p></div></section>}
