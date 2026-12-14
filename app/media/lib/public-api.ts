@@ -4,8 +4,8 @@ import { mediaApiOrigin } from "@media/lib/server-api";
 
 async function fetchPublic<T>(path: string): Promise<T> {
   const response = await fetch(new URL(path, mediaApiOrigin), {
-    next: { revalidate: 30 },
-    headers: { accept: "application/json" },
+    cache: "no-store",
+    headers: { accept: "application/json", "cache-control": "no-cache" },
   });
   if (!response.ok) throw new Error("Konten Asakai Media belum dapat dimuat.");
   return response.json() as Promise<T>;
