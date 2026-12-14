@@ -571,8 +571,3 @@ body{font-family:Outfit,Arial,sans-serif}
 .about-page .about-timeline p{font-size:14px;line-height:1.65}
 @media(max-width:900px){.about-page .about-timeline{max-width:850px;gap:30px 76px}.about-page .about-timeline article,.about-page .about-timeline article:nth-child(even){min-height:260px;padding:23px 23px 25px}.about-page .about-timeline article:after,.about-page .about-timeline article:nth-child(even):after{right:-45px}.about-page .about-timeline article:nth-child(even):after{left:-45px;right:auto}}
 @media(max-width:680px){.about-page .about-timeline{max-width:100%;gap:18px;margin:0;padding:8px 0 8px 30px}.about-page .about-timeline article,.about-page .about-timeline article:nth-child(even){min-height:0;padding:20px 19px 22px;border-radius:17px}.about-page .about-timeline article:after,.about-page .about-timeline article:nth-child(even):after{left:-30px;right:auto;top:30px;width:13px;height:13px}.about-page .about-timeline .about-timeline-year{font-size:16px}.about-page .about-timeline-logo{margin-bottom:11px}.about-page .about-timeline-logo .brand-mark{width:64px;height:64px;min-width:64px;font-size:26px}.about-page .about-timeline h3{font-size:22px}.about-page .about-timeline p{font-size:13px}}
-
-/* Preserve the full original Wibusekai 2018 badge artwork inside its milestone. */
-.about-page .about-timeline-logo.is-full-art .brand-mark{width:104px;height:104px;min-width:104px;border-radius:12px;background:transparent;box-shadow:none;overflow:visible;padding:0}
-.about-page .about-timeline-logo.is-full-art .brand-mark img{width:100%;height:100%;object-fit:contain;border-radius:0}
-@media(max-width:680px){.about-page .about-timeline-logo.is-full-art .brand-mark{width:92px;height:92px;min-width:92px}}
