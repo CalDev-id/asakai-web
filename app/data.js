@@ -18,6 +18,7 @@ export const brands = [
     "desc": "Komunitas dan konten anime, meme, gaming, serta kultur digital.",
     "status": "Media sosial",
     "domain": null,
+    "instagram": "https://www.instagram.com/websekai/",
     "image": "/brands/websekai.jpg"
   },
   {
@@ -69,6 +70,7 @@ export const brands = [
     "desc": "Konten meme dan humor komunitas anime.",
     "status": "Media sosial",
     "domain": null,
+    "instagram": "https://www.instagram.com/shitpostsuki/",
     "image": "/brands/shitpostsuki.png"
   },
   {
@@ -80,6 +82,7 @@ export const brands = [
     "desc": "Konten anime dan budaya pop Jepang untuk komunitas wibu.",
     "status": "Media sosial",
     "domain": null,
+    "instagram": "https://www.instagram.com/wibusekaindo/",
     "image": "/brands/wibusekai.png"
   }
 ];
