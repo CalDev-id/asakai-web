@@ -35,6 +35,7 @@ export const brands = [
     "slug": "disbot",
     "name": "Disbot",
     "mark": "D",
+    "image": "/brands/disbot.webp",
     "category": "Technology & SaaS",
     "color": "#5865f2",
     "desc": "Platform untuk membuat dan mengelola Discord bot dengan mudah.",

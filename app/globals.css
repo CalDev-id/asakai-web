@@ -691,3 +691,8 @@ footer>.wrap{position:relative;}
 .foot-bottom{margin-top:0;padding-top:16px;border-top:1px solid var(--line);font-size:10px;}
 .foot-bottom small:last-child{color:var(--accent);}
 @media(max-width:680px){footer{padding:36px 0 18px;}.foot-main{align-items:flex-start;flex-direction:column;gap:24px;padding-bottom:24px;}.foot-nav{justify-items:start;gap:9px;}.foot-links{gap:22px;font-size:12px;}.foot-bottom{align-items:flex-start;flex-direction:column;gap:5px;}}
+
+
+/* Disbot original logo: preserve the complete artwork without cropping. */
+.brand-mark.mark-disbot:has(img){background:#fff!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden;box-shadow:var(--logo-shadow)}
+.brand-mark.mark-disbot img{width:100%;height:100%;display:block;object-fit:contain!important;object-position:center;border-radius:0!important}
