@@ -71,14 +71,15 @@ export function HeroTypewriter(){
   if(!hero||!content||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   let timer,disposed=false;
   const measure=()=>{
-   const bounds=hero.getBoundingClientRect();
+   const bounds=(hero.querySelector(".orbit-layer")||hero).getBoundingClientRect();
    const transform=getComputedStyle(el).transform;
    const shift=transform==="none"?0:new DOMMatrixReadOnly(transform).m42;
    const a=el.querySelector(".typewriter-first").getBoundingClientRect();
    const b=el.querySelector(".typewriter-second").getBoundingClientRect();
    const center=bounds.top+bounds.height/2;
-   el.style.setProperty("--headline-start",Math.max(0,center-(a.top+a.height/2-shift))+"px");
-   el.style.setProperty("--headline-middle",Math.max(0,center-(b.top+b.height/2-shift))+"px");
+   // Center the first line alone, then the complete two-line block.
+   el.style.setProperty("--headline-start",(center-(a.top+a.height/2-shift))+"px");
+   el.style.setProperty("--headline-middle",(center-((a.top+b.bottom)/2-shift))+"px");
   };
   measure();
   const observer=new ResizeObserver(measure);observer.observe(hero);observer.observe(el);
