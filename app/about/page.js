@@ -3,7 +3,14 @@ import LocalizedLink from "../localized-link";
 import {BrandMark} from "../components";
 import {brands} from "../data";
 
-export const metadata={title:"About",description:"Discover Asakai, an ecosystem connecting anime, digital communities, commerce, and technology."};
+import {createPageMetadata} from "../seo";
+
+export const metadata=createPageMetadata("en",{
+ path:"/about/",
+ title:"About",
+ description:"Discover Asakai, an Indonesian anime media and digital ecosystem connecting fan communities, creative projects, commerce, and technology.",
+ keywords:["Asakai Indonesia","anime media ecosystem","digital media Indonesia","anime fan community"]
+});
 const stages=[
  {year:"2018",desc:"Eventually got banned.",slug:"wibusekai",title:"Wibusekai",image:"/brands/wibusekai-2018.webp"},
  {year:"2020",desc:"Anime community and digital culture content.",slug:"websekai"},

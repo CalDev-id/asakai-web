@@ -4,13 +4,21 @@ import {notFound} from "next/navigation";
 import {brands} from "../../data";
 import {BrandMark} from "../../components";
 import {brandSeoContent} from "../../brand-content";
+import {createPageMetadata} from "../../seo";
 
 export const dynamicParams=false;
 export function generateStaticParams(){return brands.map(b=>({slug:b.slug}))}
 export async function generateMetadata({params}){
  const {slug}=await params;
  const b=brands.find(x=>x.slug===slug);
- return {title:b?.name||"Brand",description:b?.desc};
+ const content=brandSeoContent[slug]?.en;
+ if(!b)return createPageMetadata("en",{path:`/brands/${slug}/`,title:"Brand",description:"Explore brands and digital communities in the Asakai ecosystem."});
+ return createPageMetadata("en",{
+  path:`/brands/${slug}/`,
+  title:content?.title||b.name,
+  description:content?.description||b.desc,
+  keywords:content?.keywords||[]
+ });
 }
 export default async function Brand({params,locale="en"}){
  const {slug}=await params;

@@ -1,7 +1,14 @@
 import {T} from "../language";
 import Filter from "./filter";
 import {brands} from "../data";
-export const metadata={title:"Our Brands"};
+import {createPageMetadata} from "../seo";
+
+export const metadata=createPageMetadata("en",{
+ path:"/brands/",
+ title:"Our Brands",
+ description:"Explore Asakai brands across Indonesian anime media, fan communities, creative projects, digital products, and technology.",
+ keywords:["anime media brands","anime communities","digital brands Indonesia","creative digital ecosystem"]
+});
 export default function Brands(){return <main className="brands-gallery">
  <section className="gallery-intro">
   <div className="wrap"><h1><T id="Brand Asakai">Our Brands</T></h1>

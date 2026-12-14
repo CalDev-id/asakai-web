@@ -1,10 +1,14 @@
 import {T} from "../language";
 import Inquiry from "./inquiry";
 
-export const metadata={
+import {createPageMetadata} from "../seo";
+
+export const metadata=createPageMetadata("en",{
+ path:"/contact/",
  title:"Contact",
- description:"Get in touch with Asakai for partnerships, creative collaborations, media inquiries, and digital projects."
-};
+ description:"Contact Asakai for Indonesian anime media partnerships, brand collaborations, creative projects, and digital technology inquiries.",
+ keywords:["contact Asakai","anime media partnerships","brand collaborations","creative partnerships"]
+});
 
 export default function Contact(){
  return <main className="contact-page">
