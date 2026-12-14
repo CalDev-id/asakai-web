@@ -1,10 +1,10 @@
 import Filter from "./filter";
 import {brands} from "../data";
 export const metadata={title:"Our Brands"};
-export default function Brands(){return <main className="brands-directory">
- <section className="directory-intro wrap">
-  <div><div className="eyebrow">THE ASAKAI ECOSYSTEM</div><h1>Our <em>Brands.</em></h1></div>
-  <p>Different passions, one shared vision. Explore our {brands.length} brands and initiatives across media, commerce, and technology.</p>
+export default function Brands(){return <main className="brands-gallery">
+ <section className="gallery-intro">
+  <div className="wrap"><h1>Our <em>Brands</em></h1>
+  <p>{brands.length} brands, one shared vision. Connecting passionate communities through media, commerce, and technology.</p></div>
  </section>
- <section className="wrap directory-section"><Filter/></section>
+ <section className="wrap gallery-section"><Filter/></section>
  </main>}
