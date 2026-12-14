@@ -1,3 +1,4 @@
+import {T} from "../../language";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {brands} from "../../data";
@@ -18,29 +19,29 @@ export default async function Brand({params}){
  return <main className="brand-profile" style={{"--profile-accent":b.color}}>
   <section className="profile-hero">
    <div className="wrap">
-    <Link className="profile-back" href="/brands/">← <span>All Brands</span></Link>
+    <Link className="profile-back" href="/brands/">← <span><T>All Brands</T></span></Link>
     <div className="profile-intro">
      <div className="profile-art"><BrandMark brand={b}/></div>
      <div className="profile-heading">
-      <div className="profile-category"><i aria-hidden="true"/>{b.category}</div>
-      <h1>{b.name}</h1><p>{b.desc}</p>
-      <div className="profile-status"><span className="profile-status-dot" aria-hidden="true"/>{b.status}</div>
+      <div className="profile-category"><i aria-hidden="true"/><T>{b.category}</T></div>
+      <h1>{b.name}</h1><p><T>{b.desc}</T></p>
+      <div className="profile-status"><span className="profile-status-dot" aria-hidden="true"/><T>{b.status}</T></div>
      </div>
     </div>
    </div>
   </section>
   <section className="wrap profile-info" aria-labelledby="profile-info-title">
-   <div><div className="eyebrow">PART OF ASAKAI</div><h2 id="profile-info-title">Discover <em>{b.name}</em></h2><p>{b.domain?"Platform ini merupakan bagian dari ekosistem Asakai. Informasi akses layanan akan diperbarui setelah siap digunakan.":"Brand media dan komunitas dalam ekosistem Asakai. Tautan kanal resmi akan ditambahkan setelah tersedia."}</p><Link className="pill secondary" href="/contact/">Get in Touch <span aria-hidden="true">↗︎</span></Link></div>
+   <div><div className="eyebrow"><T>PART OF ASAKAI</T></div><h2 id="profile-info-title"><T>Discover</T> <em>{b.name}</em></h2><p><T>{b.domain?"Platform ini merupakan bagian dari ekosistem Asakai. Informasi akses layanan akan diperbarui setelah siap digunakan.":"Brand media dan komunitas dalam ekosistem Asakai. Tautan kanal resmi akan ditambahkan setelah tersedia."}</T></p><Link className="pill secondary" href="/contact/"><T>Get in Touch</T> <span aria-hidden="true">↗︎</span></Link></div>
    <dl className="profile-facts">
-    <div><dt>Category</dt><dd>{b.category}</dd></div>
-    <div><dt>Status</dt><dd>{b.status}</dd></div>
-    {b.domain&&<div><dt>Planned platform</dt><dd>{b.domain}</dd></div>}
-    <div><dt>{b.domain?"Access":"Social channels"}</dt><dd>Link belum tersedia</dd></div>
+    <div><dt><T>Category</T></dt><dd><T>{b.category}</T></dd></div>
+    <div><dt><T>Status</T></dt><dd><T>{b.status}</T></dd></div>
+    {b.domain&&<div><dt><T>Planned platform</T></dt><dd>{b.domain}</dd></div>}
+    <div><dt><T>{b.domain?"Access":"Social channels"}</T></dt><dd><T>Link belum tersedia</T></dd></div>
    </dl>
   </section>
   <section className="wrap profile-related" aria-labelledby="profile-related-title">
-   <div className="profile-related-heading"><h2 id="profile-related-title">Explore more <em>brands.</em></h2><Link className="text-link" href="/brands/">View All Brands →</Link></div>
-   <div className="profile-related-grid">{related.map(x=><Link key={x.slug} href={"/brands/"+x.slug+"/"} className="profile-related-item"><BrandMark brand={x}/><div><h3>{x.name}</h3><p>{x.category}</p></div><span aria-hidden="true">↗︎</span></Link>)}</div>
+   <div className="profile-related-heading"><h2 id="profile-related-title"><T>Explore more</T> <em><T>brands.</T></em></h2><Link className="text-link" href="/brands/"><T>View All Brands</T> →</Link></div>
+   <div className="profile-related-grid">{related.map(x=><Link key={x.slug} href={"/brands/"+x.slug+"/"} className="profile-related-item"><BrandMark brand={x}/><div><h3>{x.name}</h3><p><T>{x.category}</T></p></div><span aria-hidden="true">↗︎</span></Link>)}</div>
   </section>
  </main>
 }

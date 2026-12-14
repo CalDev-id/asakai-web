@@ -1,7 +1,9 @@
 "use client";
+import {useLanguage} from "./language";
+
 import {useEffect,useState,useRef,useLayoutEffect} from "react";
 import {usePathname} from "next/navigation";
-export function SiteMotion(){const path=usePathname();useEffect(()=>{const main=document.querySelector("main");if(!main)return;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduced)return;
+export function SiteMotion(){const path=usePathname();const {lang}=useLanguage();useEffect(()=>{const main=document.querySelector("main");if(!main)return;const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduced)return;
 const hero=main.querySelector(".hero");let stopOrbit=()=>{};
 if(hero){
  const layer=hero.querySelector(".orbit-layer"),items=[...hero.querySelectorAll(".orbit")];
@@ -57,11 +59,11 @@ if(hero){
 const selectors=".section-heading,.pillar,.brand-strip a,.facts>div,.feature-grid>div,.values article,.timeline article,.about-marks a,.contact-card,.inquiry,.closing>.pill,.marquee-section";
 const targets=[...main.querySelectorAll(selectors)];const active=new Set();const animations=[];let raf=0;const obs=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;const el=e.target;el.classList.add("motion-in");obs.unobserve(el);const counter=el.querySelector("[data-count]");if(counter){const total=Number(counter.dataset.count);const start=performance.now();const draw=now=>{const progress=Math.min(1,(now-start)/1100);counter.textContent=String(Math.round(total*(1-Math.pow(1-progress,3)))).padStart(Number(counter.dataset.countDigits||2),"0");if(progress<1){const id=requestAnimationFrame(draw);animations.push(id)}};animations.push(requestAnimationFrame(draw))}}},{threshold:.12});
 targets.forEach(el=>{const siblings=[...el.parentElement.children];el.style.setProperty("--stagger",Math.min(siblings.indexOf(el),5)*85+"ms");if(el.getBoundingClientRect().top>=window.innerHeight*.8){el.classList.add("motion-pending");active.add(el);obs.observe(el)}else if(el.querySelector("[data-count]"))obs.observe(el)});
-const timeline=main.querySelector(".timeline");const update=()=>{raf=0;if(timeline){const r=timeline.getBoundingClientRect();const progress=Math.max(0,Math.min(1,(window.innerHeight*.7-r.top)/r.height));timeline.style.setProperty("--timeline-progress",progress*100+"%")}const header=document.querySelector(".header");header?.classList.toggle("scrolled",scrollY>12)};const scroll=()=>{if(!raf)raf=requestAnimationFrame(update)};update();window.addEventListener("scroll",scroll,{passive:true});return()=>{obs.disconnect();window.removeEventListener("scroll",scroll);cancelAnimationFrame(raf);animations.forEach(cancelAnimationFrame);active.forEach(el=>el.classList.remove("motion-pending","motion-in"));stopOrbit()}},[path]);return null}
-export function RotatingWords(){const words=["digital culture.","creative communities.","new possibilities."];const [index,setIndex]=useState(0);useEffect(()=>{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const id=setInterval(()=>setIndex(i=>(i+1)%words.length),3200);return()=>clearInterval(id)},[]);return <span className="rotating-wrap" aria-label="digital culture, creative communities, new possibilities"><em key={index} aria-hidden="true" className="rotating-word">{words[index]}</em></span>}
+const timeline=main.querySelector(".timeline");const update=()=>{raf=0;if(timeline){const r=timeline.getBoundingClientRect();const progress=Math.max(0,Math.min(1,(window.innerHeight*.7-r.top)/r.height));timeline.style.setProperty("--timeline-progress",progress*100+"%")}const header=document.querySelector(".header");header?.classList.toggle("scrolled",scrollY>12)};const scroll=()=>{if(!raf)raf=requestAnimationFrame(update)};update();window.addEventListener("scroll",scroll,{passive:true});return()=>{obs.disconnect();window.removeEventListener("scroll",scroll);cancelAnimationFrame(raf);animations.forEach(cancelAnimationFrame);active.forEach(el=>el.classList.remove("motion-pending","motion-in"));stopOrbit()}},[path,lang]);return null}
+export function RotatingWords(){const {t}=useLanguage();const words=["digital culture.","creative communities.","new possibilities."].map(t);const [index,setIndex]=useState(0);useEffect(()=>{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const id=setInterval(()=>setIndex(i=>(i+1)%words.length),3200);return()=>clearInterval(id)},[]);return <span className="rotating-wrap" aria-label={words.join(", ")}><em key={index} aria-hidden="true" className="rotating-word">{words[index]}</em></span>}
 
-export function HeroTypewriter(){
- const first="Where interests become",second="possibilities.";
+export function HeroTypewriter(){const {lang,t}=useLanguage();return <LocalizedHeroTypewriter key={lang} first={t("Where interests become")} second={t("possibilities.")}/> }
+function LocalizedHeroTypewriter({first,second}){
  const total=first.length+second.length;
  const [count,setCount]=useState(total);
  const [phase,setPhase]=useState("static");
