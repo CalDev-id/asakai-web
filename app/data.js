@@ -6,7 +6,7 @@ export const brands = [
     "category": "Media & Community",
     "color": "#e24c58",
     "desc": "Informasi anime, manga, hiburan, dan budaya pop Jepang.",
-    "status": "Dalam pengembangan",
+    "status": "Live",
     "domain": "media.asakai.id"
   },
   {
