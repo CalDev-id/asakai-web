@@ -556,3 +556,18 @@ body{font-family:Outfit,Arial,sans-serif}
 @media(max-width:900px){.about-page .about-timeline{max-width:calc(100% - 36px);gap:34px 72px}.about-page .about-timeline article,.about-page .about-timeline article:nth-child(even){min-height:360px}}
 @media(max-width:680px){.about-page .about-timeline{max-width:100%;gap:22px;margin:0;padding:8px 0 8px 34px}.about-page .about-timeline article,.about-page .about-timeline article:nth-child(even){min-height:0}.about-page .about-timeline article.motion-pending,.about-page .about-timeline article:nth-child(even).motion-pending{transform:translateX(18px) scale(.985)}.about-page .about-timeline article.motion-pending.motion-in,.about-page .about-timeline article:nth-child(even).motion-pending.motion-in{transform:none}}
 @media(prefers-reduced-motion:reduce){.about-page .about-timeline article.motion-pending,.about-page .about-timeline article:nth-child(even).motion-pending{opacity:1;transform:none}}
+
+
+/* Compact milestone cards: closer to the supplied reference proportions. */
+.about-page .about-timeline{max-width:850px;gap:36px 90px}
+.about-page .about-timeline article,.about-page .about-timeline article:nth-child(even){min-height:270px;padding:25px 27px 28px;border-radius:20px}
+.about-page .about-timeline article:after,.about-page .about-timeline article:nth-child(even):after{right:-53px;top:34px;width:15px;height:15px}
+.about-page .about-timeline article:nth-child(even):after{left:-53px;right:auto}
+.about-page .about-timeline-meta{margin-bottom:12px}
+.about-page .about-timeline .about-timeline-year{font-size:18px}
+.about-page .about-timeline-logo{margin-bottom:13px}
+.about-page .about-timeline-logo .brand-mark{width:72px;height:72px;min-width:72px;font-size:29px}
+.about-page .about-timeline h3{font-size:25px;margin-bottom:8px}
+.about-page .about-timeline p{font-size:14px;line-height:1.65}
+@media(max-width:900px){.about-page .about-timeline{max-width:850px;gap:30px 76px}.about-page .about-timeline article,.about-page .about-timeline article:nth-child(even){min-height:260px;padding:23px 23px 25px}.about-page .about-timeline article:after,.about-page .about-timeline article:nth-child(even):after{right:-45px}.about-page .about-timeline article:nth-child(even):after{left:-45px;right:auto}}
+@media(max-width:680px){.about-page .about-timeline{max-width:100%;gap:18px;margin:0;padding:8px 0 8px 30px}.about-page .about-timeline article,.about-page .about-timeline article:nth-child(even){min-height:0;padding:20px 19px 22px;border-radius:17px}.about-page .about-timeline article:after,.about-page .about-timeline article:nth-child(even):after{left:-30px;right:auto;top:30px;width:13px;height:13px}.about-page .about-timeline .about-timeline-year{font-size:16px}.about-page .about-timeline-logo{margin-bottom:11px}.about-page .about-timeline-logo .brand-mark{width:64px;height:64px;min-width:64px;font-size:26px}.about-page .about-timeline h3{font-size:22px}.about-page .about-timeline p{font-size:13px}}
