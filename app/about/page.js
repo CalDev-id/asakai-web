@@ -5,10 +5,15 @@ import {brands} from "../data";
 
 export const metadata={title:"About",description:"Discover Asakai, an ecosystem connecting anime, digital communities, commerce, and technology."};
 const stages=[
- {year:"2019",desc:"Anime community and digital culture content.",slugs:["websekai"]},
- {year:"2020",desc:"Anime memes and community humor.",slugs:["shitpostsuki"]},
- {year:"2021",desc:"Anime and Japanese pop culture content.",slugs:["wibusekai"]},
- {year:"2026",desc:"Editorial media and Discord bot management tools.",slugs:["media","disbot"]}
+ {year:"2018",desc:"An early home for anime interests and fan culture.",slug:"wibusekai",placeholder:true},
+ {year:"2019",desc:"Anime community and digital culture content.",slug:"websekai"},
+ {year:"2020",desc:"Anime memes and humor for the community.",slug:"shitpostsuki"},
+ {year:"2021",desc:"Anime and Japanese pop culture content for fans.",slug:"wibusekai"},
+ {year:"2026",desc:"Editorial media for anime, manga, entertainment, and Japanese pop culture.",slug:"media"},
+ {year:"2026",desc:"Tools to create and manage Discord bots.",slug:"disbot"},
+ {year:"FUTURE",desc:"Anime-inspired apparel and merchandise.",slug:"merch",future:true},
+ {year:"FUTURE",desc:"Game top-ups and digital products.",slug:"topup",future:true},
+ {year:"FUTURE",desc:"Interactive AI character experiences.",slug:"waifu",future:true}
 ];
 export default function About(){return <main className="about-page">
  <section className="about-intro">
@@ -37,8 +42,8 @@ export default function About(){return <main className="about-page">
   <p><T id="Menjadi ekosistem digital yang menghubungkan komunitas, kreativitas, dan teknologi untuk membuka peluang baru bagi generasi digital.">To become a digital ecosystem that connects communities, creativity, and technology to unlock new opportunities for the digital generation.</T></p>
  </section>
  <section className="wrap about-direction">
-  <div className="eyebrow"><T>OUR DIRECTION</T></div><h2><T>Building</T> <em><T>the ecosystem.</T></em></h2><p><T>A look at our current initiatives and what we are working towards.</T></p>
-  <div className="timeline about-timeline">{stages.map(stage=>{const stageBrands=stage.slugs.map(slug=>brands.find(brand=>brand.slug===slug)).filter(Boolean);return <article key={stage.year}><small className="about-timeline-year">{stage.year}</small><h3>{stageBrands.map(brand=>brand.name).join(" · ")}</h3><p><T>{stage.desc}</T></p><div className="about-timeline-brands">{stageBrands.map(brand=><Link href={"/brands/"+brand.slug+"/"} key={brand.slug}><BrandMark brand={brand}/><span>{brand.name}</span></Link>)}</div></article>})}</div>
+  <div className="eyebrow"><T>JOURNEY</T></div><h2><T>Our</T> <em><T>Milestones</T></em></h2><p><T>From our early community roots to the ecosystem we are building next.</T></p>
+  <div className="timeline about-timeline">{stages.map((stage,index)=>{const brand=brands.find(item=>item.slug===stage.slug);if(!brand)return null;const markBrand=stage.placeholder?{...brand,image:undefined}:brand;return <article key={stage.year+"-"+stage.slug+"-"+index} className={stage.future?"is-future":""} style={{"--milestone-row":index+1}}><div className="about-timeline-meta"><small className="about-timeline-year"><T>{stage.year}</T></small>{stage.future&&<span className="about-timeline-status"><T>FUTURE DEVELOPMENT</T></span>}</div><Link className="about-timeline-logo" href={"/brands/"+brand.slug+"/"} aria-label={brand.name}><BrandMark brand={markBrand}/></Link><h3><Link href={"/brands/"+brand.slug+"/"}>{brand.name}</Link></h3><p><T>{stage.desc}</T></p></article>})}</div>
  </section>
  <section className="about-closing"><div className="wrap"><div><div className="eyebrow"><T>WORK WITH US</T></div><h2><T>Let's create</T> <em><T>together.</T></em></h2><p><T>Explore opportunities for collaboration and discover what we are building.</T></p></div><Link className="pill primary" href="/contact/"><T>Get in Touch</T> ↗</Link></div></section>
  </main>}
