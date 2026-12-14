@@ -11,9 +11,17 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, category } = await params;
-  if (category === "news") return { title: locale === "id" ? "Berita & Editorial" : "News & Editorial" };
+  if (category === "news") return {
+    title: locale === "id" ? "Berita & Editorial" : "News & Editorial",
+    description: locale === "id" ? "Berita dan cerita terbaru dari Asakai Media." : "The latest news and stories from Asakai Media.",
+    alternates: { canonical: "https://asakai.id/media/" + locale + "/news" },
+  };
   const item = getCategory(category);
-  return item ? { title: item.name[locale] } : { title: "Not Found" };
+  return item ? {
+    title: item.name[locale],
+    description: item.description[locale],
+    alternates: { canonical: "https://asakai.id/media/" + locale + "/" + category },
+  } : { title: "Not Found", robots: { index: false, follow: false } };
 }
 
 export default async function CategoryRoute({ params }: PageProps) {

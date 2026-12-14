@@ -4,7 +4,7 @@ import type { Locale } from "@media/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === "id" ? "Kebijakan Privasi" : "Privacy Policy" };
+  return { title: locale === "id" ? "Kebijakan Privasi" : "Privacy Policy", alternates: { canonical: "https://asakai.id/media/" + locale + "/privacy-policy" } };
 }
 
 export default async function PrivacyPolicyPage({ params }: { params: Promise<{ locale: Locale }> }) {

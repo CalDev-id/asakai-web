@@ -8,9 +8,6 @@ export const metadata: Metadata = {
   },
   description: "Berita, ulasan, dan perspektif tentang anime, manga, gaming, VTuber, dan budaya pop Jepang.",
   applicationName: "Asakai Media",
-  alternates: {
-    canonical: "https://asakai.id/media/id",
-  },
 };
 
 export default function MediaRootLayout({ children }: { children: React.ReactNode }) {

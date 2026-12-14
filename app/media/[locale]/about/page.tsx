@@ -4,7 +4,7 @@ import type { Locale } from "@media/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === "id" ? "Tentang Asakai Media" : "About Asakai Media" };
+  return { title: locale === "id" ? "Tentang Asakai Media" : "About Asakai Media", alternates: { canonical: "https://asakai.id/media/" + locale + "/about" } };
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: Locale }> }) {
