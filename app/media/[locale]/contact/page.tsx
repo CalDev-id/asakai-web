@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { EditorialStaticPage } from "@media/components/editorial-static-page";
-import type { Locale } from "@media/lib/site";
+import { localizedMediaUrl, mediaLanguageAlternates, type Locale } from "@media/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === "id" ? "Kontak Redaksi" : "Contact the Editorial Team", alternates: { canonical: "https://asakai.id/media/" + locale + "/contact" } };
+  return { title: locale === "id" ? "Kontak Redaksi" : "Contact the Editorial Team", alternates: { canonical: localizedMediaUrl(locale, "contact"), languages: mediaLanguageAlternates("contact") } };
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: Locale }> }) {

@@ -7,7 +7,7 @@ export default function robots() {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/media/admin", "/media/login", "/media/api"],
+      disallow: ["/media/api/"],
     },
     sitemap: BASE + "/sitemap.xml",
     host: BASE,

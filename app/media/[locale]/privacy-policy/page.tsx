@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { EditorialStaticPage } from "@media/components/editorial-static-page";
-import type { Locale } from "@media/lib/site";
+import { localizedMediaUrl, mediaLanguageAlternates, type Locale } from "@media/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === "id" ? "Kebijakan Privasi" : "Privacy Policy", alternates: { canonical: "https://asakai.id/media/" + locale + "/privacy-policy" } };
+  return { title: locale === "id" ? "Kebijakan Privasi" : "Privacy Policy", alternates: { canonical: localizedMediaUrl(locale, "privacy-policy"), languages: mediaLanguageAlternates("privacy-policy") } };
 }
 
 export default async function PrivacyPolicyPage({ params }: { params: Promise<{ locale: Locale }> }) {

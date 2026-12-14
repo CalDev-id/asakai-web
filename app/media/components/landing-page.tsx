@@ -75,7 +75,7 @@ export function LandingPage({
               <Link className="hero-feature-card" href={"/" + locale + "/article/" + featured.slug}>
                 <div className={"hero-feature-visual article-visual-" + featured.categoryId}>
                   {featured.featuredImageUrl ? (
-                    <Image className="hero-feature-image" src={featured.featuredImageUrl} alt={featured.featuredImageAlt ?? featured.title} width={720} height={420} unoptimized />
+                    <Image className="hero-feature-image" src={featured.featuredImageUrl} alt={featured.featuredImageAlt ?? featured.title} width={720} height={420} sizes="(max-width: 900px) 100vw, 520px" fetchPriority="high" />
                   ) : <strong>{featured.symbol}</strong>}
                   <span>ASAKAI / FEATURE</span>
                   {featured.isSample && <small>{t.preview}</small>}

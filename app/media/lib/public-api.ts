@@ -1,11 +1,11 @@
 import type { PublicArticle } from "@media/lib/content";
 import type { CategoryId, Locale } from "@media/lib/site";
-import { mediaApiOrigin } from "@media/lib/server-api";
+import { mediaApiOrigin } from "@media/lib/config";
 
 async function fetchPublic<T>(path: string): Promise<T> {
   const response = await fetch(new URL(path, mediaApiOrigin), {
-    cache: "no-store",
-    headers: { accept: "application/json", "cache-control": "no-cache" },
+    next: { revalidate: 30 },
+    headers: { accept: "application/json" },
   });
   if (!response.ok) throw new Error("Konten Asakai Media belum dapat dimuat.");
   return response.json() as Promise<T>;
@@ -24,7 +24,11 @@ export async function getMediaPublicArticles(
 
 export async function getMediaPublicArticle(locale: Locale, slug: string) {
   const params = new URLSearchParams({ locale });
-  return fetchPublic<{ article: PublicArticle; related: PublicArticle[] }>(
+  return fetchPublic<{
+    article: PublicArticle;
+    related: PublicArticle[];
+    alternates?: Partial<Record<Locale, string>>;
+  }>(
     "/api/v1/public/articles/" + encodeURIComponent(slug) + "?" + params.toString(),
   );
 }

@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Admin Workspace",
   robots: { index: false, follow: false, nocache: true },
+  alternates: { canonical: null },
 };
 
 export default async function MediaAdminLayout({ children }: { children: ReactNode }) {

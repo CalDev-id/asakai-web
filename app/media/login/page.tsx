@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Admin Login",
   robots: { index: false, follow: false, nocache: true },
+  alternates: { canonical: null },
 };
 
 export default async function AdminLoginPage() {

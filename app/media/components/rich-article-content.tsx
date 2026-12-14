@@ -94,7 +94,7 @@ function renderNode(node: unknown, key: string): ReactNode {
       const title = typeof attrs.title === "string" ? attrs.title.slice(0, 220) : undefined;
       return (
         <figure key={key} className="rich-article-image">
-          <Image src={src} alt={alt} title={title} width={1200} height={800} unoptimized />
+          <Image src={src} alt={alt} title={title} width={1200} height={800} sizes="(max-width: 760px) calc(100vw - 32px), 760px" />
           {title ? <figcaption>{title}</figcaption> : null}
         </figure>
       );

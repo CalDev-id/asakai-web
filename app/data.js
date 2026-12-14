@@ -25,10 +25,10 @@ export const brands = [
   {
     "slug": "merch",
     "name": "Asakai Merch",
-    "mark": "a",
+    "mark": "M",
     "image": "/brands/asakai-merch.webp",
     "category": "Commerce",
-    "color": "#16A9D6",
+    "color": "#d18a32",
     "desc": "Streetwear dan merchandise yang terinspirasi budaya anime.",
     "status": "Direncanakan",
     "domain": "merch.asakai.id"

@@ -39,7 +39,7 @@ export function ArticleDetail({
 
           <div className={"article-detail-visual article-visual-" + article.categoryId}>
             {article.featuredImageUrl ? (
-              <Image className="article-detail-cover" src={article.featuredImageUrl} alt={article.featuredImageAlt ?? article.title} width={1200} height={675} unoptimized />
+              <Image className="article-detail-cover" src={article.featuredImageUrl} alt={article.featuredImageAlt ?? article.title} width={1200} height={675} sizes="(max-width: 760px) 100vw, 860px" />
             ) : <span className="article-detail-symbol">{article.symbol}</span>}
             <span className="article-visual-kicker">ASAKAI / EDITORIAL</span>
             <span className="article-visual-index">{article.categoryId.toUpperCase()}</span>

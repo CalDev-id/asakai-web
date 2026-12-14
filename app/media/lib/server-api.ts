@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { mediaApiOrigin } from "@media/lib/config";
 
-export const mediaApiOrigin = (process.env.ASAKAI_MEDIA_API_ORIGIN || "https://asakaimedia.caldev.my.id").replace(/\/+$/, "");
+export { mediaApiOrigin } from "@media/lib/config";
 
 export async function mediaServerFetch(path: string, init: RequestInit = {}) {
   const cookieStore = await cookies();

@@ -61,3 +61,18 @@ export function getCategory(id: string) {
 }
 
 export const siteName = "ASAKAI MEDIA";
+
+const MEDIA_PUBLIC_BASE = "https://asakai.id/media";
+
+export function localizedMediaUrl(locale: Locale, path = ""): string {
+  const suffix = path.split("/").filter(Boolean).join("/");
+  return MEDIA_PUBLIC_BASE + "/" + locale + (suffix ? "/" + suffix : "") + "/";
+}
+
+export function mediaLanguageAlternates(path = "") {
+  return {
+    id: localizedMediaUrl("id", path),
+    en: localizedMediaUrl("en", path),
+    "x-default": localizedMediaUrl("en", path),
+  };
+}

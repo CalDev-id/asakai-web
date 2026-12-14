@@ -17,7 +17,7 @@ export function ArticleCard({
     <article className="article-card">
       <Link className={"article-visual article-visual-" + article.categoryId} href={"/" + locale + "/article/" + article.slug} aria-label={article.title}>
         {article.featuredImageUrl ? (
-          <Image className="article-visual-image" src={article.featuredImageUrl} alt={article.featuredImageAlt ?? article.title} width={720} height={420} unoptimized />
+          <Image className="article-visual-image" src={article.featuredImageUrl} alt={article.featuredImageAlt ?? article.title} width={720} height={420} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" />
         ) : <span className="article-visual-symbol" aria-hidden="true">{article.symbol}</span>}
         <span className="article-visual-kicker">ASAKAI / EDITORIAL</span>
         <span className="article-visual-index">{article.categoryId.toUpperCase()}</span>
