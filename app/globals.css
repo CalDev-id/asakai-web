@@ -694,5 +694,5 @@ footer>.wrap{position:relative;}
 
 
 /* Disbot original logo: preserve the complete artwork without cropping. */
-.brand-mark.mark-disbot:has(img){background:#fff!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden;box-shadow:var(--logo-shadow)}
-.brand-mark.mark-disbot img{width:100%;height:100%;display:block;object-fit:contain!important;object-position:center;border-radius:0!important}
+.brand-mark.mark-disbot:has(img){background:#fff!important;padding:0!important;border:0!important;border-radius:50%!important;overflow:hidden;box-shadow:var(--logo-shadow)}
+.brand-mark.mark-disbot img{width:100%;height:100%;display:block;object-fit:contain!important;object-position:center;border-radius:50%!important}
