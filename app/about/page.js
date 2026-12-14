@@ -4,12 +4,6 @@ import {BrandMark} from "../components";
 import {brands} from "../data";
 
 export const metadata={title:"About",description:"Discover Asakai, an ecosystem connecting anime, digital communities, commerce, and technology."};
-const values=[
- ["Community first","Build around the people who share our interests."],
- ["Creative culture","Celebrate creativity and the stories that inspire us."],
- ["Digital innovation","Make technology useful, accessible, and meaningful."],
- ["Grow together","Create opportunities through collaboration."]
-];
 const stages=[
  {label:"ESTABLISHED COMMUNITY",desc:"Anime-focused social media and community content.",slugs:["websekai","shitpostsuki","wibusekai"]},
  {label:"IN DEVELOPMENT",desc:"Editorial media and Discord automation tools.",slugs:["media","disbot"]},
@@ -40,10 +34,6 @@ export default function About(){return <main className="about-page">
  <section className="wrap about-vision">
   <div className="eyebrow"><T id="VISI KAMI">OUR VISION</T></div><h2><T id="Ekosistem penuh">An ecosystem of</T> <em><T id="peluang baru.">possibilities.</T></em></h2>
   <p><T id="Menjadi ekosistem digital yang menghubungkan komunitas, kreativitas, dan teknologi untuk membuka peluang baru bagi generasi digital.">To become a digital ecosystem that connects communities, creativity, and technology to unlock new opportunities for the digital generation.</T></p>
- </section>
- <section className="wrap about-values">
-  <div className="eyebrow"><T>OUR VALUES</T></div><h2><T>What drives</T> <em>Asakai.</em></h2>
-  <div className="about-values-grid">{values.map(([title,desc])=><article key={title}><span className="about-value-mark" aria-hidden="true"/><h3><T>{title}</T></h3><p><T>{desc}</T></p></article>)}</div>
  </section>
  <section className="wrap about-direction">
   <div className="eyebrow"><T>OUR DIRECTION</T></div><h2><T>Building</T> <em><T>the ecosystem.</T></em></h2><p><T>A look at our current initiatives and what we are working towards.</T></p>
