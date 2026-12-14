@@ -39,7 +39,7 @@ if(hero){
    const positions=items.map(el=>({el,fx:el.offsetLeft+el.offsetWidth/2,fy:el.offsetTop+el.offsetHeight/2}));
    positions.sort((a,b)=>Math.atan2(a.fy-cy,a.fx-cx)-Math.atan2(b.fy-cy,b.fx-cx));
    const step=Math.PI*2/positions.length;
-   const firstAngle=Math.round(Math.atan2(positions[0].fy-cy,positions[0].fx-cx)/step)*step;
+   const firstAngle=-Math.PI/2-step;
    positions.forEach(({el,fx,fy},i)=>{
     const a=firstAngle+i*Math.PI*2/positions.length-(1-spin)*Math.PI*2;
     const x=cx+Math.cos(a)*radius*spawn,y=cy+Math.sin(a)*radius*spawn;

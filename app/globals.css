@@ -208,3 +208,16 @@ body{font-family:Outfit,Arial,sans-serif}
 .hero .hero-content[data-headline-phase=final]:not([data-hero-reveal=true])>p,.hero .hero-content[data-headline-phase=final]:not([data-hero-reveal=true])>.actions{opacity:0;visibility:hidden;pointer-events:none}
 .hero .hero-content[data-headline-phase=final][data-hero-reveal=true]>p,.hero .hero-content[data-headline-phase=final][data-hero-reveal=true]>.actions{animation:hero-rise .55s 0s both}
 @media(prefers-reduced-motion:reduce){.hero h1 .hero-type{transform:none!important;transition:none!important}.hero .hero-content>p,.hero .hero-content>.actions{opacity:1!important;visibility:visible!important;animation:none!important;pointer-events:auto}}
+
+/* Seven hero marks: reference-aligned final anchors; preserve Asakai artwork and motion. */
+.hero .orbit-0{left:10%;top:20%;right:auto;bottom:auto}
+.hero .orbit-1{left:82%;top:15%;right:auto;bottom:auto}
+.hero .orbit-2{left:5%;top:65%;right:auto;bottom:auto}
+.hero .orbit-3{left:85%;top:60%;right:auto;bottom:auto}
+.hero .orbit-4{left:50%;top:78%;right:auto;bottom:auto}
+.hero .orbit-5{left:48%;top:12%;right:auto;bottom:auto}
+.hero .orbit-6{left:22%;top:75%;right:auto;bottom:auto}
+@media(max-width:680px){
+ .hero .orbit-1{left:min(82%,calc(100% - 64px))}
+ .hero .orbit-3{left:min(85%,calc(100% - 64px))}
+}
