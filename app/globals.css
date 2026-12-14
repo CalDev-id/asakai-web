@@ -455,3 +455,32 @@ body{font-family:Outfit,Arial,sans-serif}
  .about-page .about-closing .wrap{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.about-page .about-collective-brand .brand-mark{transition:none}}
+
+/* About visual refinement: bold full-width mission and original brand collage. */
+.about-page .about-intro{padding:50px 0 66px}
+.about-page .about-intro .eyebrow{margin-bottom:30px;font-size:13px;letter-spacing:.08em}
+.about-page .about-intro h1{font-size:clamp(48px,5.7vw,82px);margin-bottom:26px}
+.about-page .about-intro p{max-width:540px;line-height:1.8;font-size:16px}
+.about-mission-band{background:#19385e;color:#f5f7fc;padding:78px 0 84px}
+:root[data-theme=dark] .about-mission-band{background:#172b49}
+.about-mission-layout{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:58px}
+.about-mission-copy .eyebrow{color:#8ee2f8;font-size:13px}
+.about-page .about-mission-copy h2{font-size:clamp(30px,3vw,43px);line-height:1.2;letter-spacing:-.03em;margin:24px 0 20px;color:#fff}
+.about-mission-copy h2 em{color:#8ee2f8}
+.about-mission-copy p{font-size:15px;line-height:1.85;color:#e3ecf9;margin:0 0 16px}
+.about-mission-numbers{display:flex;gap:54px;margin-top:30px;padding-top:24px;border-top:1px solid #ffffff30}
+.about-mission-numbers div{display:grid;gap:4px}
+.about-mission-numbers strong{font-size:36px;line-height:1.15;font-weight:800;color:#8ee2f8;letter-spacing:-.04em}
+.about-mission-numbers span{font-size:12px;color:#e3ecf9}
+.about-collage{position:relative;aspect-ratio:500/440;width:100%;max-width:560px;margin:auto;isolation:isolate}
+.about-collage-lines{position:absolute;inset:0;width:100%;height:100%;stroke:#8ee2f8;stroke-width:1.2;opacity:.33;pointer-events:none}
+.about-collage-brand{position:absolute;left:var(--x);top:var(--y);width:var(--size);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;transition:transform .25s;z-index:1}
+.about-collage-brand .brand-mark{width:100%;height:100%;font-size:clamp(20px,2.5vw,36px);box-shadow:0 5px 18px #0003}
+.about-collage-brand.has-art .brand-mark{box-shadow:0 0 0 7px #8ee2f84d,0 10px 26px #0003}
+.about-collage-brand:hover{transform:translate(-50%,-50%) scale(1.07);z-index:2}
+.about-page .about-vision{text-align:center;padding:76px 0 58px;border-bottom:1px solid var(--line)}
+.about-page .about-vision h2{margin:16px 0}
+.about-page .about-vision p{max-width:640px;margin:auto;color:var(--muted);font-size:16px;line-height:1.75}
+@media(max-width:900px){.about-mission-layout{gap:28px}.about-mission-band{padding:58px 0}.about-mission-copy p{font-size:14px}}
+@media(max-width:680px){.about-page .about-intro{padding:36px 0 40px}.about-page .about-intro .eyebrow{margin-bottom:18px;font-size:11px}.about-page .about-intro h1{font-size:clamp(42px,10.7vw,54px);margin-bottom:18px}.about-page .about-intro p{font-size:14px}.about-mission-band{padding:42px 0 36px}.about-mission-layout{grid-template-columns:1fr;gap:28px}.about-page .about-mission-copy h2{font-size:32px;margin-top:15px}.about-mission-copy p{font-size:14px}.about-mission-numbers{gap:36px;margin-top:24px;padding-top:20px}.about-mission-numbers strong{font-size:32px}.about-collage{max-width:380px}.about-collage-brand .brand-mark{font-size:clamp(16px,5vw,25px)}.about-page .about-vision{padding:44px 0 36px}.about-page .about-vision p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.about-collage-brand{transition:none}}
