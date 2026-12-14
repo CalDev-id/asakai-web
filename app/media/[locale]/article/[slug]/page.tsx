@@ -25,6 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         images: article.featuredImageUrl ? [{ url: article.featuredImageUrl, alt: article.featuredImageAlt ?? article.title }] : [],
       },
       twitter: { card: article.featuredImageUrl ? "summary_large_image" : "summary", title, description },
+      robots: article.isSample ? { index: false, follow: true } : { index: true, follow: true },
     };
   } catch {
     return { title: locale === "id" ? "Artikel tidak ditemukan" : "Article not found" };

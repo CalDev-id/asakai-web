@@ -7,12 +7,15 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
+  const articles = await getMediaPublicArticles(locale);
+  const hasRealContent = articles.some((article) => !article.isSample);
   return {
     title: locale === "id" ? "Anime, Manga, Gaming & Budaya Pop Jepang" : "Anime, Manga, Gaming & Japanese Pop Culture",
     description: locale === "id"
       ? "Berita, ulasan, dan perspektif tentang anime, manga, gaming, VTuber, dan budaya pop Jepang."
       : "News, reviews, and perspectives on anime, manga, gaming, VTubers, and Japanese pop culture.",
     alternates: { canonical: "https://asakai.id/media/" + locale },
+    robots: hasRealContent ? { index: true, follow: true } : { index: false, follow: true },
   };
 }
 
