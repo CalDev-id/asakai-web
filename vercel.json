@@ -26,13 +26,83 @@
       "statusCode": 301
     },
     {
-      "source": "/brands/:slug",
-      "destination": "/en/brands/:slug/",
+      "source": "/brands/media",
+      "destination": "/en/brands/media/",
       "statusCode": 301
     },
     {
-      "source": "/brands/:slug/",
-      "destination": "/en/brands/:slug/",
+      "source": "/brands/media/",
+      "destination": "/en/brands/media/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/websekai",
+      "destination": "/en/brands/websekai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/websekai/",
+      "destination": "/en/brands/websekai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/merch",
+      "destination": "/en/brands/merch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/merch/",
+      "destination": "/en/brands/merch/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/disbot",
+      "destination": "/en/brands/disbot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/disbot/",
+      "destination": "/en/brands/disbot/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/topup",
+      "destination": "/en/brands/topup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/topup/",
+      "destination": "/en/brands/topup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/waifu",
+      "destination": "/en/brands/waifu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/waifu/",
+      "destination": "/en/brands/waifu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/shitpostsuki",
+      "destination": "/en/brands/shitpostsuki/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/shitpostsuki/",
+      "destination": "/en/brands/shitpostsuki/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/wibusekai",
+      "destination": "/en/brands/wibusekai/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brands/wibusekai/",
+      "destination": "/en/brands/wibusekai/",
       "statusCode": 301
     },
     {
