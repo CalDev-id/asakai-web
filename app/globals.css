@@ -246,3 +246,27 @@ body{font-family:Outfit,Arial,sans-serif}
  #ecosystem .ecosystem-facts strong{font-size:clamp(30px,8vw,42px)}
  #ecosystem .ecosystem-facts small{font-size:11px;line-height:1.3;display:block}
 }
+
+/* Mobile hero composition: separate the artwork from the text and CTAs. */
+@media(max-width:680px){
+ .hero{--mobile-mark:clamp(46px,13.5vw,56px);min-height:max(560px,calc(100svh - 68px))}
+ .hero-content{width:calc(100% - 36px);padding:112px 0 126px}
+ .hero h1{font-size:clamp(29px,8.1vw,43px);line-height:1.08;margin:0 0 18px}
+ .hero h1 .typewriter{line-height:1.08}
+ .hero h1 .typewriter-second{margin-top:0}
+ .hero p{font-size:14px;line-height:1.65;max-width:330px}
+ .hero .actions{margin-top:22px;gap:8px;flex-wrap:nowrap}
+ .hero .actions .pill{font-size:clamp(10px,3.05vw,13px);padding:12px clamp(10px,3.1vw,16px);gap:6px;font-weight:700}
+ .hero .actions .primary span{font-size:0}
+ .hero .actions .primary span:after{content:"↗︎";font-size:12px}
+ .hero .orbit{width:var(--mobile-mark);height:var(--mobile-mark)}
+ .hero .orbit-0{left:calc(19% - var(--mobile-mark)/2);top:max(42px,calc(50% - 235px));right:auto;bottom:auto}
+ .hero .orbit-1{left:calc(81% - var(--mobile-mark)/2);top:max(42px,calc(50% - 235px));right:auto;bottom:auto}
+ .hero .orbit-5{left:calc(50% - var(--mobile-mark)/2);top:max(23px,calc(50% - 254px));right:auto;bottom:auto}
+ .hero .orbit-2{left:calc(12.5% - var(--mobile-mark)/2);bottom:max(50px,calc(50% - 235px));top:auto;right:auto}
+ .hero .orbit-6{left:calc(37.5% - var(--mobile-mark)/2);bottom:max(30px,calc(50% - 255px));top:auto;right:auto}
+ .hero .orbit-4{left:calc(62.5% - var(--mobile-mark)/2);bottom:max(30px,calc(50% - 255px));top:auto;right:auto}
+ .hero .orbit-3{left:calc(87.5% - var(--mobile-mark)/2);bottom:max(50px,calc(50% - 235px));top:auto;right:auto}
+ .hero .orbit:not(.orbit-image) .brand-mark{width:24px;height:24px;font-size:14px}
+ .hero .orbit:not(.orbit-image)>span:last-child{font-size:6.5px;max-width:44px}
+}
