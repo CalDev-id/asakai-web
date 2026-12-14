@@ -580,7 +580,7 @@ body{font-family:Outfit,Arial,sans-serif}
 .contact-hero-copy{position:relative;z-index:1;max-width:690px;animation:enter .7s ease both}
 .contact-hero-copy>.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 13px;letter-spacing:1.25px}
 .contact-hero-copy>.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
-.contact-hero h1{font-size:clamp(44px,5.8vw,76px);line-height:1.06;letter-spacing:-.045em;margin:23px 0 20px;font-weight:600;max-width:720px}
+.contact-hero h1{font-size:clamp(44px,5.8vw,76px);line-height:1.06;letter-spacing:-.045em;margin:23px 0 20px;font-weight:700;max-width:720px}
 .contact-hero h1 em,.contact-section-heading h2 em{background:linear-gradient(110deg,var(--accent),var(--accent2));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .contact-hero-copy>p{max-width:560px;color:var(--muted);font-size:16px;line-height:1.8;margin:0}
 .contact-hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:28px}
@@ -593,7 +593,7 @@ body{font-family:Outfit,Arial,sans-serif}
 .contact-art-orbit.orbit-b{width:65%;border-style:dashed;opacity:.8;animation:contact-orbit 34s linear infinite reverse}
 .contact-art-orbit.orbit-c{width:43%;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 0 70px var(--halo)}
 .contact-art-core{position:relative;z-index:2;width:158px;height:158px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:linear-gradient(145deg,var(--surface2),var(--surface));border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));box-shadow:0 18px 55px #0003,0 0 55px var(--halo);transform:rotate(-7deg)}
-.contact-art-core>span{font-size:33px;font-weight:600;letter-spacing:-1.3px;line-height:1}.contact-art-dot{color:var(--accent)}.contact-art-core small{font-size:8px;letter-spacing:2px;font-weight:700;color:var(--muted)}
+.contact-art-core>span{font-size:33px;font-weight:700;letter-spacing:-1.3px;line-height:1}.contact-art-dot{color:var(--accent)}.contact-art-core small{font-size:8px;letter-spacing:2px;font-weight:700;color:var(--muted)}
 .contact-art-spark{position:absolute;z-index:3;width:12px;height:12px;border:2px solid var(--accent);border-radius:4px;transform:rotate(45deg);box-shadow:0 0 15px var(--halo)}
 .contact-art-spark.spark-a{top:19%;right:18%}.contact-art-spark.spark-b{bottom:19%;left:18%;width:8px;height:8px;border-color:var(--accent2)}.contact-art-spark.spark-c{top:48%;left:5%;width:6px;height:6px}
 @keyframes contact-orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
