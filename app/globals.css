@@ -388,3 +388,70 @@ body{font-family:Outfit,Arial,sans-serif}
 @keyframes language-pop{from{opacity:0;transform:translateY(-5px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:760px){.site-header .language-toggle{height:36px;min-width:56px;padding:0 10px;gap:5px}.site-header .language-options{right:-42px;width:184px}}
 @media(prefers-reduced-motion:reduce){.site-header .language-options{animation:none}.site-header .language-toggle svg{transition:none}}
+
+/* About: story, purpose and real stages, without generic boxed cards. */
+.about-page .about-intro{padding:62px 0 66px;text-align:center;background-color:var(--surface);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:60px 60px;background-position:center;border-bottom:1px solid var(--line)}
+.about-page .about-intro h1{font-size:clamp(44px,5.4vw,70px);font-weight:900;letter-spacing:-.04em;line-height:1.1;margin:0 0 18px}
+.about-page .about-intro p{max-width:600px;margin:auto;color:var(--muted);font-size:16px;line-height:1.7}
+.about-page h2{font-size:clamp(31px,3.7vw,48px);line-height:1.12;font-weight:800;letter-spacing:-.045em;margin:12px 0 22px}
+.about-page .about-story{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px;padding:84px 0}
+.about-page .about-story-copy p,.about-page .about-purpose p,.about-page .about-direction>p,.about-page .about-closing p{color:var(--muted);font-size:16px;line-height:1.75;margin:0 0 20px;max-width:610px}
+.about-page .about-collective{--ring:136px;position:relative;width:100%;height:370px;display:grid;place-items:center;isolation:isolate}
+.about-page .about-collective:before,.about-page .about-collective:after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--ring)*2);height:calc(var(--ring)*2);transform:translate(-50%,-50%);border:1px solid var(--line);border-radius:50%;z-index:-1}
+.about-page .about-collective:after{width:calc(var(--ring)*2 + 65px);height:calc(var(--ring)*2 + 65px);border-style:dashed;opacity:.6}
+.about-page .about-collective-center{font-size:38px;font-weight:900;letter-spacing:-.075em;line-height:1;color:var(--ink)}
+.about-page .about-collective-center span{color:var(--accent)}
+.about-page .about-collective-brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--angle)) translateX(var(--ring)) rotate(calc(-1*var(--angle)));border-radius:50%}
+.about-page .about-collective-brand .brand-mark{width:68px;height:68px;font-size:29px;transition:transform .2s}
+.about-page .about-collective-brand:hover .brand-mark{transform:scale(1.1)}
+.about-page .about-purpose{padding:56px 0;background:var(--surface);border-block:1px solid var(--line)}
+.about-page .about-purpose-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.about-page .about-purpose article+article{border-left:1px solid var(--line);padding-left:56px}
+.about-page .about-purpose h2{font-size:clamp(28px,3.2vw,40px);margin:14px 0}
+.about-page .about-purpose p{margin-bottom:0}
+.about-page .about-values,.about-page .about-direction{padding:70px 0}
+.about-page .about-values-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:32px;border-top:1px solid var(--line)}
+.about-page .about-values-grid article{padding:24px 0 0}
+.about-page .about-value-mark{display:block;width:28px;height:4px;border-radius:4px;background:var(--accent);margin-bottom:22px}
+.about-page .about-values-grid h3{font-size:21px;line-height:1.3;letter-spacing:-.025em;margin:0 0 9px}
+.about-page .about-values-grid p,.about-page .about-stage-copy p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+.about-page .about-direction{padding-top:12px}
+.about-page .about-stages{border-top:1px solid var(--line);margin-top:30px}
+.about-page .about-stage{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.about-page .about-stage-label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink);margin-bottom:9px}
+.about-page .stage-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.about-page .stage-dot-1{background:var(--accent2)}
+.about-page .stage-dot-2{background:var(--muted)}
+.about-page .about-stage-brands{display:flex;flex-wrap:wrap;gap:12px 20px}
+.about-page .about-stage-brands a{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.about-page .about-stage-brands .brand-mark{width:40px;height:40px;font-size:18px;flex:none}
+.about-page .about-stage-arrow{color:var(--muted);font-size:12px}
+.about-page .about-stage-brands a:hover{color:var(--accent)}
+.about-page .about-closing{padding:48px 0;background:var(--surface);border-top:1px solid var(--line)}
+.about-page .about-closing .wrap{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.about-page .about-closing h2{margin-bottom:12px}
+.about-page .about-closing p{margin-bottom:0}
+@media(max-width:900px){.about-page .about-story{gap:24px}.about-page .about-collective{--ring:110px;height:310px}.about-page .about-collective-brand .brand-mark{width:55px;height:55px;font-size:24px}.about-page .about-purpose-grid{gap:32px}.about-page .about-purpose article+article{padding-left:28px}.about-page .about-values-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-page .about-stage{gap:22px}}
+@media(max-width:680px){
+ .about-page .about-intro{padding:40px 0 36px;background-size:36px 36px}
+ .about-page .about-intro h1{font-size:clamp(40px,10.6vw,54px);margin-bottom:14px}
+ .about-page .about-intro p{font-size:14px}
+ .about-page h2{font-size:34px;margin-bottom:16px}
+ .about-page .about-story{grid-template-columns:1fr;gap:20px;padding:46px 0 36px}
+ .about-page .about-story-copy p,.about-page .about-purpose p,.about-page .about-direction>p,.about-page .about-closing p{font-size:15px}
+ .about-page .about-collective{--ring:clamp(91px,29vw,115px);height:290px}
+ .about-page .about-collective-center{font-size:31px}
+ .about-page .about-collective-brand .brand-mark{width:50px;height:50px;font-size:23px}
+ .about-page .about-purpose{padding:36px 0}
+ .about-page .about-purpose-grid{grid-template-columns:1fr;gap:26px}
+ .about-page .about-purpose article+article{padding:26px 0 0;border-left:0;border-top:1px solid var(--line)}
+ .about-page .about-values,.about-page .about-direction{padding:42px 0}
+ .about-page .about-values-grid{gap:24px 18px;margin-top:24px}
+ .about-page .about-values-grid article{padding-top:18px}
+ .about-page .about-values-grid h3{font-size:18px}
+ .about-page .about-direction{padding-top:0}
+ .about-page .about-stage{grid-template-columns:1fr;gap:18px;padding:22px 0}
+ .about-page .about-stage-brands{gap:13px 17px}
+ .about-page .about-closing .wrap{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.about-page .about-collective-brand .brand-mark{transition:none}}
