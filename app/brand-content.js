@@ -49,7 +49,7 @@ export const brandSeoContent = {
       ]
     },
     "en": {
-      "title": "Websekai: Indonesian Anime Community, Memes & Gaming",
+      "title": "Websekai: Anime Community, Memes & Gaming",
       "description": "Websekai is an Indonesian anime community covering anime updates, memes, gaming, VTubers, and slice-of-life interests.",
       "keywords": [
         "Indonesian anime community",
@@ -81,7 +81,7 @@ export const brandSeoContent = {
       ]
     },
     "en": {
-      "title": "Shitpostsuki: Anime Memes, Fandom Humor & Entertainment",
+      "title": "Shitpostsuki: Anime Memes & Humor",
       "description": "Shitpostsuki shares anime memes, fandom humor, and light entertainment for Indonesia's anime community.",
       "keywords": [
         "anime memes Indonesia",
