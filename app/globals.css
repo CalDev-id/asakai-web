@@ -504,16 +504,3 @@ body{font-family:Outfit,Arial,sans-serif}
  .about-page .about-timeline-brands a{font-size:10px;padding-right:8px}
  .about-page .about-timeline-brands .brand-mark{width:27px;height:27px;min-width:27px}
 }
-
-
-/* Original three-column milestone cards below the current mission section. */
-.about-page .about-original-timeline{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:none;margin:0;padding:0}
-.about-page .about-original-timeline:before,.about-page .about-original-timeline:after{display:none}
-.about-page .about-original-timeline article,.about-page .about-original-timeline article:nth-child(even),.about-page .about-original-timeline article:nth-child(3){position:relative;grid-column:auto;grid-row:auto;align-self:stretch;padding:23px;border:1px solid var(--line);border-radius:16px;background:var(--surface);transform:none}
-.about-page .about-original-timeline article:after{display:none}
-.about-page .about-original-timeline article>small{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:1px}
-.about-page .about-original-timeline h3{font-size:20px;line-height:1.3;margin:12px 0 7px}
-.about-page .about-original-timeline p{color:var(--muted);font-size:13px;margin:0}
-@media(max-width:680px){
- .about-page .about-original-timeline{grid-template-columns:1fr;gap:15px}
-}
