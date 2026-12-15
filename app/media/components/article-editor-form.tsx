@@ -7,6 +7,7 @@ import type { JSONContent } from "@tiptap/core";
 import { Globe2, LoaderCircle, Save, Star } from "lucide-react";
 import Image from "next/image";
 import { RichTextEditor } from "@media/components/rich-text-editor";
+import { normalizeUploadedMediaUrl } from "@media/lib/media-url";
 
 type Locale = "id" | "en";
 type ArticleSaveInput = {
@@ -119,9 +120,7 @@ export function ArticleEditorForm({
         setImageError(result.error ?? "Gambar gagal diunggah.");
         return;
       }
-      const uploadedUrl = result.asset.storageKey
-        ? "/media/assets/" + result.asset.storageKey
-        : result.url?.replace(/^\/media\//, "/media/assets/");
+      const uploadedUrl = normalizeUploadedMediaUrl(result.asset, result.url);
       if (!uploadedUrl) {
         setImageError("URL gambar tidak tersedia setelah upload.");
         return;

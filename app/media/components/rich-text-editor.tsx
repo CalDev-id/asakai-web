@@ -5,6 +5,7 @@ import { EditorContent, useEditor, type JSONContent } from "@tiptap/react";
 import { StarterKit } from "@tiptap/starter-kit";
 import { Image } from "@tiptap/extension-image";
 import { Placeholder } from "@tiptap/extension-placeholder";
+import { normalizeUploadedMediaUrl } from "@media/lib/media-url";
 import {
   Bold,
   Heading2,
@@ -99,9 +100,7 @@ export function RichTextEditor({
       form.set("altText", file.name.slice(0, 220));
       const response = await fetch("/media/api/admin/media", { method: "POST", body: form });
       const result = await response.json() as { error?: string; url?: string; asset?: { storageKey?: string } };
-      const imageUrl = result.asset?.storageKey
-        ? "/media/assets/" + result.asset.storageKey
-        : result.url?.replace(/^\/media\//, "/media/assets/");
+      const imageUrl = normalizeUploadedMediaUrl(result.asset, result.url);
       if (!response.ok || !imageUrl) {
         setUploadError(result.error ?? "Gambar gagal diunggah.");
         return;
