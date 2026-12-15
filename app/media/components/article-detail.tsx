@@ -15,6 +15,11 @@ export function ArticleDetail({
   related: PublicArticleSummary[];
   locale: Locale;
 }) {
+  const formatDate = (date: string) => new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
+    dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Jakarta",
+  }).format(new Date(date)) + " WIB";
+  const published = article.publishedAt && Number.isFinite(Date.parse(article.publishedAt)) ? article.publishedAt : undefined;
+  const updated = article.updatedAt && published && Date.parse(article.updatedAt) - Date.parse(published) >= 60000 ? article.updatedAt : undefined;
   return (
     <div className="content-page">
       <div className="container article-container">
@@ -35,6 +40,10 @@ export function ArticleDetail({
               <span className="byline-separator">·</span>
               <span><Clock3 size={14} /> {article.readMinutes} {locale === "id" ? "menit baca" : "min read"}</span>
             </div>
+            {!article.isSample && published && <p className="article-byline">
+              <time dateTime={published}>{locale === "id" ? "Terbit" : "Published"}: {formatDate(published)}</time>
+              {updated && <><span className="byline-separator">·</span><time dateTime={updated}>{locale === "id" ? "Diperbarui" : "Updated"}: {formatDate(updated)}</time></>}
+            </p>}
           </header>
 
           <div className={"article-detail-visual article-visual-" + article.categoryId}>

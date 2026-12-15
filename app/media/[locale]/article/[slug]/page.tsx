@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { articleStructuredData, serializeArticleSchema } from "@media/lib/article-schema";
 import { ArticleDetail } from "@media/components/article-detail";
 import { getMediaPublicArticle } from "@media/lib/public-api";
 import { localizedMediaUrl, type Locale } from "@media/lib/site";
@@ -32,9 +33,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title,
         description,
         type: "article",
+        url: localizedMediaUrl(locale, "article/" + article.slug),
+        publishedTime: article.publishedAt,
+        modifiedTime: article.updatedAt,
+        authors: article.authorName ? [article.authorName] : [],
         images: article.featuredImageUrl ? [{ url: article.featuredImageUrl, alt: article.featuredImageAlt ?? article.title }] : [],
       },
-      twitter: { card: article.featuredImageUrl ? "summary_large_image" : "summary", title, description },
+      twitter: { card: article.featuredImageUrl ? "summary_large_image" : "summary", title, description, images: article.featuredImageUrl ? [article.featuredImageUrl] : [] },
       robots: article.isSample ? { index: false, follow: true } : { index: true, follow: true },
     };
   } catch {
@@ -46,7 +51,11 @@ export default async function ArticlePage({ params }: PageProps) {
   const { locale, slug } = await params;
   try {
     const { article, related } = await getMediaPublicArticle(locale, slug);
-    return <ArticleDetail article={article} related={related} locale={locale} />;
+    const schema = articleStructuredData(article, locale, localizedMediaUrl(locale, "article/" + article.slug));
+    return <>
+      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeArticleSchema(schema) }} />}
+      <ArticleDetail article={article} related={related} locale={locale} />
+    </>;
   } catch {
     notFound();
   }
