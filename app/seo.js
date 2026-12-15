@@ -2,8 +2,8 @@ const SITE_URL = "https://asakai.id";
 const SOCIAL_IMAGE = "/brands/asakai-media.webp";
 
 const KEYWORDS = {
-  id: ["Asakai", "media anime Indonesia", "komunitas anime Indonesia"],
-  en: ["Asakai", "Indonesian anime media", "anime community Indonesia"]
+  id: ["Asakai Indonesia", "ekosistem anime Indonesia", "komunitas digital Indonesia"],
+  en: ["Asakai Indonesia", "Indonesian anime ecosystem", "digital communities Indonesia"]
 };
 
 function normalizePath(path = "/") {
@@ -13,7 +13,7 @@ function normalizePath(path = "/") {
 
 export function createPageMetadata(locale, {
   path = "/",
-  title = "Asakai - Media Anime Indonesia",
+  title = "Asakai Indonesia | Ekosistem Anime & Digital",
   description,
   keywords = []
 }) {
@@ -22,7 +22,7 @@ export function createPageMetadata(locale, {
   const localizedUrl = (code) => `${SITE_URL}/${code}${route}`;
   const canonical = localizedUrl(lang);
   const fullTitle = title.toLowerCase().includes("asakai") ? title : `${title} | Asakai`;
-  const pageDescription = description || "Asakai connects anime communities, media, creativity, and technology in Indonesia.";
+  const pageDescription = description || "Asakai is an Indonesian anime and digital ecosystem connecting communities, editorial media, creativity, and technology.";
 
   return {
     title: { absolute: fullTitle },
@@ -48,7 +48,7 @@ export function createPageMetadata(locale, {
         url: SOCIAL_IMAGE,
         width: 1200,
         height: 1200,
-        alt: "Asakai - Media Anime Indonesia"
+        alt: "Asakai - Indonesian Anime & Digital Ecosystem"
       }]
     },
     twitter: {

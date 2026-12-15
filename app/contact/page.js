@@ -5,8 +5,8 @@ import {createPageMetadata} from "../seo";
 
 export const metadata=createPageMetadata("en",{
  path:"/contact/",
- title:"Contact",
- description:"Contact Asakai for Indonesian anime media partnerships, brand collaborations, creative projects, and digital technology inquiries.",
+ title:"Contact Asakai | Partnerships & Collaboration",
+ description:"Contact Asakai about media partnerships, brand collaborations, creative projects, and digital technology inquiries.",
  keywords:["contact Asakai","anime media partnerships","brand collaborations","creative partnerships"]
 });
 

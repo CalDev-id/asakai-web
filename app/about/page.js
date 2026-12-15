@@ -7,8 +7,8 @@ import {createPageMetadata} from "../seo";
 
 export const metadata=createPageMetadata("en",{
  path:"/about/",
- title:"About",
- description:"Discover Asakai, an Indonesian anime media and digital ecosystem connecting fan communities, creative projects, commerce, and technology.",
+ title:"About Asakai | Anime & Digital Ecosystem",
+ description:"Discover Asakai’s story and vision as an Indonesian digital ecosystem connecting anime communities, editorial media, creative projects, and technology.",
  keywords:["Asakai Indonesia","anime media ecosystem","digital media Indonesia","anime fan community"]
 });
 const stages=[

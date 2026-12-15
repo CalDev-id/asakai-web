@@ -6,12 +6,12 @@ export async function generateMetadata({params}){
  const isId=locale==="id";
  return createPageMetadata(locale,{
   path:"/",
-  title:isId?"Asakai - Media Anime Indonesia":"Asakai - Indonesian Anime Media",
+  title:isId?"Asakai Indonesia | Ekosistem Anime & Digital":"Asakai | Indonesian Anime & Digital Ecosystem",
   description:isId
-   ?"Asakai adalah ekosistem media anime Indonesia untuk berita anime, informasi anime terbaru, manga, komunitas penggemar, dan budaya pop Jepang."
-   :"Asakai is an Indonesian anime media ecosystem for anime news, updates, manga, fan communities, and Japanese pop culture.",
+   ?"Asakai adalah ekosistem anime dan digital Indonesia yang menghubungkan komunitas, media editorial, kreativitas, dan teknologi melalui berbagai brand."
+   :"Asakai is an Indonesian anime and digital ecosystem connecting communities, editorial media, creativity, and technology through distinct brands.",
   keywords:isId
-   ?["berita anime Indonesia","informasi anime terbaru","anime terbaru","manga","budaya pop Jepang"]
-   :["anime news Indonesia","anime updates","manga","Japanese pop culture","anime fan communities"]
+   ?["Asakai Indonesia","ekosistem anime Indonesia","komunitas anime Indonesia","media digital Indonesia"]
+   :["Asakai Indonesia","Indonesian anime ecosystem","anime communities","digital media Indonesia"]
  });
 }

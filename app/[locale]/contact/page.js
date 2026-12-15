@@ -6,10 +6,10 @@ export async function generateMetadata({params}){
  const isId=locale==="id";
  return createPageMetadata(locale,{
   path:"/contact/",
-  title:isId?"Kontak":"Contact",
+  title:isId?"Kontak Asakai | Kerja Sama & Kolaborasi":"Contact Asakai | Partnerships & Collaboration",
   description:isId
-   ?"Hubungi Asakai untuk kerja sama media anime, kemitraan brand, kolaborasi kreatif, dan proyek teknologi digital."
-   :"Contact Asakai for anime media partnerships, brand collaborations, creative projects, and digital technology inquiries.",
+   ?"Hubungi Asakai untuk pertanyaan tentang kerja sama media, kemitraan brand, kolaborasi kreatif, dan proyek teknologi digital."
+   :"Contact Asakai about media partnerships, brand collaborations, creative projects, and digital technology inquiries.",
   keywords:isId
    ?["kontak Asakai","kerja sama media anime","kemitraan brand","kolaborasi kreatif"]
    :["contact Asakai","anime media partnerships","brand collaborations","creative partnerships"]

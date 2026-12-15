@@ -5,8 +5,8 @@ import {createPageMetadata} from "../seo";
 
 export const metadata=createPageMetadata("en",{
  path:"/brands/",
- title:"Our Brands",
- description:"Explore Asakai brands across Indonesian anime media, fan communities, creative projects, digital products, and technology.",
+ title:"Asakai Brands | Anime Media, Communities & Technology",
+ description:"Explore Asakai brands and initiatives across anime media, fan communities, creative products, and digital technology.",
  keywords:["anime media brands","anime communities","digital brands Indonesia","creative digital ecosystem"]
 });
 export default function Brands(){return <main className="brands-gallery">

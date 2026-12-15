@@ -6,10 +6,10 @@ export async function generateMetadata({params}){
  const isId=locale==="id";
  return createPageMetadata(locale,{
   path:"/brands/",
-  title:isId?"Brand":"Brands",
+  title:isId?"Brand Asakai | Media Anime, Komunitas & Teknologi":"Asakai Brands | Anime Media, Communities & Technology",
   description:isId
-   ?"Jelajahi brand Asakai: media anime Indonesia, komunitas anime, konten kreatif, merchandise, dan teknologi digital."
-   :"Explore Asakai brands across Indonesian anime media, fan communities, creative merchandise, and digital technology.",
+   ?"Jelajahi brand Asakai yang bergerak di media anime, komunitas penggemar, produk kreatif, dan teknologi digital."
+   :"Explore Asakai brands and initiatives across anime media, fan communities, creative products, and digital technology.",
   keywords:isId
    ?["brand anime Indonesia","media anime","komunitas anime","brand digital Indonesia","ekosistem kreatif"]
    :["anime media brands","anime communities","digital brands Indonesia","creative digital ecosystem"]

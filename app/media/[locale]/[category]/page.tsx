@@ -23,14 +23,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const languages = hasRealContent && hasAlternateContent ? mediaLanguageAlternates(category) : undefined;
 
   if (category === "news") return {
-    title: locale === "id" ? "Berita & Editorial" : "News & Editorial",
-    description: locale === "id" ? "Berita dan cerita terbaru dari Asakai Media." : "The latest news and stories from Asakai Media.",
+    title: locale === "id" ? "Berita Anime & Budaya Pop Jepang" : "Anime News & Japanese Pop Culture",
+    description: locale === "id" ? "Ikuti berita anime terbaru, kabar manga, VTuber, gaming, dan perkembangan budaya pop Jepang melalui liputan editorial Asakai Media." : "Follow anime news, manga updates, VTuber stories, gaming coverage, and Japanese pop culture through Asakai Media’s editorial reporting.",
     alternates: { canonical: localizedMediaUrl(locale, "news"), ...(languages ? { languages } : {}) },
     robots: hasRealContent ? { index: true, follow: true } : { index: false, follow: true },
   };
   const item = getCategory(category);
   return item ? {
-    title: item.name[locale],
+    title: item.seoTitle[locale],
     description: item.description[locale],
     alternates: { canonical: localizedMediaUrl(locale, category), ...(languages ? { languages } : {}) },
     robots: hasRealContent ? { index: true, follow: true } : { index: false, follow: true },

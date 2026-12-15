@@ -8,7 +8,7 @@ export const brands = [
     "color": "#e24c58",
     "desc": "Informasi anime, manga, hiburan, dan budaya pop Jepang.",
     "status": "Live",
-    "domain": "media.asakai.id"
+    "domain": "asakai.id/media"
   },
   {
     "slug": "websekai",

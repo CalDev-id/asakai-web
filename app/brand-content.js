@@ -12,7 +12,7 @@ export const brandSeoContent = {
       "heading": "Media anime dan budaya pop Jepang",
       "paragraphs": [
         "Asakai Media berfokus pada informasi seputar anime, manga, hiburan, dan budaya pop Jepang bagi pembaca Indonesia. Cakupan tersebut memberi ruang untuk mengikuti kabar anime, mengenal karya yang sedang dibicarakan, serta memahami perkembangan hiburan Jepang yang menarik perhatian komunitas penggemar.",
-        "Sebagai bagian editorial dari ekosistem Asakai, Asakai Media memiliki peran berbeda dari kanal komunitas dan produk digital lainnya. Platform ini ditujukan bagi pembaca yang ingin menemukan informasi dan topik hiburan Jepang dalam satu tempat. Situs editorial Asakai Media tersedia melalui media.asakai.id."
+        "Sebagai bagian editorial dari ekosistem Asakai, Asakai Media memiliki peran berbeda dari kanal komunitas dan produk digital lainnya. Platform ini ditujukan bagi pembaca yang ingin menemukan informasi dan topik hiburan Jepang dalam satu tempat. Situs editorial Asakai Media terintegrasi di asakai.id/media."
       ]
     },
     "en": {
@@ -27,7 +27,7 @@ export const brandSeoContent = {
       "heading": "Anime media and Japanese pop culture",
       "paragraphs": [
         "Asakai Media focuses on anime, manga, entertainment, and Japanese pop culture for readers in Indonesia. Its editorial scope gives fans a place to follow anime updates, discover works being discussed, and explore developments across Japanese entertainment that matter to the community.",
-        "As the editorial brand within the Asakai ecosystem, Asakai Media has a different role from its community channels and digital products. It is intended for readers who want information and entertainment topics gathered in one place. The editorial platform is available at media.asakai.id."
+        "As the editorial brand within the Asakai ecosystem, Asakai Media has a different role from its community channels and digital products. It is intended for readers who want information and entertainment topics gathered in one place. The editorial platform is integrated at asakai.id/media."
       ]
     }
   },
