@@ -8,6 +8,7 @@ import { Globe2, LoaderCircle, Save, Star } from "lucide-react";
 import Image from "next/image";
 import { RichTextEditor } from "@media/components/rich-text-editor";
 import { normalizeUploadedMediaUrl } from "@media/lib/media-url";
+import { invalidateAdminData } from "@media/lib/admin-data";
 
 type Locale = "id" | "en";
 type ArticleSaveInput = {
@@ -127,6 +128,7 @@ export function ArticleEditorForm({
       }
       setFeaturedImageId(result.asset.id);
       setFeaturedImagePreview({ url: uploadedUrl, originalName: result.asset.originalName, source: "uploaded" });
+      invalidateAdminData("media");
     } catch {
       setImageError("Tidak dapat menghubungi layanan upload gambar.");
     } finally {
@@ -161,6 +163,7 @@ export function ArticleEditorForm({
           setError(result.error ?? "Artikel gagal diterbitkan. Periksa kembali data dan sesi login.");
           return;
         }
+        invalidateAdminData("dashboard", "articles", "articles/" + result.postId);
         // The destination page fetches the saved article itself; refreshing
         // again here would issue a second Server Component request.
         router.replace("/media/admin/articles/" + result.postId);

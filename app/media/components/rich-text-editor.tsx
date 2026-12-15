@@ -6,6 +6,7 @@ import { StarterKit } from "@tiptap/starter-kit";
 import { Image } from "@tiptap/extension-image";
 import { Placeholder } from "@tiptap/extension-placeholder";
 import { normalizeUploadedMediaUrl } from "@media/lib/media-url";
+import { invalidateAdminData } from "@media/lib/admin-data";
 import {
   Bold,
   Heading2,
@@ -106,6 +107,7 @@ export function RichTextEditor({
         return;
       }
       editor.chain().focus().setImage({ src: imageUrl, alt: file.name.slice(0, 220) }).run();
+      invalidateAdminData("media");
     } catch {
       setUploadError("Tidak dapat menghubungi layanan upload gambar.");
     } finally {

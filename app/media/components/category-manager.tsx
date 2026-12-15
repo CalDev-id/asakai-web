@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Check, LoaderCircle, Save } from "lucide-react";
+import { invalidateAdminData } from "@media/lib/admin-data";
 
 type CategoryFormData = {
   id: string;
@@ -44,6 +45,7 @@ export function CategoryManager({ categories }: { categories: CategoryFormData[]
       });
       const result = await response.json() as { error?: string };
       const ok = response.ok;
+      if (ok) invalidateAdminData("categories", "articles");
       setFeedback((current) => ({
         ...current,
         [item.id]: ok

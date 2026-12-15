@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { LoaderCircle, LockKeyhole, UserCheck, UserPlus, UserX } from "lucide-react";
+import { invalidateAdminData } from "@media/lib/admin-data";
 
 type AdminUser = {
   id: string;
@@ -37,6 +38,7 @@ export function AdminUserManager({ users: initialUsers }: { users: AdminUser[] }
         return;
       }
       setUsers((current) => [result.user!, ...current]);
+      invalidateAdminData("users");
       setName("");
       setEmail("");
       setPassword("");
@@ -64,6 +66,7 @@ export function AdminUserManager({ users: initialUsers }: { users: AdminUser[] }
         return;
       }
       setUsers((current) => current.map((item) => item.id === user.id ? result.user! : item));
+      invalidateAdminData("users");
       setMessage(user.disabledAt ? "Akun Admin diaktifkan." : "Akun Admin dinonaktifkan.");
     } catch {
       setMessage("Layanan pengguna tidak dapat dihubungi.");
@@ -89,6 +92,7 @@ export function AdminUserManager({ users: initialUsers }: { users: AdminUser[] }
         body: JSON.stringify({ password: nextPassword }),
       });
       const result = await response.json() as { error?: string };
+      if (response.ok) invalidateAdminData("users");
       setMessage(response.ok ? "Password Admin berhasil diperbarui dan sesi lamanya dicabut." : result.error ?? "Password gagal diperbarui.");
     } catch {
       setMessage("Layanan pengguna tidak dapat dihubungi.");

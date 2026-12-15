@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { LoaderCircle, Trash2 } from "lucide-react";
+import { invalidateAdminData } from "@media/lib/admin-data";
 
 export function DeleteArticleButton({ id }: { id: string }) {
   const [pending, startTransition] = useTransition();
@@ -18,6 +19,7 @@ export function DeleteArticleButton({ id }: { id: string }) {
           setError(result.error ?? "Artikel gagal dihapus.");
           return;
         }
+        invalidateAdminData("dashboard", "articles", "articles/" + id);
         // Reload the list after a destructive change so a prefetched stale
         // article table cannot reappear from the client router cache.
         window.location.replace("/media/admin/articles/");
