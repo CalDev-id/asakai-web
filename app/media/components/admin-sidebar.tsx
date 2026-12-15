@@ -1,6 +1,3 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import Link from "@media/components/media-link";
 import {
   BookOpen,
@@ -11,8 +8,8 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import { AdminNavLink } from "@media/components/admin-nav-link";
 import { AdminSignOutButton } from "@media/components/admin-signout-button";
-import { isAdminNavigationActive } from "@media/lib/admin-navigation";
 
 const items = [
   { label: "Ringkasan", href: "/admin", icon: LayoutDashboard, disabled: false },
@@ -24,8 +21,6 @@ const items = [
 ];
 
 export function AdminSidebar({ isSuperAdmin = false }: { isSuperAdmin?: boolean }) {
-  const pathname = usePathname();
-
   return (
     <aside className="admin-sidebar">
       <div className="admin-brand">
@@ -46,17 +41,9 @@ export function AdminSidebar({ isSuperAdmin = false }: { isSuperAdmin?: boolean 
               <Icon size={16} />{label}<span className="admin-soon">Soon</span>
             </span>
           ) : (
-            <Link
-              className={"admin-nav-item" + (isAdminNavigationActive(pathname, href) ? " admin-nav-item-active" : "")}
-              href={href}
-              // Full prefetch warms the complete dynamic route before navigation.
-              // Media Library stays opt-in because its audit response is heavier.
-              prefetch={href !== "/admin/media"}
-              aria-current={isAdminNavigationActive(pathname, href) ? "page" : undefined}
-              key={label}
-            >
+            <AdminNavLink href={href} prefetch={href !== "/admin/media"} key={label}>
               <Icon size={16} />{label}
-            </Link>
+            </AdminNavLink>
           ),
         )}
       </nav>
