@@ -39,6 +39,8 @@ export function RichTextEditor({
   placeholder: string;
 }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const lastValueRef = useRef(value ?? EMPTY_DOCUMENT);
+  const lastEmittedValueRef = useRef<JSONContent | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadError, setUploadError] = useState("");
   const editor = useEditor({
@@ -55,16 +57,23 @@ export function RichTextEditor({
         "aria-label": "Article body editor",
       },
     },
-    onUpdate: ({ editor: currentEditor }) => onChange(currentEditor.getJSON()),
+    onUpdate: ({ editor: currentEditor }) => {
+      const nextValue = currentEditor.getJSON();
+      lastEmittedValueRef.current = nextValue;
+      onChange(nextValue);
+    },
   });
 
   useEffect(() => {
-    if (!editor) return;
-    const current = JSON.stringify(editor.getJSON());
-    const next = JSON.stringify(value ?? EMPTY_DOCUMENT);
-    if (current !== next) {
-      editor.commands.setContent(value ?? EMPTY_DOCUMENT, { emitUpdate: false });
+    if (!editor || lastValueRef.current === value) return;
+
+    const nextValue = value ?? EMPTY_DOCUMENT;
+    if (lastEmittedValueRef.current !== value) {
+      editor.commands.setContent(nextValue, { emitUpdate: false });
     }
+
+    lastValueRef.current = nextValue;
+    lastEmittedValueRef.current = null;
   }, [editor, value]);
 
   if (!editor) {
