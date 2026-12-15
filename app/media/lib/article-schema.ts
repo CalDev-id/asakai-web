@@ -1,5 +1,6 @@
 import type { PublicArticle } from "./content";
 import type { Locale } from "./site";
+import { mediaOrganizationId } from "../../entity-schema.js";
 
 const origin = "https://asakai.id";
 
@@ -31,7 +32,7 @@ export function articleStructuredData(article: PublicArticle, locale: Locale, ca
     ...(published ? { datePublished: published } : {}),
     ...(modified && (!published || modified >= published) ? { dateModified: modified } : {}),
     ...(article.authorName.trim() ? { author: { "@type": "Person", name: article.authorName } } : {}),
-    publisher: { "@id": origin + "/#organization" },
+    publisher: { "@id": mediaOrganizationId },
   };
 }
 

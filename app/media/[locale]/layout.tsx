@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import { brands } from "../../data";
+import { brandSeoContent } from "../../brand-content";
+import { brandEntity, serializeEntitySchema } from "../../entity-schema";
 import { notFound } from "next/navigation";
 import { PublicShell } from "@media/components/public-shell";
 import type { Locale } from "@media/lib/site";
@@ -19,5 +22,10 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (locale !== "id" && locale !== "en") notFound();
-  return <PublicShell locale={locale as Locale}>{children}</PublicShell>;
+  const media = brands.find(brand => brand.slug === "media")!;
+  const entity = brandEntity(media, locale, brandSeoContent.media[locale].description);
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeEntitySchema({ "@context": "https://schema.org", ...entity }) }} />
+    <PublicShell locale={locale as Locale}>{children}</PublicShell>
+  </>;
 }

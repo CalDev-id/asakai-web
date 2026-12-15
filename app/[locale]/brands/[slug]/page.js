@@ -3,6 +3,7 @@ import {brands} from "../../../data";
 import {brandSeoContent} from "../../../brand-content";
 import {createPageMetadata} from "../../../seo";
 import {serializeBreadcrumb} from "../../../breadcrumb-schema";
+import {brandProfileEntities,serializeEntitySchema} from "../../../entity-schema";
 export const dynamicParams=false;
 export function generateStaticParams(){return getBrandParams()}
 
@@ -16,6 +17,7 @@ export default async function LocalizedBrandPage({params}){
    {name:locale==="id"?"Brand Kami":"Our Brands",url:base+"/brands/"},
    {name:brand.name,url:base+"/brands/"+slug+"/"},
   ])}}/>}
+  {brand && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeEntitySchema(brandProfileEntities(brand,locale,brandSeoContent[slug]?.[locale]?.description||brand.desc))}}/>}
   <BrandPage params={{slug}} locale={locale}/>
  </>;
 }

@@ -10,6 +10,7 @@ test("real articles include canonical, visible title, author, image and actual d
   assert.equal(data.mainEntityOfPage["@id"], canonical);
   assert.equal(data.headline, article.title);
   assert.equal(data.author.name, article.authorName);
+  assert.equal(data.publisher["@id"],"https://asakai.id/media/#organization");
   assert.deepEqual(data.image, ["https://asakai.id/media/assets/example.webp"]);
   assert.equal(data.datePublished, "2026-12-15T01:00:00.000Z");
   assert.equal(data.dateModified, "2026-12-15T02:00:00.000Z");

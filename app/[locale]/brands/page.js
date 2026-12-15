@@ -1,6 +1,16 @@
 import Brands from "../../brands/page";
 import {createPageMetadata} from "../../seo";
-export default Brands;
+import {brands} from "../../data";
+import {brandSeoContent} from "../../brand-content";
+import {brandDirectoryEntities,serializeEntitySchema} from "../../entity-schema";
+
+export default async function LocalizedBrands({params}){
+ const {locale}=await params;
+ return <>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeEntitySchema(brandDirectoryEntities(brands,locale,brandSeoContent))}}/>
+  <Brands/>
+ </>;
+}
 export async function generateMetadata({params}){
  const {locale}=await params;
  const isId=locale==="id";

@@ -1,4 +1,6 @@
 import SiteFrame from "./site-frame";
+import { brands } from "./data";
+import { rootEntities, serializeEntitySchema } from "./entity-schema";
 import "./globals.css";
 
 export const metadata = {
@@ -43,31 +45,7 @@ export const metadata = {
   },
 };
 
-const structuredData = JSON.stringify({
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://asakai.id/#organization",
-      name: "Asakai",
-      alternateName: ["Asakai Media Indonesia"],
-      url: "https://asakai.id/",
-      logo: { "@type": "ImageObject", url: "https://asakai.id/brands/asakai-media.webp", width: 1200, height: 1200 },
-      description: "An Indonesian anime media and digital ecosystem connecting communities, creativity, and technology.",
-      areaServed: { "@type": "Country", name: "Indonesia" },
-      knowsAbout: ["Anime", "Manga", "Japanese pop culture", "Digital media", "Online communities"],
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://asakai.id/#website",
-      url: "https://asakai.id/",
-      name: "Asakai",
-      alternateName: "Asakai - Media Anime Indonesia",
-      inLanguage: ["id-ID", "en"],
-      publisher: { "@id": "https://asakai.id/#organization" },
-    },
-  ],
-});
+const structuredData = serializeEntitySchema(rootEntities(brands));
 
 const bootScript = "try{document.documentElement.dataset.theme=localStorage.getItem('asakai-theme')==='light'?'light':'dark';var p=location.pathname.split('/').filter(Boolean);var l=p[0]==='media'?p[1]:p[0];document.documentElement.lang=(l==='en'||l==='id')?l:'en'}catch(e){};try{var nav=performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='reload'&&(location.pathname==='/'||location.pathname==='/en/'||location.pathname==='/id/')){var old=history.scrollRestoration;history.scrollRestoration='manual';if(location.hash==='#ecosystem')history.replaceState(history.state,'',location.pathname+location.search);if(!location.hash){var topOnReload=function(){window.scrollTo({top:0,left:0,behavior:'instant'})};topOnReload();window.addEventListener('pageshow',function(){topOnReload();requestAnimationFrame(function(){topOnReload();requestAnimationFrame(function(){topOnReload();history.scrollRestoration=old})})},{once:true})}else{history.scrollRestoration=old}}}catch(e){}";
 
