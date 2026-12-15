@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { articleStructuredData, serializeArticleSchema } from "@media/lib/article-schema";
+import { serializeBreadcrumb } from "../../../../breadcrumb-schema";
 import { ArticleDetail } from "@media/components/article-detail";
 import { getMediaPublicArticle } from "@media/lib/public-api";
 import { localizedMediaUrl, type Locale } from "@media/lib/site";
@@ -53,7 +54,14 @@ export default async function ArticlePage({ params }: PageProps) {
     const { article, related } = await getMediaPublicArticle(locale, slug);
     const schema = articleStructuredData(article, locale, localizedMediaUrl(locale, "article/" + article.slug));
     return <>
-      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeArticleSchema(schema) }} />}
+      {schema && <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeArticleSchema(schema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeBreadcrumb([
+          { name: "Asakai Media", url: localizedMediaUrl(locale) },
+          { name: article.categoryName, url: localizedMediaUrl(locale, article.categoryId) },
+          { name: article.title, url: localizedMediaUrl(locale, "article/" + article.slug) },
+        ]) }} />
+      </>}
       <ArticleDetail article={article} related={related} locale={locale} />
     </>;
   } catch {

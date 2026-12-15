@@ -27,11 +27,9 @@ function languageAlternates(urlForPath, path) {
 }
 
 export default async function sitemap() {
-  const lastModified = new Date("2026-12-14T00:00:00.000Z");
   const corporate = locales.flatMap((locale) =>
     corporatePages.map((path) => ({
       url: corporateUrl(locale, path),
-      lastModified,
       changeFrequency: path === "/" ? "weekly" : "monthly",
       priority: path === "/" ? 1 : path === "/brands/" ? 0.9 : 0.7,
       alternates: { languages: languageAlternates(corporateUrl, path) },
@@ -59,7 +57,6 @@ export default async function sitemap() {
   const mediaStatic = locales.flatMap((locale) => [
     ...staticMediaSections.map((section) => ({
       url: mediaUrl(locale, section),
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.5,
       alternates: { languages: languageAlternates(mediaUrl, section) },
@@ -67,14 +64,12 @@ export default async function sitemap() {
     ...(publishedLocales.has(locale) ? [
       {
         url: mediaUrl(locale),
-        lastModified,
         changeFrequency: "daily",
         priority: 0.9,
         ...(hasBothLocales ? { alternates: { languages: languageAlternates(mediaUrl, "") } } : {}),
       },
       {
         url: mediaUrl(locale, "news"),
-        lastModified,
         changeFrequency: "daily",
         priority: 0.8,
         ...(hasBothLocales ? { alternates: { languages: languageAlternates(mediaUrl, "news") } } : {}),
@@ -86,7 +81,6 @@ export default async function sitemap() {
         const hasBothCategoryLocales = publishedCategories.has("id:" + section) && publishedCategories.has("en:" + section);
         return {
           url: mediaUrl(locale, section),
-          lastModified,
           changeFrequency: "daily",
           priority: 0.7,
           ...(hasBothCategoryLocales ? { alternates: { languages: languageAlternates(mediaUrl, section) } } : {}),
@@ -111,7 +105,7 @@ export default async function sitemap() {
     if (hasBothArticleLocales) languages["x-default"] = languages.en;
     return {
       url: mediaUrl(article.locale, "article/" + article.slug),
-      lastModified: article.updatedAt ? new Date(article.updatedAt) : lastModified,
+      ...(article.updatedAt && Number.isFinite(Date.parse(article.updatedAt)) ? { lastModified: new Date(article.updatedAt) } : {}),
       changeFrequency: "weekly",
       priority: 0.7,
       ...(hasBothArticleLocales ? { alternates: { languages } } : {}),
