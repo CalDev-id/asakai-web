@@ -1,29 +1,28 @@
 import type { Metadata } from "next";
 import MediaLink from "@media/components/media-link";
 import { ArrowRight, BookOpen, FileImage, FileText, Globe2 } from "lucide-react";
-import { getMediaAdminData, requireMediaAdmin } from "@media/lib/server-api";
+import { getMediaAdminData } from "@media/lib/server-api";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Ringkasan Admin", robots: { index: false, follow: false } };
 
 type DashboardData = {
+  adminName: string;
+  adminRole: "SUPER_ADMIN" | "ADMIN";
   stats: { postsCount: number; publishedCount: number; draftCount: number; mediaCount: number };
   recentPosts: { id: string; title: string; slug: string; updatedAt: string }[];
 };
 
 export default async function MediaAdminDashboard() {
-  const [user, data] = await Promise.all([
-    requireMediaAdmin(),
-    getMediaAdminData<DashboardData>("dashboard"),
-  ]);
+  const data = await getMediaAdminData<DashboardData>("dashboard");
 
   return (
     <>
       <div className="admin-topline">
         <span className="admin-breadcrumb">Workspace / Overview</span>
-        <span className="admin-status">{user.role === "SUPER_ADMIN" ? "Super Admin" : "Admin"}</span>
+        <span className="admin-status">{data.adminRole === "SUPER_ADMIN" ? "Super Admin" : "Admin"}</span>
       </div>
-      <h1 className="admin-title">Selamat datang, {user.name}.</h1>
+      <h1 className="admin-title">Selamat datang, {data.adminName}.</h1>
       <p className="admin-intro">Ringkasan aktivitas editorial Asakai Media. Kelola artikel bilingual dari satu workspace.</p>
       <div className="admin-stats-grid">
         <div className="admin-stat-card"><span><BookOpen size={17} /></span><strong>{data.stats.postsCount}</strong><small>Total artikel</small></div>
