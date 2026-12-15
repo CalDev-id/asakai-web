@@ -40,7 +40,7 @@ export function AdminMediaClient() {
             return (
               <article className="admin-media-card" key={asset.id}>
                 <div className="admin-media-preview">
-                  {active ? <Image src={asset.url} alt={asset.altText ?? asset.originalName} width={420} height={260} unoptimized /> : <FileImage size={28} aria-label="Media sudah dihapus" />}
+                  {active ? <Image src={asset.url} alt={asset.altText ?? asset.originalName} width={420} height={260} sizes="(max-width: 580px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 32px), 360px" loading="lazy" decoding="async" /> : <FileImage size={28} aria-label="Media sudah dihapus" />}
                 </div>
                 <div className="admin-media-card-body">
                   <strong title={asset.originalName}>{asset.originalName}</strong>
