@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BookOpen, FileImage, FileText, Globe2 } from "lucide-react";
+import { ArrowRight, BookOpen, FileImage, Globe2 } from "lucide-react";
 import MediaLink from "@media/components/media-link";
 import { useAdminData } from "@media/lib/admin-data";
 import { AdminPageDataError, AdminPageDataLoading } from "@media/components/admin-data-loading";
@@ -8,7 +8,7 @@ import { AdminPageDataError, AdminPageDataLoading } from "@media/components/admi
 type DashboardData = {
   adminName: string;
   adminRole: "SUPER_ADMIN" | "ADMIN";
-  stats: { postsCount: number; publishedCount: number; draftCount: number; mediaCount: number };
+  stats: { postsCount: number; publishedCount: number; mediaCount: number };
   recentPosts: { id: string; title: string; slug: string; updatedAt: string }[];
 };
 
@@ -29,7 +29,6 @@ export function AdminDashboardClient() {
       <div className="admin-stats-grid">
         <div className="admin-stat-card"><span><BookOpen size={17} /></span><strong>{data.stats.postsCount}</strong><small>Total artikel</small></div>
         <div className="admin-stat-card"><span><Globe2 size={17} /></span><strong>{data.stats.publishedCount}</strong><small>Terjemahan terbit</small></div>
-        <div className="admin-stat-card"><span><FileText size={17} /></span><strong>{data.stats.draftCount}</strong><small>Terjemahan draft</small></div>
         <div className="admin-stat-card"><span><FileImage size={17} /></span><strong>{data.stats.mediaCount}</strong><small>Media tersimpan</small></div>
       </div>
       <section className="admin-recent-section">

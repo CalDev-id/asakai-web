@@ -9,7 +9,7 @@ export function DeleteArticleButton({ id }: { id: string }) {
   const [error, setError] = useState("");
 
   function handleDelete() {
-    if (!window.confirm("Hapus artikel ini? Artikel akan dipindahkan ke status terhapus dan tidak tampil di situs publik.")) return;
+    if (!window.confirm("Hapus artikel ini secara permanen? Artikel dan seluruh terjemahannya akan dihapus. Gambar di Media Library tetap tersimpan.")) return;
     setError("");
     startTransition(async () => {
       try {

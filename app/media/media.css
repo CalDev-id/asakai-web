@@ -404,7 +404,7 @@
 }
 
 
-.media-site .admin-stats-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 13px; margin: 28px 0 38px; }
+.media-site .admin-stats-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px; margin: 28px 0 38px; }
 .media-site .admin-stat-card { display: grid; min-height: 125px; align-content: space-between; padding: 17px; border: 1px solid #e3e6ed; border-radius: 8px; background: #fff; }
 .media-site .admin-stat-card > span { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 7px; color: #6259b8; background: #f1efff; }
 .media-site .admin-stat-card strong { margin-top: 14px; color: #20283a; font-family: Georgia,serif; font-size: 27px; font-weight: 600; }
