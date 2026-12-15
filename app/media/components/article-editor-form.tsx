@@ -16,6 +16,7 @@ type ArticleSaveInput = {
   id?: string;
   categoryKey: "anime" | "manga" | "gaming" | "vtuber" | "culture";
   isFeatured: boolean;
+  isNews: boolean;
   featuredImageId: string | null;
   translations: Record<Locale, unknown>;
 };
@@ -35,6 +36,7 @@ type InitialArticle = {
   id?: string;
   categoryKey: string;
   isFeatured: boolean;
+  isNews: boolean;
   featuredImageId?: string | null;
   featuredImage?: { url: string; originalName: string } | null;
   translations: Partial<Record<Locale, TranslationForm>>;
@@ -82,6 +84,7 @@ export function ArticleEditorForm({
   const [activeLocale, setActiveLocale] = useState<Locale>("id");
   const [categoryKey, setCategoryKey] = useState(initial?.categoryKey ?? categories[0]?.key ?? "anime");
   const [isFeatured, setIsFeatured] = useState(initial?.isFeatured ?? false);
+  const [isNews, setIsNews] = useState(initial?.isNews ?? false);
   const [featuredImageId, setFeaturedImageId] = useState(initial?.featuredImageId ?? "");
   const [featuredImagePreview, setFeaturedImagePreview] = useState<{
     url: string;
@@ -145,6 +148,7 @@ export function ArticleEditorForm({
       id: initial?.id,
       categoryKey: categoryKey as ArticleSaveInput["categoryKey"],
       isFeatured,
+      isNews,
       featuredImageId: featuredImageId || null,
       translations: {
         id: { ...translations.id, sources: parseSources(translations.id.sourcesText) } as never,
@@ -277,6 +281,12 @@ export function ArticleEditorForm({
               <input type="checkbox" checked={isFeatured} onChange={(event) => setIsFeatured(event.target.checked)} />
               <span><Star size={15} /> Tampilkan sebagai artikel unggulan</span>
             </label>
+
+            <label className="admin-checkbox-row">
+              <input type="checkbox" checked={isNews} onChange={(event) => setIsNews(event.target.checked)} />
+              <span>Berita aktual (Google News)</span>
+            </label>
+            <p className="admin-field-hint">Centang untuk berita aktual; biarkan kosong untuk ulasan, rekomendasi, atau artikel evergreen.</p>
 
             <p className="admin-publish-hint">
               Klik Terbitkan Artikel untuk langsung menayangkan konten. Judul, ringkasan, dan isi Bahasa Indonesia wajib; English opsional.

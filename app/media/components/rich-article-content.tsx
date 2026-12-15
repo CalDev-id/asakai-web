@@ -43,9 +43,10 @@ function renderMarks(content: ReactNode, marks: unknown): ReactNode {
         return <code>{result}</code>;
       case "link": {
         const href = isRecord(mark.attrs) ? safeHref(mark.attrs.href) : null;
-        return href ? (
-          <a href={href} target="_blank" rel="nofollow noopener noreferrer">{result}</a>
-        ) : result;
+        if (!href) return result;
+        const internal = new URL(href, "https://asakai.id").origin === "https://asakai.id";
+        return internal ? <a href={href}>{result}</a> :
+          <a href={href} target="_blank" rel="nofollow noopener noreferrer">{result}</a>;
       }
       default:
         return result;

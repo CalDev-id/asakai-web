@@ -15,13 +15,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       <div className="container footer-inner">
         <div>
           <p className="footer-copy">
-            <strong>ASAKAI MEDIA</strong><br />
+            <strong><Link href={"/" + locale}>ASAKAI MEDIA</Link></strong><br />
             {isEnglish
               ? "Stories and perspectives from anime and Japanese pop culture."
               : "Cerita dan perspektif dari anime dan budaya pop Jepang."}
           </p>
         </div>
         <nav className="footer-links" aria-label="Footer navigation">
+          <a href={"/" + locale + "/"}>{isEnglish ? "Asakai ecosystem" : "Ekosistem Asakai"}</a>
           {links.map(([path, label]) => (
             <Link href={"/" + locale + "/" + path} key={path}>{label}</Link>
           ))}

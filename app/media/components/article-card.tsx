@@ -24,7 +24,7 @@ export function ArticleCard({
       </Link>
       <div className="article-card-content">
         <div className="article-card-meta">
-          <span className="category-label">{article.categoryName}</span>
+          <Link className="category-label" href={"/" + locale + "/" + article.categoryId}>{article.categoryName}</Link>
           {article.isSample && <span className="preview-label">{previewLabel}</span>}
         </div>
         <h2 className="article-card-title">

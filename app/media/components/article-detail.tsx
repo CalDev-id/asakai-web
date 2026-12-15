@@ -20,6 +20,7 @@ export function ArticleDetail({
   }).format(new Date(date)) + " WIB";
   const published = article.publishedAt && Number.isFinite(Date.parse(article.publishedAt)) ? article.publishedAt : undefined;
   const updated = article.updatedAt && published && Date.parse(article.updatedAt) - Date.parse(published) >= 60000 ? article.updatedAt : undefined;
+  const visibleRelated = related.filter(item => article.isSample || !item.isSample);
   return (
     <div className="content-page">
       <div className="container article-container">
@@ -30,7 +31,7 @@ export function ArticleDetail({
         <article>
           <header className="article-detail-header">
             <div className="article-card-meta">
-              <span className="category-label">{article.categoryName}</span>
+              <Link className="category-label" href={"/" + locale + "/" + article.categoryId}>{article.categoryName}</Link>
               {article.isSample && <span className="preview-label">{locale === "id" ? "Contoh konten" : "Sample content"}</span>}
             </div>
             <h1>{article.title}</h1>
@@ -89,14 +90,14 @@ export function ArticleDetail({
           </div>
         </article>
 
-        {related.length > 0 && (
+        {visibleRelated.length > 0 && (
           <section className="related-section">
             <div className="section-heading">
               <p className="section-kicker">{locale === "id" ? "LANJUTKAN MEMBACA" : "KEEP READING"}</p>
               <h2 className="section-title">{locale === "id" ? "Cerita terkait" : "Related stories"}</h2>
             </div>
             <div className="article-grid">
-              {related.map((item) => <ArticleCard key={item.slug} article={item} locale={locale} />)}
+              {visibleRelated.map((item) => <ArticleCard key={item.slug} article={item} locale={locale} />)}
             </div>
           </section>
         )}

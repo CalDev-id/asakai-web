@@ -3,7 +3,7 @@ import test from "node:test";
 import { articleStructuredData, serializeArticleSchema } from "../app/media/lib/article-schema.ts";
 
 const canonical = "https://asakai.id/media/id/article/example/";
-const article = { title: "Judul berita", excerpt: "Ringkasan", categoryName: "Anime", authorName: "Editor", isSample: false, featuredImageUrl: "/media/assets/example.webp", publishedAt: "2026-12-15T01:00:00Z", updatedAt: "2026-12-15T02:00:00Z" };
+const article = { title: "Judul berita", excerpt: "Ringkasan", categoryName: "Anime", authorName: "Editor", isSample: false, isNews: true, featuredImageUrl: "/media/assets/example.webp", publishedAt: "2026-12-15T01:00:00Z", updatedAt: "2026-12-15T02:00:00Z" };
 test("real articles include canonical, visible title, author, image and actual dates", () => {
   const data = articleStructuredData(article, "id", canonical);
   assert.equal(data["@type"], "NewsArticle");
@@ -29,4 +29,8 @@ test("JSON-LD escapes script terminators without changing the data", () => {
   const serialized = serializeArticleSchema(data);
   assert.ok(!serialized.includes("<"));
   assert.deepEqual(JSON.parse(serialized), data);
+});
+
+test("evergreen editorial content uses Article, not NewsArticle", () => {
+  assert.equal(articleStructuredData({...article, isNews: false}, "id", canonical)["@type"], "Article");
 });

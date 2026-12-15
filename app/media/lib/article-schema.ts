@@ -20,7 +20,7 @@ export function articleStructuredData(article: PublicArticle, locale: Locale, ca
   }
   return {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
+    "@type": article.isNews === true ? "NewsArticle" : "Article",
     "@id": canonical + "#article",
     mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
     headline: article.title,

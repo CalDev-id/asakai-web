@@ -30,6 +30,7 @@ export async function POST(request: Request) {
   revalidatePath("/media/[locale]/[category]", "page");
   revalidatePath("/media/[locale]/article/[slug]", "page");
   revalidatePath("/sitemap.xml");
+  revalidatePath("/news-sitemap.xml");
 
   return NextResponse.json(
     { ok: true },

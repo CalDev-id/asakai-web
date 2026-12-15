@@ -11,6 +11,7 @@ type EditData = {
     id: string;
     categoryKey: string;
     isFeatured: boolean;
+    isNews: boolean;
     featuredImageId?: string | null;
     featuredImage?: { url: string; originalName: string } | null;
     translations: Record<string, unknown>;
