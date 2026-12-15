@@ -4,7 +4,7 @@ import { PublicShell } from "@media/components/public-shell";
 import type { Locale } from "@media/lib/site";
 
 export const revalidate = 300;
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return [{ locale: "id" }, { locale: "en" }];
