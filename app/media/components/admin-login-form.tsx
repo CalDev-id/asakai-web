@@ -1,12 +1,10 @@
  "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { LockKeyhole, LoaderCircle } from "lucide-react";
 import { authClient } from "@media/lib/auth-client";
 
 export function AdminLoginForm() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -23,7 +21,7 @@ export function AdminLoginForm() {
       const result = await authClient.signIn.email({
         email: email.trim(),
         password,
-        callbackURL: "/media/admin",
+        callbackURL: "/media/admin/",
       });
 
       if (result.error) {
@@ -31,8 +29,9 @@ export function AdminLoginForm() {
         return;
       }
 
-      router.replace("/media/admin");
-      router.refresh();
+      // Authentication changes should start a fresh document so no cached
+      // pre-login route payload can be reused after the session changes.
+      window.location.replace("/media/admin/");
     } catch {
       setError("Tidak dapat menghubungi layanan autentikasi. Coba lagi.");
     } finally {

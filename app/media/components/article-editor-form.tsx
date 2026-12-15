@@ -161,8 +161,9 @@ export function ArticleEditorForm({
           setError(result.error ?? "Artikel gagal diterbitkan. Periksa kembali data dan sesi login.");
           return;
         }
+        // The destination page fetches the saved article itself; refreshing
+        // again here would issue a second Server Component request.
         router.replace("/media/admin/articles/" + result.postId);
-        router.refresh();
       } catch (cause) {
         console.error("[ARTICLE_EDITOR_SUBMIT]", cause);
         setError("Permintaan ke server gagal. Salin dulu isi artikel, lalu muat ulang halaman dan coba lagi. Jika masih gagal, kirim pesan error yang tampil.");
@@ -179,7 +180,7 @@ export function ArticleEditorForm({
           <p className="admin-intro">Artikel akan langsung diterbitkan saat tombol ditekan. Bahasa Inggris opsional.</p>
         </div>
         <div className="admin-editor-actions">
-          <Link className="admin-button admin-button-secondary" href="/admin/articles">Batal</Link>
+          <Link className="admin-button admin-button-secondary" href="/admin/articles" prefetch={true}>Batal</Link>
           <button className="admin-button admin-button-primary" type="submit" disabled={pending || imageUploading || (!initial?.id && !featuredImageId)}>
             {pending ? <LoaderCircle size={15} className="admin-login-spinner" /> : <Save size={15} />}
             {pending ? "Menerbitkan..." : (initial?.id ? "Simpan & perbarui" : "Terbitkan artikel")}

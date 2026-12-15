@@ -45,7 +45,7 @@ export default async function MediaAdminDashboard() {
           {data.recentPosts.length === 0 ? (
             <div className="admin-recent-empty">
               <p>Belum ada artikel yang dibuat.</p>
-              <MediaLink className="admin-button admin-button-primary" href="/admin/articles/new">Tulis artikel pertama</MediaLink>
+              <MediaLink className="admin-button admin-button-primary" href="/admin/articles/new" prefetch={true}>Tulis artikel pertama</MediaLink>
             </div>
           ) : null}
         </div>

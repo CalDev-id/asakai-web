@@ -1,12 +1,10 @@
  "use client";
 
 import { useState, type FormEvent } from "react";
-import { useRouter } from "next/navigation";
 import { KeyRound, LoaderCircle, ShieldCheck } from "lucide-react";
 import { authClient } from "@media/lib/auth-client";
 
 export function ChangePasswordForm() {
-  const router = useRouter();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -56,7 +54,6 @@ export function ChangePasswordForm() {
       setNewPassword("");
       setConfirmPassword("");
       setSuccess("Password berhasil diperbarui. Sesi login di perangkat lain telah dicabut.");
-      router.refresh();
     } catch {
       setError("Tidak dapat menghubungi layanan autentikasi. Coba lagi.");
     } finally {

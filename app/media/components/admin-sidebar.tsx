@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Link from "@media/components/media-link";
 import {
   BookOpen,
@@ -9,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { AdminSignOutButton } from "@media/components/admin-signout-button";
+import { isAdminNavigationActive } from "@media/lib/admin-navigation";
 
 const items = [
   { label: "Ringkasan", href: "/admin", icon: LayoutDashboard, disabled: false },
@@ -20,10 +24,12 @@ const items = [
 ];
 
 export function AdminSidebar({ isSuperAdmin = false }: { isSuperAdmin?: boolean }) {
+  const pathname = usePathname();
+
   return (
     <aside className="admin-sidebar">
       <div className="admin-brand">
-        <Link className="brand" href="/admin">
+        <Link className="brand" href="/admin" prefetch={true}>
           <span className="brand-mark" aria-hidden="true">A</span>
           <span>
             <span className="brand-name">ASAKAI</span>
@@ -41,11 +47,12 @@ export function AdminSidebar({ isSuperAdmin = false }: { isSuperAdmin?: boolean 
             </span>
           ) : (
             <Link
-              className={"admin-nav-item" + (href === "/admin" ? " admin-nav-item-active" : "")}
+              className={"admin-nav-item" + (isAdminNavigationActive(pathname, href) ? " admin-nav-item-active" : "")}
               href={href}
-              // Full prefetch avoids waiting for remote HomeServer data after a click.
-              // The media audit is intentionally excluded because it scans article content.
+              // Full prefetch warms the complete dynamic route before navigation.
+              // Media Library stays opt-in because its audit response is heavier.
               prefetch={href !== "/admin/media"}
+              aria-current={isAdminNavigationActive(pathname, href) ? "page" : undefined}
               key={label}
             >
               <Icon size={16} />{label}

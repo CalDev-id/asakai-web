@@ -1,12 +1,10 @@
  "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { LogOut, LoaderCircle } from "lucide-react";
 import { authClient } from "@media/lib/auth-client";
 
 export function AdminSignOutButton() {
-  const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
@@ -20,8 +18,8 @@ export function AdminSignOutButton() {
         setError("Gagal keluar. Periksa koneksi lalu coba lagi.");
         return;
       }
-      router.replace("/media/login");
-      router.refresh();
+      // A full navigation clears the in-memory App Router cache after logout.
+      window.location.replace("/media/login/");
     } catch {
       setError("Gagal keluar. Periksa koneksi lalu coba lagi.");
     } finally {

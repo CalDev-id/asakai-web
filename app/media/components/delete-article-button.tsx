@@ -1,11 +1,9 @@
  "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { LoaderCircle, Trash2 } from "lucide-react";
 
 export function DeleteArticleButton({ id }: { id: string }) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState("");
 
@@ -20,8 +18,9 @@ export function DeleteArticleButton({ id }: { id: string }) {
           setError(result.error ?? "Artikel gagal dihapus.");
           return;
         }
-        router.replace("/media/admin/articles");
-        router.refresh();
+        // Reload the list after a destructive change so a prefetched stale
+        // article table cannot reappear from the client router cache.
+        window.location.replace("/media/admin/articles/");
       } catch (cause) {
         console.error("[ARTICLE_DELETE]", cause);
         setError("Artikel gagal dihapus. Coba muat ulang halaman dan ulangi.");

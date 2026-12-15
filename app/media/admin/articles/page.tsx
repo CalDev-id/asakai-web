@@ -22,7 +22,7 @@ export default async function MediaAdminArticlesPage() {
     <>
       <div className="admin-topline">
         <span className="admin-breadcrumb">Workspace / Artikel</span>
-        <MediaLink className="admin-button admin-button-primary" href="/admin/articles/new"><Plus size={15} /> Tulis artikel</MediaLink>
+        <MediaLink className="admin-button admin-button-primary" href="/admin/articles/new" prefetch={true}><Plus size={15} /> Tulis artikel</MediaLink>
       </div>
       <h1 className="admin-title">Artikel</h1>
       <p className="admin-intro">Semua artikel di sini sudah terbit. Buat artikel baru untuk langsung menayangkannya.</p>
