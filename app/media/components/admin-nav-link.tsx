@@ -38,6 +38,7 @@ export function AdminNavLink({
       aria-current={active ? "page" : undefined}
       onMouseEnter={warmData}
       onFocus={warmData}
+      onTouchStart={warmData}
     >
       {children}
     </Link>

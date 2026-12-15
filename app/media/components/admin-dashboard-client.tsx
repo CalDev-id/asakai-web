@@ -2,7 +2,7 @@
 
 import { ArrowRight, BookOpen, FileImage, Globe2 } from "lucide-react";
 import MediaLink from "@media/components/media-link";
-import { useAdminData } from "@media/lib/admin-data";
+import { prefetchAdminData, useAdminData } from "@media/lib/admin-data";
 import { AdminPageDataError, AdminPageDataLoading } from "@media/components/admin-data-loading";
 
 type DashboardData = {
@@ -14,6 +14,12 @@ type DashboardData = {
 
 export function AdminDashboardClient() {
   const { data, loading, error } = useAdminData<DashboardData>("dashboard");
+  const warmArticles = () => {
+    void prefetchAdminData("articles").catch(() => undefined);
+  };
+  const warmArticleEditor = (id: string) => {
+    void prefetchAdminData("articles/" + id).catch(() => undefined);
+  };
   if (!data) return loading
     ? <AdminPageDataLoading />
     : <AdminPageDataError title="Ringkasan belum dapat dimuat" message={error?.message ?? "Coba muat ulang halaman."} />;
@@ -34,11 +40,27 @@ export function AdminDashboardClient() {
       <section className="admin-recent-section">
         <div className="admin-section-heading">
           <div><p className="admin-form-eyebrow">EDITORIAL WORKFLOW</p><h2>Artikel terbaru</h2></div>
-          <MediaLink className="admin-text-link" href="/admin/articles" prefetch={true}>Lihat semua <ArrowRight size={14} /></MediaLink>
+          <MediaLink
+            className="admin-text-link"
+            href="/admin/articles"
+            prefetch={true}
+            onMouseEnter={warmArticles}
+            onFocus={warmArticles}
+            onTouchStart={warmArticles}
+          >
+            Lihat semua <ArrowRight size={14} />
+          </MediaLink>
         </div>
         <div className="admin-recent-list">
           {data.recentPosts.map((post) => (
-            <MediaLink className="admin-recent-item" href={"/admin/articles/" + post.id} key={post.id}>
+            <MediaLink
+              className="admin-recent-item"
+              href={"/admin/articles/" + post.id}
+              key={post.id}
+              onMouseEnter={() => warmArticleEditor(post.id)}
+              onFocus={() => warmArticleEditor(post.id)}
+              onTouchStart={() => warmArticleEditor(post.id)}
+            >
               <span><strong>{post.title}</strong><small>{post.slug}</small></span>
               <span className="admin-recent-date">{new Date(post.updatedAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short" })}</span>
             </MediaLink>
