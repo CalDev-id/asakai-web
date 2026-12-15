@@ -9,6 +9,10 @@ type PageProps = { params: Promise<{ locale: Locale; category: string }> };
 
 export const revalidate = 300;
 
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, category } = await params;
   const alternateLocale: Locale = locale === "id" ? "en" : "id";

@@ -6,6 +6,10 @@ import { localizedMediaUrl, type Locale } from "@media/lib/site";
 
 export const revalidate = 300;
 
+export function generateStaticParams() {
+  return [];
+}
+
 type PageProps = { params: Promise<{ locale: Locale; slug: string }> };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
