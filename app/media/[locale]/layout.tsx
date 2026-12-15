@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PublicShell } from "@media/components/public-shell";
 import type { Locale } from "@media/lib/site";
 
-export const revalidate = 30;
+export const revalidate = 300;
 export const dynamicParams = false;
 
 export function generateStaticParams() {

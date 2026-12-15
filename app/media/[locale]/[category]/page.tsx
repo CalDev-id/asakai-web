@@ -7,15 +7,15 @@ import { getCategory, localizedMediaUrl, mediaLanguageAlternates, type CategoryI
 
 type PageProps = { params: Promise<{ locale: Locale; category: string }> };
 
-export const revalidate = 30;
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, category } = await params;
   const alternateLocale: Locale = locale === "id" ? "en" : "id";
   const load = (targetLocale: Locale) => category === "news"
-    ? getMediaPublicArticles(targetLocale)
+    ? getMediaPublicArticles(targetLocale, { limit: 1 })
     : getCategory(category)
-      ? getMediaPublicArticles(targetLocale, { category: category as CategoryId })
+      ? getMediaPublicArticles(targetLocale, { category: category as CategoryId, limit: 1 })
       : Promise.resolve([]);
   const [articles, alternateArticles] = await Promise.all([load(locale), load(alternateLocale)]);
   const hasRealContent = articles.some((article) => !article.isSample);

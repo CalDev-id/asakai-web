@@ -2,7 +2,7 @@ import Link from "@media/components/media-link";
 import Image from "next/image";
 import { ArrowLeft, Clock3 } from "lucide-react";
 import { ArticleCard } from "@media/components/article-card";
-import type { PublicArticle } from "@media/lib/content";
+import type { PublicArticle, PublicArticleSummary } from "@media/lib/content";
 import type { Locale } from "@media/lib/site";
 import { RichArticleContent } from "@media/components/rich-article-content";
 
@@ -12,7 +12,7 @@ export function ArticleDetail({
   locale,
 }: {
   article: PublicArticle;
-  related: PublicArticle[];
+  related: PublicArticleSummary[];
   locale: Locale;
 }) {
   return (

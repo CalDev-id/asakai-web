@@ -4,7 +4,7 @@ import { ArticleDetail } from "@media/components/article-detail";
 import { getMediaPublicArticle } from "@media/lib/public-api";
 import { localizedMediaUrl, type Locale } from "@media/lib/site";
 
-export const revalidate = 30;
+export const revalidate = 300;
 
 type PageProps = { params: Promise<{ locale: Locale; slug: string }> };
 

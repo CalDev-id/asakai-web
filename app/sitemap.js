@@ -41,7 +41,7 @@ export default async function sitemap() {
   let articles = [];
   try {
     const response = await fetch(new URL("/api/v1/public/sitemap", mediaApiOrigin), {
-      next: { revalidate: 300 },
+      next: { revalidate: 300, tags: ["asakai-media-public-sitemap"] },
       headers: { accept: "application/json" },
     });
     if (response.ok) {

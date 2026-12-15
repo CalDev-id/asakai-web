@@ -9,6 +9,7 @@ import Image from "next/image";
 import { RichTextEditor } from "@media/components/rich-text-editor";
 import { normalizeUploadedMediaUrl } from "@media/lib/media-url";
 import { invalidateAdminData } from "@media/lib/admin-data";
+import { invalidatePublicMediaCache } from "@media/lib/public-cache";
 
 type Locale = "id" | "en";
 type ArticleSaveInput = {
@@ -164,6 +165,7 @@ export function ArticleEditorForm({
           return;
         }
         invalidateAdminData("dashboard", "articles", "articles/" + result.postId);
+        await invalidatePublicMediaCache();
         // The destination page fetches the saved article itself; refreshing
         // again here would issue a second Server Component request.
         router.replace("/media/admin/articles/" + result.postId);

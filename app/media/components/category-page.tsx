@@ -1,6 +1,6 @@
 import { ArticleCard } from "@media/components/article-card";
 import { PageHeading } from "@media/components/page-heading";
-import type { PublicArticle } from "@media/lib/content";
+import type { PublicArticleSummary } from "@media/lib/content";
 import { getCategory, type CategoryId, type Locale } from "@media/lib/site";
 
 export function CategoryPage({
@@ -10,7 +10,7 @@ export function CategoryPage({
 }: {
   categoryId: CategoryId;
   locale: Locale;
-  articles: PublicArticle[];
+  articles: PublicArticleSummary[];
 }) {
   const category = getCategory(categoryId);
   if (!category) return null;

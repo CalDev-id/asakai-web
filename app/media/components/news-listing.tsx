@@ -1,9 +1,9 @@
 import { ArticleCard } from "@media/components/article-card";
 import { PageHeading } from "@media/components/page-heading";
-import type { PublicArticle } from "@media/lib/content";
+import type { PublicArticleSummary } from "@media/lib/content";
 import type { Locale } from "@media/lib/site";
 
-export function NewsListing({ locale, articles }: { locale: Locale; articles: PublicArticle[] }) {
+export function NewsListing({ locale, articles }: { locale: Locale; articles: PublicArticleSummary[] }) {
   const hasSamples = articles.some((article) => article.isSample);
 
   return (

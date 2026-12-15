@@ -3,14 +3,14 @@ import { LandingPage } from "@media/components/landing-page";
 import { getMediaPublicArticles } from "@media/lib/public-api";
 import { localizedMediaUrl, mediaLanguageAlternates, type Locale } from "@media/lib/site";
 
-export const revalidate = 30;
+export const revalidate = 300;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
   const alternateLocale: Locale = locale === "id" ? "en" : "id";
   const [articles, alternateArticles] = await Promise.all([
-    getMediaPublicArticles(locale),
-    getMediaPublicArticles(alternateLocale),
+    getMediaPublicArticles(locale, { limit: 1 }),
+    getMediaPublicArticles(alternateLocale, { limit: 1 }),
   ]);
   const hasRealContent = articles.some((article) => !article.isSample);
   const hasAlternateContent = alternateArticles.some((article) => !article.isSample);
@@ -29,6 +29,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 export default async function LocaleHomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
-  const articles = await getMediaPublicArticles(locale);
+  const articles = await getMediaPublicArticles(locale, { limit: 4 });
   return <LandingPage locale={locale} articles={articles} />;
 }

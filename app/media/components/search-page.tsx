@@ -1,7 +1,7 @@
 import { Search } from "lucide-react";
 import { ArticleCard } from "@media/components/article-card";
 import { PageHeading } from "@media/components/page-heading";
-import type { PublicArticle } from "@media/lib/content";
+import type { PublicArticleSummary } from "@media/lib/content";
 import type { Locale } from "@media/lib/site";
 
 export function SearchPage({
@@ -11,7 +11,7 @@ export function SearchPage({
 }: {
   locale: Locale;
   query: string;
-  results: PublicArticle[];
+  results: PublicArticleSummary[];
 }) {
   return (
     <div className="content-page">

@@ -21,6 +21,6 @@ export default async function SearchRoute({
 }) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
   const q = (query.q ?? "").slice(0, 100);
-  const results = q ? await getMediaPublicArticles(locale, { query: q }) : [];
+  const results = q ? await getMediaPublicArticles(locale, { query: q, limit: 20 }) : [];
   return <SearchPage locale={locale} query={q} results={results} />;
 }
