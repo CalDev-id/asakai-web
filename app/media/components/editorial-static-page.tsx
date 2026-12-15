@@ -11,6 +11,7 @@ export function EditorialStaticPage({
   description,
   sections,
   notice,
+  resources,
 }: {
   locale: Locale;
   eyebrow: string;
@@ -18,6 +19,7 @@ export function EditorialStaticPage({
   description: string;
   sections: Section[];
   notice?: string;
+  resources?: { href: string; label: string }[];
 }) {
   return (
     <div className="content-page">
@@ -32,6 +34,12 @@ export function EditorialStaticPage({
             </section>
           ))}
         </div>
+        {resources?.length ? <nav className="static-content" aria-label={locale === "id" ? "Informasi terkait" : "Related information"}>
+          <section>
+            <h2>{locale === "id" ? "Informasi terkait" : "Related information"}</h2>
+            <ul>{resources.map(item => <li key={item.href}><a className="text-link-dark" href={item.href}>{item.label}</a></li>)}</ul>
+          </section>
+        </nav> : null}
         <div className="static-page-back">
           <Link className="text-link-dark" href={"/" + locale}>{locale === "id" ? "Kembali ke beranda" : "Back to homepage"}</Link>
         </div>
