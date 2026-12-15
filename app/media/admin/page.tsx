@@ -33,7 +33,7 @@ export default async function MediaAdminDashboard() {
       <section className="admin-recent-section">
         <div className="admin-section-heading">
           <div><p className="admin-form-eyebrow">EDITORIAL WORKFLOW</p><h2>Artikel terbaru</h2></div>
-          <MediaLink className="admin-text-link" href="/admin/articles">Lihat semua <ArrowRight size={14} /></MediaLink>
+          <MediaLink className="admin-text-link" href="/admin/articles" prefetch={true}>Lihat semua <ArrowRight size={14} /></MediaLink>
         </div>
         <div className="admin-recent-list">
           {data.recentPosts.map((post) => (

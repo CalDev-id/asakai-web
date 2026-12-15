@@ -40,7 +40,14 @@ export function AdminSidebar({ isSuperAdmin = false }: { isSuperAdmin?: boolean 
               <Icon size={16} />{label}<span className="admin-soon">Soon</span>
             </span>
           ) : (
-            <Link className={"admin-nav-item" + (href === "/admin" ? " admin-nav-item-active" : "")} href={href} key={label}>
+            <Link
+              className={"admin-nav-item" + (href === "/admin" ? " admin-nav-item-active" : "")}
+              href={href}
+              // Full prefetch avoids waiting for remote HomeServer data after a click.
+              // The media audit is intentionally excluded because it scans article content.
+              prefetch={href !== "/admin/media"}
+              key={label}
+            >
               <Icon size={16} />{label}
             </Link>
           ),
