@@ -8,7 +8,7 @@ export default function robots() {
       userAgent: "*",
       disallow: ["/media/api/"],
     },
-    sitemap: [BASE + "/sitemap.xml", BASE + "/news-sitemap.xml"],
+    sitemap: [BASE + "/sitemap.xml", BASE + "/media-sitemap.xml", BASE + "/news-sitemap.xml"],
     host: BASE,
   };
 }
