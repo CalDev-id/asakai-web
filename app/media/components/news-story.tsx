@@ -32,13 +32,19 @@ export function StoryMeta({ story, locale }: { story: HomeStory; locale: Locale 
 export function StoryCard({ story, locale, compact = false }: {
   story: HomeStory; locale: Locale; compact?: boolean;
 }) {
+  const date = storyDate(story, locale);
   return <article className={compact ? "news-card news-card-compact" : "news-card"}>
     <Link href={story.href} prefetch={false}>
       <div className="news-card-image"><StoryImage story={story} /></div>
       <div className="news-card-copy">
-        <StoryMeta story={story} locale={locale} />
+        <span className="news-card-tag">{story.categoryName}</span>
         <h3>{story.title}</h3>
         {!compact && <p>{story.description}</p>}
+        {(date || story.authorName) && <div className="news-card-byline">
+          {date && <span>{date}</span>}
+          {date && story.authorName && <span aria-hidden="true">·</span>}
+          {story.authorName && <strong>{story.authorName}</strong>}
+        </div>}
       </div>
     </Link>
   </article>;

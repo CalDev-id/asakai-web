@@ -19,7 +19,7 @@ const samples = [
 
 export type HomeStory = {
   slug: string; title: string; description: string; categoryId: string; categoryName: string;
-  image?: string; imageAlt: string; href: string; date?: string; readMinutes?: number; isSample: boolean;
+  image?: string; imageAlt: string; href: string; date?: string; authorName?: string; readMinutes?: number; isSample: boolean;
 };
 
 export function getHomepageSample(locale: Locale, slug: string) {
@@ -36,6 +36,9 @@ export function getHomeStories(articles: PublicArticleSummary[], locale: Locale,
     categoryId: article.categoryId, categoryName: article.categoryName,
     image: article.featuredImageUrl, imageAlt: article.featuredImageAlt ?? article.title,
     href: "/" + locale + "/article/" + article.slug, readMinutes: article.readMinutes, isSample: false,
+    date: article.publishedAt && /^\d{4}-\d{2}-\d{2}/.test(article.publishedAt) && Number.isFinite(Date.parse(article.publishedAt))
+      ? article.publishedAt.slice(0, 10) : undefined,
+    authorName: article.authorName,
   }));
   const example: HomeStory[] = samples.map((sample) => ({
     slug: sample.slug, title: sample.title[locale], description: sample.description[locale],

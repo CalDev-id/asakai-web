@@ -366,7 +366,7 @@ export type PublicArticleSummary = Pick<
   | "featuredImageUrl"
   | "featuredImageAlt"
   | "isSample"
->;
+> & Partial<Pick<PublicArticle, "publishedAt" | "authorName">>;
 
 const sampleSymbols: Record<CategoryId, string> = {
   anime: "ア",
