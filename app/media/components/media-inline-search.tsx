@@ -52,15 +52,20 @@ export function MediaInlineSearch({ locale, samples }: { locale: Locale; samples
         input.current?.blur();
       }
     }}>
-    <form className="media-inline-search-field" role="search" onSubmit={(event) => event.preventDefault()}>
-      <Search size={17} aria-hidden="true" />
+    <form className="media-inline-search-field" role="search" onSubmit={(event) => {
+      event.preventDefault();
+      input.current?.focus();
+    }}>
       <input ref={input} type="search" value={value} maxLength={100} autoComplete="off"
-        placeholder={id ? "Cari artikel..." : "Search articles..."}
+        placeholder={id ? "Cari anime, berita..." : "Search anime, news..."}
         aria-label={id ? "Cari artikel" : "Search articles"}
         aria-controls={showResults ? "media-search-results" : undefined}
         onChange={(event) => setValue(event.target.value)} />
       {value && <button type="button" aria-label={id ? "Hapus pencarian" : "Clear search"}
         onClick={() => { setValue(""); input.current?.focus(); }}><X size={15} aria-hidden="true" /></button>}
+      <button type="submit" className="media-inline-search-submit" aria-label={id ? "Cari" : "Search"}>
+        <Search size={20} strokeWidth={1.8} aria-hidden="true" />
+      </button>
     </form>
     {showResults && <div className="media-inline-search-results" id="media-search-results">
       <p className="media-inline-search-status" role="status" aria-live="polite">
