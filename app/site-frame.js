@@ -1,16 +1,21 @@
- "use client";
+"use client";
 
 import { usePathname } from "next/navigation";
 import { LanguageProvider, T } from "./language";
 import LocalizedLink from "./localized-link";
 import Header from "./header";
 import { SiteMotion } from "./motion";
+import { mediaLocale } from "./media-navigation.mjs";
 
 export default function SiteFrame({ children }) {
   const pathname = usePathname() || "/";
   const isMedia = pathname === "/media" || pathname.startsWith("/media/");
 
-  if (isMedia) return children;
+  if (isMedia && !mediaLocale(pathname)) return children;
+
+  if (isMedia) {
+    return <LanguageProvider><Header />{children}</LanguageProvider>;
+  }
 
   return (
     <LanguageProvider>
