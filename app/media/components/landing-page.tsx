@@ -1,5 +1,6 @@
 import Link from "@media/components/media-link";
-import { ArrowRight, ArrowUpRight, BookOpen, Clapperboard, Gamepad2, Camera, Landmark, Newspaper, Radio, Search } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, Clapperboard, Gamepad2, Camera, Landmark, Newspaper, Radio } from "lucide-react";
+import { MediaInlineSearch } from "@media/components/media-inline-search";
 import { NewsHeroCarousel } from "@media/components/news-hero-carousel";
 import { StoryCard, StoryImage, StoryMeta } from "@media/components/news-story";
 import { StoryRail } from "@media/components/story-rail";
@@ -47,9 +48,7 @@ export function LandingPage({ locale, articles }: { locale: Locale; articles: Pu
           <Link className="news-topic-active" href={"/" + locale + "/news"} prefetch={false}>{locale === "id" ? "Berita" : "News"}</Link>
           {categories.map((category) => <Link key={category.id} href={"/" + locale + "/" + category.id} prefetch={false}>{category.name[locale]}</Link>)}
         </div>
-        <Link className="media-topic-search" href={"/" + locale + "/search"} prefetch={false} aria-label={t.search}>
-          <Search size={17} aria-hidden="true" />
-        </Link>
+        <MediaInlineSearch locale={locale} samples={stories.filter((story) => story.isSample).map(({ title, description, categoryName, href }) => ({ title, description, categoryName, href }))} />
       </div>
     </nav>
 

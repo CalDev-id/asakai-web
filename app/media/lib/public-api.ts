@@ -42,7 +42,7 @@ async function fetchPublic<T>(path: string, revalidate = 300, tag = "asakai-medi
 }
 
 export async function getMediaPublicArticles(
-  locale: Locale, options: { category?: CategoryId; query?: string; limit?: number } = {},
+  locale: Locale, options: { category?: CategoryId; query?: string; limit?: number; requireOnline?: boolean } = {},
 ): Promise<PublicArticleSummary[]> {
   const params = new URLSearchParams({ locale });
   if (options.category) params.set("category", options.category);
@@ -55,7 +55,7 @@ export async function getMediaPublicArticles(
     );
     return result.articles ?? [];
   } catch (error) {
-    if (!(error instanceof MediaUnavailableError)) throw error;
+    if (!(error instanceof MediaUnavailableError) || options.requireOnline) throw error;
     return offlineNews(locale, options);
   }
 }
