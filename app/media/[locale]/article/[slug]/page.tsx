@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { articleStructuredData, serializeArticleSchema } from "@media/lib/article-schema";
 import { serializeBreadcrumb } from "../../../../breadcrumb-schema";
 import { ArticleDetail } from "@media/components/article-detail";
-import { getMediaPublicArticle } from "@media/lib/public-api";
+import { getMediaPublicArticle, MediaNotFoundError } from "@media/lib/public-api";
 import { localizedMediaUrl, type Locale } from "@media/lib/site";
 
 export const revalidate = 300;
@@ -43,8 +43,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       twitter: { card: article.featuredImageUrl ? "summary_large_image" : "summary", title, description, images: article.featuredImageUrl ? [article.featuredImageUrl] : [] },
       robots: article.isSample ? { index: false, follow: true } : { index: true, follow: true },
     };
-  } catch {
-    return { title: locale === "id" ? "Artikel tidak ditemukan" : "Article not found" };
+  } catch (error) {
+    if (error instanceof MediaNotFoundError) return { title: locale === "id" ? "Artikel tidak ditemukan" : "Article not found" };
+    throw error;
   }
 }
 
@@ -64,7 +65,8 @@ export default async function ArticlePage({ params }: PageProps) {
       </>}
       <ArticleDetail article={article} related={related} locale={locale} />
     </>;
-  } catch {
-    notFound();
+  } catch (error) {
+    if (error instanceof MediaNotFoundError) notFound();
+    throw error;
   }
 }

@@ -1,5 +1,7 @@
 import { brands } from "./data";
-import { mediaApiOrigin } from "./media/lib/config";
+import { getMediaSitemapEntries } from "./media/lib/public-api";
+import { snapshotEnabled } from "./media/lib/snapshot-reader";
+import { connection } from "next/server";
 
 export const revalidate = 300;
 
@@ -27,6 +29,7 @@ function languageAlternates(urlForPath, path) {
 }
 
 export default async function sitemap() {
+  if (snapshotEnabled()) await connection();
   const corporate = locales.flatMap((locale) =>
     corporatePages.map((path) => ({
       url: corporateUrl(locale, path),
@@ -38,14 +41,7 @@ export default async function sitemap() {
 
   let articles = [];
   try {
-    const response = await fetch(new URL("/api/v1/public/sitemap", mediaApiOrigin), {
-      next: { revalidate: 300, tags: ["asakai-media-public-sitemap"] },
-      headers: { accept: "application/json" },
-    });
-    if (response.ok) {
-      const result = await response.json();
-      articles = result.articles || [];
-    }
+    articles = await getMediaSitemapEntries();
   } catch (error) {
     console.error("[SITEMAP_MEDIA]", error);
   }

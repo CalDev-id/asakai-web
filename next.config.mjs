@@ -33,7 +33,9 @@ const config = {
       beforeFiles: [
         { source: "/media/api/auth/:path*", destination: mediaOrigin + "/api/auth/:path*" },
         { source: "/media/api/:path*", destination: mediaOrigin + "/api/v1/:path*" },
+        ...(process.env.ASAKAI_MEDIA_SNAPSHOT_ENABLED === "1" ? [] : [
         { source: "/media/assets/:storageKey", destination: mediaOrigin + "/media/:storageKey" },
+        ]),
       ],
     };
   },
