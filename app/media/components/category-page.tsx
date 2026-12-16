@@ -75,7 +75,7 @@ function NewsIndex({ categoryId, locale, articles }: CategoryPageProps) {
         </section>}
         <aside className="news-sidebar">
           <section className="news-side-panel">
-            <div className="news-aside-heading"><h2>Explore</h2></div>
+            <div className="news-aside-heading"><h2>{id ? "Jelajahi" : "Explore"}</h2></div>
             <p className="news-aside-note">{id ? "Jelajahi kategori" : "Explore categories"}</p>
             <nav className="news-explore-grid" aria-label={id ? "Kategori lainnya" : "Other categories"}>
               {categories.filter(item => item.id !== categoryId).map(item => {

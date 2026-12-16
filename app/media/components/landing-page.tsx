@@ -12,15 +12,15 @@ import "@media/news-home.css";
 const copy = {
   id: {
     homeTitle: "Beranda Asakai Media",
-    latest: "Berita terbaru", all: "Lihat semua", trendingNote: "Pilihan redaksi dan kabar terkini",
-    explore: "Jelajahi kategori",
+    latest: "Berita terbaru", all: "Lihat semua", trending: "Postingan populer", trendingNote: "Pilihan redaksi dan kabar terkini",
+    exploreTitle: "Jelajahi", explore: "Jelajahi kategori", follow: "Ikuti kami",
     followNote: "Komunitas Asakai", more: "Berita lainnya", search: "Cari artikel",
     categories: "Kategori Media", empty: "Berita akan tampil setelah artikel diterbitkan.",
   },
   en: {
     homeTitle: "Asakai Media home",
-    latest: "Latest news", all: "View all", trendingNote: "Editorial picks and recent stories",
-    explore: "Explore categories",
+    latest: "Latest news", all: "View all", trending: "Trending Posts", trendingNote: "Editorial picks and recent stories",
+    exploreTitle: "Explore", explore: "Explore categories", follow: "Follow Us",
     followNote: "Asakai community", more: "More news", search: "Search articles",
     categories: "Media categories", empty: "Published stories will appear here.",
   },
@@ -48,8 +48,8 @@ export function LandingPage({ locale, articles }: { locale: Locale; articles: Pu
     <div className="container news-content">
       {featured.length > 0 ? <div className="news-top news-columns">
         <NewsHeroCarousel stories={featured} locale={locale} />
-        <aside className="news-trending" aria-label="Trending Posts">
-          <div className="news-aside-heading"><h2>Trending Posts</h2></div>
+        <aside className="news-trending" aria-label={t.trending}>
+          <div className="news-aside-heading"><h2>{t.trending}</h2></div>
           <p className="news-aside-note">{t.trendingNote}</p>
           <ol className="news-trending-list">
             {trending.map((story, index) => <li key={story.href}>
@@ -86,7 +86,7 @@ export function LandingPage({ locale, articles }: { locale: Locale; articles: Pu
 
         <aside className="news-sidebar">
           <section className="news-side-panel">
-            <div className="news-aside-heading"><h2>Explore</h2></div>
+            <div className="news-aside-heading"><h2>{t.exploreTitle}</h2></div>
             <p className="news-aside-note">{t.explore}</p>
             <div className="news-explore-grid">
               {categories.map((category) => {
@@ -99,7 +99,7 @@ export function LandingPage({ locale, articles }: { locale: Locale; articles: Pu
             </div>
           </section>
           <section className="news-side-panel">
-            <div className="news-aside-heading"><h2>Follow Us</h2></div>
+            <div className="news-aside-heading"><h2>{t.follow}</h2></div>
             <p className="news-aside-note">{t.followNote}</p>
             <a className="news-social-link" href="https://www.instagram.com/websekai/" target="_blank" rel="noopener noreferrer">
               <Camera size={18} aria-hidden="true" /><span>Websekai · Instagram</span><ArrowUpRight size={15} aria-hidden="true" />

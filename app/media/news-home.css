@@ -289,7 +289,7 @@
 
 /* Search stays in the homepage navigation. */
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search {
-  position: relative; flex: 0 0 clamp(210px, 25vw, 300px); margin-left: auto; z-index: 5;
+  position: relative; flex: 0 0 clamp(210px, 25vw, 300px); min-width: 0; margin-left: auto; z-index: 5;
 }
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-field {
   display: flex; align-items: center; gap: 4px; height: 42px; padding: 0 10px 0 16px;
@@ -302,7 +302,7 @@
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-field input {
   flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--foreground); font: inherit; font-size: 15px;
 }
-.media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-field input::placeholder { color: #929496; opacity: 1; }
+.media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-field input::placeholder { color: var(--muted); opacity: 1; }
 :root[data-theme="light"] .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-field {
   background: #f5f6f7; border-color: #dfe1e3; color: #55595b;
 }
@@ -318,7 +318,7 @@
 }
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-results {
   position: absolute; top: calc(100% + 8px); right: 0; width: min(380px, calc(100vw - 32px));
-  max-height: min(65vh, 480px); overflow-y: auto; border: 1px solid var(--border); border-radius: 12px;
+  max-height: min(65vh, 480px); overflow-y: auto; overflow-x: hidden; border: 1px solid var(--border); border-radius: 12px;
   background: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,.16);
 }
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-status {
@@ -326,16 +326,23 @@
 }
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-results ul { list-style: none; margin: 0; padding: 0 6px 6px; }
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-results a {
-  display: flex; flex-direction: column; gap: 3px; padding: 9px 8px; border-radius: 7px; color: var(--foreground);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; width: 100%; min-width: 0;
+  padding: 9px 8px; border-radius: 7px; color: var(--foreground);
+  white-space: normal; text-align: left; overflow-wrap: anywhere;
 }
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-results a:hover,
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-results a:focus-visible { background: var(--background); }
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-results a span { color: var(--accent); font-size: 11px; }
 .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-results a strong { font-size: 14px; line-height: 1.35; }
-@media (max-width: 650px) {
+@media (max-width: 760px) {
   .media-site .media-public :is(.media-news-home, .media-category-page) .news-topic-nav .media-topic-links { flex-wrap: wrap; gap: 0; padding-bottom: 10px; }
-  .media-site .media-public :is(.media-news-home, .media-category-page) .media-topic-items { width: 100%; }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .media-topic-items {
+    width: 100%; flex-wrap: wrap; gap: 0 clamp(12px, 3vw, 22px); overflow: visible;
+  }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .media-topic-items a { min-height: 44px; }
   .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search { flex: 1 1 100%; margin-left: 0; }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-field { height: 44px; }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-field input { font-size: 16px; }
   .media-site .media-public :is(.media-news-home, .media-category-page) .media-inline-search-results { width: 100%; }
 }
 
