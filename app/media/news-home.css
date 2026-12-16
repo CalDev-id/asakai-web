@@ -497,3 +497,14 @@
 .media-site .media-public .media-category-page .category-single-top {
   grid-template-columns: minmax(0, 1fr);
 }
+@media (max-width: 520px) {
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-carousel-arrows button {
+    width: 44px; height: 44px;
+  }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-carousel-dots button {
+    height: 44px;
+  }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-carousel-controls {
+    bottom: 6px;
+  }
+}
