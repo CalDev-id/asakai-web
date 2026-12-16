@@ -9,11 +9,12 @@ type Params = { locale: string; slug: string };
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale, slug } = await params;
-  if (locale !== "id" && locale !== "en") return { robots: { index: false, follow: false } };
+  if (locale !== "id" && locale !== "en") return { robots: { index: false, follow: false }, alternates: { canonical: null } };
   const sample = getHomepageSample(locale, slug);
   return {
     title: sample?.title ?? "Asakai Media",
     robots: { index: false, follow: false },
+    alternates: { canonical: null },
   };
 }
 
