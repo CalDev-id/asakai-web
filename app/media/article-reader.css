@@ -3,7 +3,7 @@
   padding: clamp(22px, 3vw, 44px) 0 clamp(48px, 6vw, 88px);
 }
 .media-site .media-public .article-reader .reader-container {
-  width: min(1120px, 90%);
+  width: min(1000px, 90%);
   max-width: none;
 }
 .media-site .media-public .article-reader .reader-breadcrumb {
@@ -14,7 +14,7 @@
 .media-site .media-public .article-reader .reader-breadcrumb a:hover,
 .media-site .media-public .article-reader .reader-back:hover { color: var(--accent); }
 .media-site .media-public .article-reader .reader-header {
-  max-width: 960px; margin-bottom: clamp(22px, 3vw, 34px);
+  max-width: 850px; margin-bottom: clamp(22px, 3vw, 34px);
 }
 .media-site .media-public .article-reader .reader-category {
   display: inline-flex; align-items: center; border-radius: 6px; padding: 5px 10px;
@@ -26,7 +26,7 @@
   letter-spacing: -.045em; overflow-wrap: anywhere;
 }
 .media-site .media-public .article-reader .reader-excerpt {
-  margin: 0; color: var(--muted-strong); font-size: clamp(17px, 1.6vw, 23px); line-height: 1.55;
+  margin: 0; color: var(--muted-strong); font-size: clamp(16px, 1.6vw, 21px); line-height: 1.55;
 }
 .media-site .media-public .article-reader .reader-meta {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px;
@@ -42,8 +42,8 @@
   display: block; width: 100%; height: auto;
 }
 .media-site .media-public .article-reader .reader-content {
-  max-width: 800px; margin: clamp(26px, 4vw, 48px) auto 0;
-  color: var(--muted-strong); font-size: 19px; line-height: 1.75;
+  max-width: 740px; margin: clamp(26px, 4vw, 48px) auto 0;
+  color: var(--muted-strong); font-size: 17px; line-height: 1.8;
   overflow-wrap: anywhere;
 }
 .media-site .media-public .article-reader .reader-content p {
@@ -123,7 +123,7 @@
 .media-site .media-public .article-reader a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 650px) {
   .media-site .media-public .article-reader .reader-header h1 { font-size: clamp(28px, 8vw, 38px); }
-  .media-site .media-public .article-reader .reader-content { font-size: 17px; }
+  .media-site .media-public .article-reader .reader-content { font-size: 16px; }
   .media-site .media-public .article-reader .reader-related-grid { grid-template-columns: minmax(0, 1fr); }
   .media-site .media-public .article-reader .reader-cover { border-radius: 8px; }
 }
