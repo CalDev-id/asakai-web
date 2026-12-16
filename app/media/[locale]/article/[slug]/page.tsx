@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { articleStructuredData, serializeArticleSchema } from "@media/lib/article-schema";
 import { serializeBreadcrumb } from "../../../../breadcrumb-schema";
 import { ArticleDetail } from "@media/components/article-detail";
-import { getMediaPublicArticle, MediaNotFoundError } from "@media/lib/public-api";
+import { getMediaPublicArticle, MediaNotFoundError, MediaUnavailableError } from "@media/lib/public-api";
 import { localizedMediaUrl, type Locale } from "@media/lib/site";
 
-export const revalidate = 300;
+export const revalidate = 30;
 export const dynamicParams = true;
 
 export function generateStaticParams() {
@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   } catch (error) {
     if (error instanceof MediaNotFoundError) return { title: locale === "id" ? "Artikel tidak ditemukan" : "Article not found" };
+    if (error instanceof MediaUnavailableError) return { title: locale === "id" ? "Media sementara offline" : "Media temporarily offline", robots: { index: false, follow: true } };
     throw error;
   }
 }
@@ -67,6 +68,7 @@ export default async function ArticlePage({ params }: PageProps) {
     </>;
   } catch (error) {
     if (error instanceof MediaNotFoundError) notFound();
+    if (error instanceof MediaUnavailableError) redirect("/media/" + locale + "/news");
     throw error;
   }
 }

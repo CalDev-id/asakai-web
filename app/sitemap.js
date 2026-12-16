@@ -1,7 +1,5 @@
 import { brands } from "./data";
 import { getMediaSitemapEntries } from "./media/lib/public-api";
-import { snapshotEnabled } from "./media/lib/snapshot-reader";
-import { connection } from "next/server";
 
 export const revalidate = 300;
 
@@ -29,7 +27,6 @@ function languageAlternates(urlForPath, path) {
 }
 
 export default async function sitemap() {
-  if (snapshotEnabled()) await connection();
   const corporate = locales.flatMap((locale) =>
     corporatePages.map((path) => ({
       url: corporateUrl(locale, path),

@@ -7,7 +7,7 @@ import { getCategory, localizedMediaUrl, mediaLanguageAlternates, type CategoryI
 
 type PageProps = { params: Promise<{ locale: Locale; category: string }> };
 
-export const revalidate = 300;
+export const revalidate = 30;
 export const dynamicParams = true;
 
 export function generateStaticParams() {

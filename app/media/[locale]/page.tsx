@@ -4,7 +4,7 @@ import { LandingPage } from "@media/components/landing-page";
 import { getMediaPublicArticles } from "@media/lib/public-api";
 import { localizedMediaUrl, mediaLanguageAlternates, type Locale } from "@media/lib/site";
 
-export const revalidate = 300;
+export const revalidate = 30;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
