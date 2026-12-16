@@ -60,7 +60,7 @@ export function ArticleDetail({
           </header>
           {article.featuredImageUrl && <figure className="reader-cover">
             <Image src={article.featuredImageUrl} alt={article.featuredImageAlt ?? article.title}
-              width={1200} height={675} sizes="(max-width: 1100px) 90vw, 1000px"
+              width={1200} height={675} sizes="(max-width: 1245px) 90vw, 1120px"
               unoptimized={article.featuredImageUrl.startsWith("/media-news-samples/")} priority />
           </figure>}
           <div className="reader-content">
