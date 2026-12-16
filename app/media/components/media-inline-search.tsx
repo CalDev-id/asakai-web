@@ -19,7 +19,7 @@ export function MediaInlineSearch({ locale, samples }: { locale: Locale; samples
   const current = state.query === query ? state : undefined;
   const sampleMatches = query.length >= 2 ? samples.filter((item) =>
     (item.title + " " + item.description + " " + item.categoryName).toLocaleLowerCase(locale).includes(query.toLocaleLowerCase(locale))
-  ).map((item) => ({ ...item, isSample: true })) : [];
+  ) : [];
   const items: SearchItem[] = [...(current?.items ?? []), ...sampleMatches];
   const id = locale === "id";
 
@@ -77,7 +77,7 @@ export function MediaInlineSearch({ locale, samples }: { locale: Locale; samples
       {items.length > 0 && <ul>
         {items.map((item) => <li key={item.href}>
           <Link href={item.href} prefetch={false} onClick={() => { setFocused(false); setValue(""); }}>
-            <span>{item.categoryName}{item.isSample ? (id ? " · Contoh" : " · Sample") : ""}</span><strong>{item.title}</strong>
+            <span>{item.categoryName}</span><strong>{item.title}</strong>
           </Link>
         </li>)}
       </ul>}

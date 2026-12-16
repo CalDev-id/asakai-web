@@ -71,7 +71,6 @@ export function NewsHeroCarousel({ stories, locale }: { stories: HomeStory[]; lo
           <div className="news-lead-copy">
             <div className="news-hero-tags">
               <span className="news-featured-tag">{id ? "UTAMA" : "FEATURED"}</span>
-              {story.isSample && <span className="news-hero-sample">{id ? "Contoh" : "Sample"}</span>}
             </div>
             <h2>{story.title}</h2>
             <p>{story.description}</p>

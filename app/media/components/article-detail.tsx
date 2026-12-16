@@ -32,7 +32,6 @@ export function ArticleDetail({
           <header className="article-detail-header">
             <div className="article-card-meta">
               <Link className="category-label" href={"/" + locale + "/" + article.categoryId}>{article.categoryName}</Link>
-              {article.isSample && <span className="preview-label">{locale === "id" ? "Contoh konten" : "Sample content"}</span>}
             </div>
             <h1>{article.title}</h1>
             <p className="article-detail-excerpt">{article.excerpt}</p>
@@ -56,13 +55,6 @@ export function ArticleDetail({
           </div>
 
           <div className="article-body">
-            {article.isSample && (
-              <div className="sample-content-notice">
-                {locale === "id"
-                  ? "Ini adalah artikel contoh untuk pratinjau desain. Konten ini bukan berita aktual dan belum menggunakan referensi eksternal."
-                  : "This is a sample article for design preview. It is not real-world news and does not use external references."}
-              </div>
-            )}
             {article.contentJson ? (
               <RichArticleContent document={article.contentJson} />
             ) : (
@@ -82,9 +74,7 @@ export function ArticleDetail({
                   ))}
                 </ul>
               ) : (
-                <p>{article.isSample
-                  ? (locale === "id" ? "Belum ada referensi eksternal pada konten contoh ini." : "No external references are attached to this sample content.")
-                  : (locale === "id" ? "Redaksi belum mencantumkan referensi eksternal." : "The editorial team has not added external references.")}</p>
+                <p>{locale === "id" ? "Belum ada referensi eksternal." : "No external references have been added."}</p>
               )}
             </div>
           </div>

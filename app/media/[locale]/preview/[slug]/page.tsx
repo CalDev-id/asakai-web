@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (locale !== "id" && locale !== "en") return { robots: { index: false, follow: false } };
   const sample = getHomepageSample(locale, slug);
   return {
-    title: sample ? (locale === "id" ? "Pratinjau · " : "Preview · ") + sample.title : "Preview",
+    title: sample?.title ?? "Asakai Media",
     robots: { index: false, follow: false },
   };
 }
@@ -28,7 +28,6 @@ export default async function SamplePreview({ params }: { params: Promise<Params
     <section className="container media-preview">
       <Link className="preview-back" href={"/" + locale}><ArrowLeft size={16} />{id ? "Kembali ke Media" : "Back to Media"}</Link>
       <p className="news-brand"><span aria-hidden="true" /> ASAKAI MEDIA</p>
-      <p className="news-sample-label">{id ? "Pratinjau desain" : "Design preview"}</p>
       <h1>{sample.title}</h1>
       <p className="preview-description">{sample.description}</p>
       <div className="preview-image">
@@ -37,7 +36,6 @@ export default async function SamplePreview({ params }: { params: Promise<Params
       <p className="preview-credit">{id ? "Gambar dan sumber artikel" : "Image and article source"}{" "}
         <a href={sample.sourceUrl} target="_blank" rel="noopener noreferrer">Anime Corner <ExternalLink size={14} /></a>
       </p>
-      <p className="preview-disclaimer">{id ? "Halaman ini merupakan contoh tampilan. Baca artikel sumber untuk informasi lengkap." : "This page is a design preview. Visit the source for the complete article."}</p>
     </section>
   );
 }

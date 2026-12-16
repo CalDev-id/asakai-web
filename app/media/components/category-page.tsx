@@ -14,9 +14,6 @@ export function CategoryPage({ categoryId, locale, articles }: {
   if (categoryId !== "news" && !category) return null;
   const id = locale === "id";
   const title = category?.name[locale] ?? (id ? "Berita" : "News");
-  const description = category?.description[locale] ?? (id
-    ? "Berita, ulasan, dan cerita dari seluruh kategori Asakai Media."
-    : "News, reviews, and stories from every Asakai Media category.");
   const stories = getCategoryStories(articles, locale, categoryId);
   const [featured, ...remaining] = stories;
   const samples = stories.filter((story) => story.isSample).map(({ title, description, categoryName, href }) => ({ title, description, categoryName, href }));
@@ -24,10 +21,7 @@ export function CategoryPage({ categoryId, locale, articles }: {
   return <div className="media-category-page">
     <MediaTopicNav locale={locale} active={categoryId} samples={samples} />
     <div className="container category-content">
-      <header className="category-heading">
-        <h1>{title}</h1>
-        <p>{description}</p>
-      </header>
+      <h1 className="category-sr-title">{title}</h1>
       {featured ? <>
         <article className="category-feature">
           <Link href={featured.href} prefetch={false}>

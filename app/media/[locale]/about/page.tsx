@@ -26,11 +26,11 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     sections={en ? [
       { heading: "Our focus", paragraphs: ["We aim to make stories and perspectives around Japanese pop culture easier to discover and enjoy. Our editorial channels are designed for readers with different interests and levels of familiarity."] },
       { heading: "Our approach", paragraphs: ["We value clear writing, useful context, transparent sourcing, and respect for creators and communities. We distinguish editorial content from sponsored or promotional material. Our standards emphasize factual verification, source attribution, transparent corrections, and disclosure of relevant commercial relationships."] },
-      { heading: "Our publication", paragraphs: ["Asakai Media is designed for news, reviews, and editorial perspectives. Sample material is labelled as such and is not reporting on real-world events. Published editorial articles are subject to our editorial standards, including relevant source attribution and transparent corrections."] },
+      { heading: "Our publication", paragraphs: ["Asakai Media is designed for news, reviews, and editorial perspectives. Published editorial articles are subject to our editorial standards, including relevant source attribution and transparent corrections."] },
     ] : [
       { heading: "Fokus kami", paragraphs: ["Kami ingin membuat cerita dan perspektif seputar budaya pop Jepang lebih mudah ditemukan dan dinikmati. Kanal editorial dirancang untuk pembaca dengan minat dan tingkat pengetahuan yang beragam."] },
       { heading: "Pendekatan kami", paragraphs: ["Kami mengutamakan tulisan yang jelas, konteks yang berguna, sumber yang transparan, serta penghormatan kepada kreator dan komunitas. Konten editorial dibedakan dari materi sponsor atau promosi. Prinsip redaksi kami menekankan pemeriksaan klaim faktual, atribusi sumber, koreksi transparan, dan pengungkapan hubungan komersial yang relevan."] },
-      { heading: "Publikasi kami", paragraphs: ["Asakai Media dirancang untuk berita, ulasan, dan perspektif editorial. Materi contoh diberi label dan bukan laporan peristiwa aktual. Artikel editorial yang diterbitkan mengikuti standar redaksi, termasuk atribusi sumber yang relevan dan koreksi yang transparan."] },
+      { heading: "Publikasi kami", paragraphs: ["Asakai Media dirancang untuk berita, ulasan, dan perspektif editorial. Artikel editorial yang diterbitkan mengikuti standar redaksi, termasuk atribusi sumber yang relevan dan koreksi yang transparan."] },
     ]}
   />;
 }

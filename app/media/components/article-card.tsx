@@ -11,8 +11,6 @@ export function ArticleCard({
   article: PublicArticleSummary;
   locale: Locale;
 }) {
-  const previewLabel = locale === "id" ? "Contoh konten" : "Sample content";
-
   return (
     <article className="article-card">
       <Link className={"article-visual article-visual-" + article.categoryId} href={"/" + locale + "/article/" + article.slug} aria-label={article.title}>
@@ -25,7 +23,6 @@ export function ArticleCard({
       <div className="article-card-content">
         <div className="article-card-meta">
           <Link className="category-label" href={"/" + locale + "/" + article.categoryId}>{article.categoryName}</Link>
-          {article.isSample && <span className="preview-label">{previewLabel}</span>}
         </div>
         <h2 className="article-card-title">
           <Link href={"/" + locale + "/article/" + article.slug}>{article.title}</Link>

@@ -25,7 +25,6 @@ export function StoryMeta({ story, locale }: { story: HomeStory; locale: Locale 
   const date = storyDate(story, locale);
   return <div className="news-meta">
     <span className="news-category">{story.categoryName}</span>
-    {story.isSample && <span className="news-sample-label">{locale === "id" ? "Contoh" : "Sample"}</span>}
     {date && <span className="news-date">{date}</span>}
   </div>;
 }
