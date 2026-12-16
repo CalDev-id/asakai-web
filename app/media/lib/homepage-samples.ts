@@ -27,7 +27,7 @@ export function getHomepageSample(locale: Locale, slug: string) {
   return sample ? { ...sample, title: sample.title[locale], description: sample.description[locale] } : undefined;
 }
 
-export function getHomeStories(articles: PublicArticleSummary[], locale: Locale): HomeStory[] {
+export function getHomeStories(articles: PublicArticleSummary[], locale: Locale, limit = 12): HomeStory[] {
   const real = articles.filter((article) => !article.isSample);
   const featured = real.find((article) => article.featured);
   const ordered = featured ? [featured, ...real.filter((article) => article.slug !== featured.slug)] : real;
@@ -44,5 +44,7 @@ export function getHomeStories(articles: PublicArticleSummary[], locale: Locale)
     image: "/media-news-samples/" + sample.slug + ".webp", imageAlt: sample.title[locale],
     href: "/" + locale + "/preview/" + sample.slug, date: sample.date, isSample: true,
   }));
-  return [...published, ...example].slice(0, 12);
+  // Fill only the initial preview slots when the publication has little content.
+  if (published.length >= 12) return published.slice(0, limit);
+  return [...published, ...example.slice(0, 12 - published.length)].slice(0, limit);
 }

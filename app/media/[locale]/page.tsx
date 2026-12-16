@@ -33,6 +33,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 export default async function LocaleHomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   if (locale !== "id" && locale !== "en") notFound();
-  const articles = await getMediaPublicArticles(locale, { limit: 12 });
+  const articles = await getMediaPublicArticles(locale, { limit: 30 });
   return <LandingPage locale={locale} articles={articles} />;
 }

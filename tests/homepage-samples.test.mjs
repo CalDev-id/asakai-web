@@ -30,3 +30,13 @@ test("full published feed has no design samples", () => {
   }));
   assert.ok(getHomeStories(articles, "id").every((story) => !story.isSample));
 });
+
+test("carousel can use more published stories without adding previews", () => {
+  const articles = Array.from({ length: 25 }, (_, i) => ({
+    slug: "article-" + i, title: "Article " + i, excerpt: "", categoryId: "anime",
+    categoryName: "Anime", isSample: false,
+  }));
+  const stories = getHomeStories(articles, "id", 30);
+  assert.equal(stories.length, 25);
+  assert.ok(stories.every((story) => !story.isSample));
+});
