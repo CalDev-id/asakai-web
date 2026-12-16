@@ -1,10 +1,11 @@
+import { withMediaSocialMetadata } from "@media/lib/social-metadata";
 import type { Metadata } from "next";
 import { EditorialStaticPage } from "@media/components/editorial-static-page";
 import { localizedMediaUrl, mediaLanguageAlternates, type Locale } from "@media/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === "id" ? "Kontak Redaksi" : "Editorial Contact", description: locale === "id" ? "Informasi untuk menyampaikan masukan editorial, koreksi artikel, pertanyaan redaksi, dan proposal kerja sama kepada Asakai Media." : "Guidance for sending editorial feedback, article corrections, questions, and partnership proposals to Asakai Media.", alternates: { canonical: localizedMediaUrl(locale, "contact"), languages: mediaLanguageAlternates("contact") } };
+  return withMediaSocialMetadata(locale, "contact", { title: locale === "id" ? "Kontak Redaksi" : "Editorial Contact", description: locale === "id" ? "Informasi untuk menyampaikan masukan editorial, koreksi artikel, pertanyaan redaksi, dan proposal kerja sama kepada Asakai Media." : "Guidance for sending editorial feedback, article corrections, questions, and partnership proposals to Asakai Media.", alternates: { canonical: localizedMediaUrl(locale, "contact"), languages: mediaLanguageAlternates("contact") } });
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: Locale }> }) {

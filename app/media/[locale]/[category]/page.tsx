@@ -1,3 +1,4 @@
+import { withMediaSocialMetadata } from "@media/lib/social-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryPage } from "@media/components/category-page";
@@ -27,19 +28,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const hasAlternateContent = alternateArticles.some((article) => !article.isSample);
   const languages = hasRealContent && hasAlternateContent ? mediaLanguageAlternates(category) : undefined;
 
-  if (category === "news") return {
+  if (category === "news") return withMediaSocialMetadata(locale, category, {
     title: locale === "id" ? "Berita Anime & Budaya Pop Jepang" : "Anime News & Japanese Pop Culture",
     description: locale === "id" ? "Ikuti berita anime terbaru, kabar manga, VTuber, gaming, dan perkembangan budaya pop Jepang melalui liputan editorial Asakai Media." : "Follow anime news, manga updates, VTuber stories, gaming coverage, and Japanese pop culture through Asakai Media’s editorial reporting.",
     alternates: { canonical: localizedMediaUrl(locale, "news"), ...(languages ? { languages } : {}) },
     robots: hasRealContent ? { index: true, follow: true } : { index: false, follow: true },
-  };
+  });
   const item = getCategory(category);
-  return item ? {
+  return item ? withMediaSocialMetadata(locale, category, {
     title: item.seoTitle[locale],
     description: item.description[locale],
     alternates: { canonical: localizedMediaUrl(locale, category), ...(languages ? { languages } : {}) },
     robots: hasRealContent ? { index: true, follow: true } : { index: false, follow: true },
-  } : { title: "Not Found", robots: { index: false, follow: false }, alternates: { canonical: null } };
+  }) : { title: "Not Found", robots: { index: false, follow: false }, alternates: { canonical: null } };
 }
 
 export default async function CategoryRoute({ params }: PageProps) {

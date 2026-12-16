@@ -1,10 +1,11 @@
+import { withMediaSocialMetadata } from "@media/lib/social-metadata";
 import type { Metadata } from "next";
 import { EditorialStaticPage } from "@media/components/editorial-static-page";
 import { localizedMediaUrl, mediaLanguageAlternates, type Locale } from "@media/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === "id" ? "Tentang Kami" : "About Us", description: locale === "id" ? "Kenali Asakai Media, publikasi editorial Asakai yang membahas anime, manga, gaming, VTuber, dan budaya pop Jepang untuk pembaca Indonesia." : "Learn about Asakai Media, Asakai’s editorial publication covering anime, manga, gaming, VTubers, and Japanese pop culture for readers in Indonesia.", alternates: { canonical: localizedMediaUrl(locale, "about"), languages: mediaLanguageAlternates("about") } };
+  return withMediaSocialMetadata(locale, "about", { title: locale === "id" ? "Tentang Kami" : "About Us", description: locale === "id" ? "Kenali Asakai Media, publikasi editorial Asakai yang membahas anime, manga, gaming, VTuber, dan budaya pop Jepang untuk pembaca Indonesia." : "Learn about Asakai Media, Asakai’s editorial publication covering anime, manga, gaming, VTubers, and Japanese pop culture for readers in Indonesia.", alternates: { canonical: localizedMediaUrl(locale, "about"), languages: mediaLanguageAlternates("about") } });
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: Locale }> }) {

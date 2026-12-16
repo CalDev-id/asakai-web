@@ -1,10 +1,11 @@
+import { withMediaSocialMetadata } from "@media/lib/social-metadata";
 import type { Metadata } from "next";
 import { EditorialStaticPage } from "@media/components/editorial-static-page";
 import { localizedMediaUrl, mediaLanguageAlternates, type Locale } from "@media/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === "id" ? "Kebijakan Editorial" : "Editorial Policy", alternates: { canonical: localizedMediaUrl(locale, "editorial-policy"), languages: mediaLanguageAlternates("editorial-policy") } };
+  return withMediaSocialMetadata(locale, "editorial-policy", { description: locale === "id" ? "Prinsip akurasi, atribusi sumber, dan koreksi dalam proses editorial Asakai Media." : "Asakai Media’s editorial principles for accuracy, source attribution, and corrections.", title: locale === "id" ? "Kebijakan Editorial" : "Editorial Policy", alternates: { canonical: localizedMediaUrl(locale, "editorial-policy"), languages: mediaLanguageAlternates("editorial-policy") } });
 }
 
 export default async function EditorialPolicyPage({ params }: { params: Promise<{ locale: Locale }> }) {

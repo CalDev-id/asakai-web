@@ -1,3 +1,4 @@
+import { withMediaSocialMetadata } from "@media/lib/social-metadata";
 import type { Metadata } from "next";
 import { SearchPage } from "@media/components/search-page";
 import { getMediaPublicArticles } from "@media/lib/public-api";
@@ -9,7 +10,7 @@ type SearchParams = Promise<{ q?: string }>;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: locale === "id" ? "Cari Artikel" : "Search Articles", robots: { index: false, follow: true }, alternates: { canonical: null } };
+  return withMediaSocialMetadata(locale, "search", { title: locale === "id" ? "Cari Artikel" : "Search Articles", robots: { index: false, follow: true }, alternates: { canonical: null } });
 }
 
 export default async function SearchRoute({

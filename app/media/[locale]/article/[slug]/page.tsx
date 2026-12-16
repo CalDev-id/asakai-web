@@ -34,6 +34,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         title,
         description,
         type: "article",
+        siteName: "Asakai Media",
+        locale: locale === "id" ? "id_ID" : "en_US",
         url: localizedMediaUrl(locale, "article/" + article.slug),
         publishedTime: article.publishedAt,
         modifiedTime: article.updatedAt,
