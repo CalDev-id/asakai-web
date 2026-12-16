@@ -11,9 +11,9 @@ export function MediaTopicNav({ locale, active, samples }: {
   return <nav className="media-topic-nav news-topic-nav" aria-label={locale === "id" ? "Kategori Media" : "Media categories"}>
     <div className="container media-topic-links">
       <div className="media-topic-items">
-        <Link className={active === "news" || active === "home" ? "news-topic-active" : undefined}
-          aria-current={active === "news" ? "page" : undefined}
-          href={"/" + locale + "/news"} prefetch={false}>{locale === "id" ? "Berita" : "News"}</Link>
+        <Link className={active === "home" ? "news-topic-active" : undefined}
+          aria-current={active === "home" ? "page" : undefined}
+          href={"/" + locale} prefetch={false}>{locale === "id" ? "Beranda" : "Home"}</Link>
         {categories.map((category) => <Link key={category.id}
           className={active === category.id ? "news-topic-active" : undefined}
           aria-current={active === category.id ? "page" : undefined}
