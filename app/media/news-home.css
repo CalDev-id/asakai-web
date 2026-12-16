@@ -493,3 +493,20 @@
   .media-site .media-public :is(.media-news-home, .media-category-page) .news-card h3 { font-size: 15px; }
   .media-site .media-public :is(.media-news-home, .media-category-page) .news-card-byline { padding-top: 10px; font-size: 11px; }
 }
+@media (max-width: 420px) {
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-grid {
+    grid-template-columns: minmax(0, 1fr); gap: 16px;
+  }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-grid .news-card-copy {
+    padding: 15px;
+  }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-grid .news-card h3 {
+    font-size: 18px;
+  }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-grid .news-card-copy p {
+    font-size: 14px;
+  }
+  .media-site .media-public .media-news-home .news-rail-track {
+    grid-auto-columns: min(72vw, 260px);
+  }
+}
