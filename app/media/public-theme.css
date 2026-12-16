@@ -31,7 +31,10 @@ html:has(.media-public) { scroll-behavior: auto; }
   --shadow-soft: 0 16px 40px rgba(32, 62, 101, .08);
 }
 
-.media-site .media-public .container { width: min(var(--asakai-layout-width), 90%); }
+.media-site .media-public .container,
+body:has(.media-site .media-public) .site-header .wrap {
+  width: min(1376px, 90%);
+}
 .media-site .media-public .media-home-hero {
   position: relative;
   padding: clamp(46px, 6vw, 86px) 0;
