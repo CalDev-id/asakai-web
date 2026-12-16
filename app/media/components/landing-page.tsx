@@ -8,7 +8,8 @@ import { categories, type Locale } from "@media/lib/site";
 const copy = {
   id: {
     eyebrow: "MEDIA UNTUK ANIME & POP CULTURE",
-    title: "Cerita dan kabar dari dunia yang kamu sukai.",
+    title: "Cerita dan kabar dari",
+    titleAccent: "dunia yang kamu sukai.",
     description: "Asakai Media menghadirkan berita, ulasan, dan perspektif tentang anime, manga, gaming, VTuber, serta budaya pop Jepang — dalam Bahasa Indonesia dan English.",
     explore: "Jelajahi topik",
     featured: "PILIHAN EDITORIAL",
@@ -24,7 +25,8 @@ const copy = {
   },
   en: {
     eyebrow: "MEDIA FOR ANIME & POP CULTURE",
-    title: "Stories and news from the worlds you love.",
+    title: "Stories and news from",
+    titleAccent: "the worlds you love.",
     description: "Asakai Media brings news, reviews, and perspectives on anime, manga, gaming, VTubers, and Japanese pop culture — in Indonesian and English.",
     explore: "Explore topics",
     featured: "EDITORIAL SPOTLIGHT",
@@ -53,11 +55,11 @@ export function LandingPage({
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
+      <section className="media-home-hero">
+        <div className="container media-home-grid">
+          <div className="media-home-intro">
             <p className="eyebrow"><span className="eyebrow-dot" />{t.eyebrow}</p>
-            <h1>{t.title}</h1>
+            <h1>{t.title} <span>{t.titleAccent}</span></h1>
             <p className="hero-copy">{t.description}</p>
             <div className="hero-actions">
               <Link className="button-primary" href="#media-topics">
@@ -69,8 +71,7 @@ export function LandingPage({
             </div>
           </div>
 
-          <div className="hero-art">
-            <div className="art-orbit" />
+          <div className="media-home-feature">
             {featured ? (
               <Link className="hero-feature-card" href={"/" + locale + "/article/" + featured.slug}>
                 <div className={"hero-feature-visual article-visual-" + featured.categoryId}>
@@ -95,10 +96,12 @@ export function LandingPage({
 
       <nav className="media-topic-nav" id="media-topics" aria-label={locale === "id" ? "Kategori Media" : "Media categories"}>
         <div className="container media-topic-links">
-          <Link href={"/" + locale + "/news"} prefetch={false}>{locale === "id" ? "Berita" : "News"}</Link>
-          {categories.map(category => (
-            <Link key={category.id} href={"/" + locale + "/" + category.id} prefetch={false}>{category.name[locale]}</Link>
-          ))}
+          <div className="media-topic-items">
+            <Link href={"/" + locale + "/news"} prefetch={false}>{locale === "id" ? "Berita" : "News"}</Link>
+            {categories.map(category => (
+              <Link key={category.id} href={"/" + locale + "/" + category.id} prefetch={false}>{category.name[locale]}</Link>
+            ))}
+          </div>
           <Link className="media-topic-search" href={"/" + locale + "/search"} prefetch={false} aria-label={locale === "id" ? "Cari artikel" : "Search articles"}><Search size={17} aria-hidden="true" /></Link>
         </div>
       </nav>

@@ -10,7 +10,7 @@ import { mediaHref, mediaLocale } from "./media-navigation.mjs";
 
 const links = [["/", "Home"], ["media", "Media"], ["/brands/", "Our Brands"], ["/about/", "About"], ["/contact/", "Contact"]];
 
-export default function Header() {
+export default function Header({ onMediaNavigate }) {
   const pathname = usePathname();
   const { lang, t } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -39,7 +39,7 @@ export default function Header() {
     const props = { className, "aria-current": current(href) ? (href === "media" ? "true" : "page") : undefined, onClick: () => setOpen(false) };
     const content = <>{t(label)}{mobile && <span aria-hidden="true">↗</span>}</>;
     return href === "media"
-      ? <Link key={href} {...props} href={mediaHref(lang)}>{content}</Link>
+      ? <Link key={href} {...props} href={mediaHref(lang)} scroll={false} onNavigate={() => onMediaNavigate?.(mediaHref(lang))}>{content}</Link>
       : <LocalizedLink key={href} {...props} href={href}>{content}</LocalizedLink>;
   }
 

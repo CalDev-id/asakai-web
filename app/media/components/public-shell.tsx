@@ -10,7 +10,7 @@ export function PublicShell({
   locale: Locale;
 }) {
   return (
-    <div className="site-shell" lang={locale}>
+    <div className="site-shell media-public" lang={locale}>
       <main className="site-main">{children}</main>
       <SiteFooter locale={locale} />
     </div>

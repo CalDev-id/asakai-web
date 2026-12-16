@@ -51,7 +51,7 @@ const bootScript = "try{document.documentElement.dataset.theme=localStorage.getI
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />

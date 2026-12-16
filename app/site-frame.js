@@ -6,21 +6,41 @@ import LocalizedLink from "./localized-link";
 import Header from "./header";
 import { SiteMotion } from "./motion";
 import { mediaLocale } from "./media-navigation.mjs";
+import { useLayoutEffect, useRef } from "react";
+
+const normalizedPath = path => (path || "/").replace(/\/+$/, "") || "/";
+const scrollToPageTop = () => window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
 export default function SiteFrame({ children }) {
   const pathname = usePathname() || "/";
   const isMedia = pathname === "/media" || pathname.startsWith("/media/");
+  const pendingMediaPath = useRef(null);
+
+  function onMediaNavigate(target) {
+    if (normalizedPath(pathname) === normalizedPath(target)) {
+      pendingMediaPath.current = null;
+      scrollToPageTop();
+    } else {
+      pendingMediaPath.current = normalizedPath(target);
+    }
+  }
+
+  useLayoutEffect(() => {
+    if (!pendingMediaPath.current) return;
+    if (normalizedPath(pathname) === pendingMediaPath.current) scrollToPageTop();
+    pendingMediaPath.current = null;
+  }, [pathname]);
 
   if (isMedia && !mediaLocale(pathname)) return children;
 
   if (isMedia) {
-    return <LanguageProvider><Header />{children}</LanguageProvider>;
+    return <LanguageProvider><Header onMediaNavigate={onMediaNavigate} />{children}</LanguageProvider>;
   }
 
   return (
     <LanguageProvider>
       <SiteMotion />
-      <Header />
+      <Header onMediaNavigate={onMediaNavigate} />
       {children}
       <footer>
         <div className="wrap">

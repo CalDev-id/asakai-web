@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./media.css";
+import "./public-theme.css";
 
 export const metadata: Metadata = {
   title: {
