@@ -13,18 +13,21 @@
 .media-site .media-public .news-brand span {
   width: 9px; height: 9px; background: var(--accent); border-radius: 2px;
 }
-.media-site .media-public .media-news-home .news-topic-nav { border-top: 1px solid var(--border); }
+.media-site .media-public .media-news-home .news-topic-nav {
+  border-top: 0;
+  border-bottom-color: color-mix(in srgb, var(--border) 65%, transparent);
+}
 .media-site .media-public .media-news-home .news-topic-nav .media-topic-links {
-  min-height: 48px; padding: 0; display: flex; flex-wrap: nowrap; gap: 12px;
+  min-height: 56px; padding: 0; display: flex; flex-wrap: nowrap; gap: 12px;
 }
 .media-site .media-public .media-news-home .media-topic-items { min-width: 0; gap: clamp(15px, 2.5vw, 30px); }
 .media-site .media-public .media-news-home .media-topic-items a {
-  position: relative; min-height: 48px; font-size: 14px; font-weight: 650;
+  position: relative; min-height: 56px; font-size: 14px; font-weight: 650;
 }
 .media-site .media-public .media-news-home .news-topic-active { color: var(--accent); }
 .media-site .media-public .media-news-home .news-topic-active::after {
-  content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
-  background: var(--accent); border-radius: 3px 3px 0 0;
+  content: ""; position: absolute; bottom: 5px; left: 16%; right: 16%; height: 2px;
+  background: var(--accent); border-radius: 2px;
 }
 .media-site .media-public .media-news-home .media-topic-search {
   flex: 0 0 34px; width: 34px; height: 34px; min-height: 34px; margin-left: auto; border-radius: 9px;
@@ -261,8 +264,8 @@
 }
 @media (max-width: 520px) {
   .media-site .media-public .media-news-home .media-topic-items { gap: 16px; }
-  .media-site .media-public .media-news-home .media-topic-items a { min-height: 43px; font-size: 13px; }
-  .media-site .media-public .media-news-home .news-topic-nav .media-topic-links { min-height: 44px; }
+  .media-site .media-public .media-news-home .media-topic-items a { min-height: 48px; font-size: 13px; }
+  .media-site .media-public .media-news-home .news-topic-nav .media-topic-links { min-height: 54px; }
   .media-site .media-public .media-news-home .news-lead-link { min-height: 310px; }
   .media-site .media-public .media-news-home .news-lead-copy { padding: 17px 17px 56px; }
   .media-site .media-public .media-news-home .news-lead-copy h2 { font-size: clamp(22px, 6vw, 28px); -webkit-line-clamp: 4; }
