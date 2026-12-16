@@ -10,18 +10,16 @@ import "@media/news-home.css";
 
 const copy = {
   id: {
-    title: "Berita Anime & Pop Culture", brand: "ASAKAI MEDIA",
-    subtitle: "Anime, manga, gaming, VTuber, dan budaya Jepang",
+    homeTitle: "Beranda Asakai Media",
     latest: "Berita terbaru", all: "Lihat semua", trendingNote: "Pilihan redaksi dan kabar terkini",
-    notice: "Kartu Contoh adalah pratinjau desain.", explore: "Jelajahi kategori",
+    explore: "Jelajahi kategori",
     followNote: "Komunitas Asakai", more: "Berita lainnya", search: "Cari artikel",
     categories: "Kategori Media", empty: "Berita akan tampil setelah artikel diterbitkan.",
   },
   en: {
-    title: "Anime & Pop Culture News", brand: "ASAKAI MEDIA",
-    subtitle: "Anime, manga, gaming, VTubers, and Japanese culture",
+    homeTitle: "Asakai Media home",
     latest: "Latest news", all: "View all", trendingNote: "Editorial picks and recent stories",
-    notice: "Cards marked Sample are design previews.", explore: "Explore categories",
+    explore: "Explore categories",
     followNote: "Asakai community", more: "More news", search: "Search articles",
     categories: "Media categories", empty: "Published stories will appear here.",
   },
@@ -36,20 +34,12 @@ export function LandingPage({ locale, articles }: { locale: Locale; articles: Pu
   const trending = stories.slice(1, 6);
   const latest = stories.slice(1, 7);
   const more = stories.slice(7, 12);
-  const hasSamples = stories.some((story) => story.isSample);
   const rails = categories.map((category) => ({
     ...category,
     stories: stories.filter((story) => story.categoryId === category.id),
   })).filter((category) => category.stories.length >= 2);
   return <div className="media-news-home">
-    <header className="container news-masthead">
-      <div>
-        <p className="news-brand"><span aria-hidden="true" /> {t.brand}</p>
-        <h1>{t.title}</h1>
-        <p className="news-subtitle">{t.subtitle}</p>
-      </div>
-      {hasSamples && <p className="news-notice">{t.notice}</p>}
-    </header>
+    <h1 className="news-home-title">{t.homeTitle}</h1>
 
     <nav className="media-topic-nav news-topic-nav" aria-label={t.categories}>
       <div className="container media-topic-links">
