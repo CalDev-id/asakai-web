@@ -578,3 +578,12 @@
   .media-site .admin-loading-table th:nth-child(3), .media-site .admin-loading-table th:nth-child(4) { display: none; }
   .media-site .admin-loading-table td:nth-child(3), .media-site .admin-loading-table td:nth-child(4) { display: none; }
 }
+
+
+/* Category navigation directly below the Media homepage hero */
+.media-site .media-topic-nav{border-bottom:1px solid var(--border);background:var(--surface);scroll-margin-top:12px}
+.media-site .media-topic-links{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;padding-block:12px}
+.media-site .media-topic-links a{display:inline-flex;align-items:center;min-height:38px;color:var(--muted-strong);font-size:13px;font-weight:650;white-space:nowrap}
+.media-site .media-topic-links a:hover,.media-site .media-topic-links a:focus-visible{color:var(--accent-dark)}
+.media-site .media-topic-links .media-topic-search{margin-left:auto;justify-content:center;width:38px;border-radius:50%}
+@media(max-width:760px){.media-site .media-topic-links{gap:2px 14px;padding-block:9px}.media-site .media-topic-links a{font-size:12px;min-height:36px}}

@@ -1,6 +1,6 @@
 import Link from "@media/components/media-link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Compass } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, Search } from "lucide-react";
 import { ArticleCard } from "@media/components/article-card";
 import type { PublicArticleSummary } from "@media/lib/content";
 import { categories, type Locale } from "@media/lib/site";
@@ -60,7 +60,7 @@ export function LandingPage({
             <h1>{t.title}</h1>
             <p className="hero-copy">{t.description}</p>
             <div className="hero-actions">
-              <Link className="button-primary" href={"/" + locale + "/anime"}>
+              <Link className="button-primary" href="#media-topics">
                 {t.explore}<ArrowUpRight size={16} />
               </Link>
               <Link className="text-link" href={"/" + locale + "/news"}>
@@ -92,6 +92,16 @@ export function LandingPage({
           </div>
         </div>
       </section>
+
+      <nav className="media-topic-nav" id="media-topics" aria-label={locale === "id" ? "Kategori Media" : "Media categories"}>
+        <div className="container media-topic-links">
+          <Link href={"/" + locale + "/news"} prefetch={false}>{locale === "id" ? "Berita" : "News"}</Link>
+          {categories.map(category => (
+            <Link key={category.id} href={"/" + locale + "/" + category.id} prefetch={false}>{category.name[locale]}</Link>
+          ))}
+          <Link className="media-topic-search" href={"/" + locale + "/search"} prefetch={false} aria-label={locale === "id" ? "Cari artikel" : "Search articles"}><Search size={17} aria-hidden="true" /></Link>
+        </div>
+      </nav>
 
       <section className="section section-border" id="latest">
         <div className="container">

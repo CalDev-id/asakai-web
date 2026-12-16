@@ -1,12 +1,3 @@
-export const mediaSections = [
-  { path: "news", id: "Berita", en: "News" },
-  { path: "anime", id: "Anime", en: "Anime" },
-  { path: "manga", id: "Manga", en: "Manga" },
-  { path: "gaming", id: "Gaming", en: "Gaming" },
-  { path: "vtuber", id: "VTuber", en: "VTuber" },
-  { path: "culture", id: "Budaya Jepang", en: "Culture" },
-];
-
 export function mediaLocale(path) {
   return path?.match(/^\/media\/(id|en)(?:\/|$)/)?.[1] ?? null;
 }
