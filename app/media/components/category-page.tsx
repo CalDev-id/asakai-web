@@ -6,13 +6,26 @@ import { StoryCard, StoryImage, StoryMeta } from "@media/components/news-story";
 import { getCategoryStories } from "@media/lib/homepage-samples";
 import type { PublicArticleSummary } from "@media/lib/content";
 import { categories, getCategory, type CategoryId, type Locale } from "@media/lib/site";
+import { CategoryFeed } from "@media/components/category-feed";
 import "@media/news-home.css";
 
 const categoryIcons = { anime: Clapperboard, manga: BookOpen, gaming: Gamepad2, vtuber: Radio, culture: Landmark };
 
-export function CategoryPage({ categoryId, locale, articles }: {
+type CategoryPageProps = {
   categoryId: CategoryId | "news"; locale: Locale; articles: PublicArticleSummary[];
-}) {
+};
+
+export function CategoryPage(props: CategoryPageProps) {
+  if (props.categoryId !== "news") {
+    const category = getCategory(props.categoryId);
+    if (!category) return null;
+    return <CategoryFeed categoryId={props.categoryId} title={category.name[props.locale]}
+      locale={props.locale} stories={getCategoryStories(props.articles, props.locale, props.categoryId)} />;
+  }
+  return <NewsIndex {...props} />;
+}
+
+function NewsIndex({ categoryId, locale, articles }: CategoryPageProps) {
   const category = categoryId === "news" ? undefined : getCategory(categoryId);
   if (categoryId !== "news" && !category) return null;
   const id = locale === "id";
