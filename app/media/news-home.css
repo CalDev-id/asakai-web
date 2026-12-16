@@ -418,3 +418,45 @@
 .media-site .media-public .media-category-page button:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px;
 }
+
+/* Story card hover and keyboard focus on public Media pages. */
+.media-site .media-public :is(.media-news-home, .media-category-page) .news-card,
+.media-site .media-public .media-category-page .category-feature {
+  border-radius: 8px;
+}
+.media-site .media-public .media-category-page .category-feature { border-radius: 14px; }
+.media-site .media-public :is(.media-news-home, .media-category-page) .news-card:focus-within h3,
+.media-site .media-public .media-category-page .category-feature:focus-within h2 {
+  color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-card:hover h3,
+  .media-site .media-public .media-category-page .category-feature:hover h2 {
+    color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-card,
+  .media-site .media-public .media-category-page .category-feature {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-card h3,
+  .media-site .media-public .media-category-page .category-feature h2 {
+    transition: color 200ms ease;
+  }
+  .media-site .media-public :is(.media-news-home, .media-category-page) .news-card-image img,
+  .media-site .media-public .media-category-page .category-feature-image img {
+    transition: transform 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .media-site .media-public :is(.media-news-home, .media-category-page) .news-card:hover,
+    .media-site .media-public .media-category-page .category-feature:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .16);
+    }
+    .media-site .media-public :is(.media-news-home, .media-category-page) .news-card:hover .news-card-image img,
+    .media-site .media-public .media-category-page .category-feature:hover .category-feature-image img {
+      transform: scale(1.035);
+    }
+  }
+}
