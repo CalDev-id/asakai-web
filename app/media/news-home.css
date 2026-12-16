@@ -345,3 +345,17 @@
   .media-site .media-public .media-news-home .media-inline-search { flex: 1 1 100%; margin-left: 0; }
   .media-site .media-public .media-news-home .media-inline-search-results { width: 100%; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .media-site .media-public .media-news-home .news-hero-slide {
+    --slide-offset: 20px;
+    animation: media-news-slide-in .4s ease-out both;
+  }
+  .media-site .media-public .media-news-home .news-hero-slide[data-direction="backward"] {
+    --slide-offset: -20px;
+  }
+}
+@keyframes media-news-slide-in {
+  from { opacity: .7; transform: translateX(var(--slide-offset, 20px)); }
+  to { opacity: 1; transform: translateX(0); }
+}
