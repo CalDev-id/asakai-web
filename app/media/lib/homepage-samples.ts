@@ -1,5 +1,5 @@
 import type { PublicArticleSummary } from "./content";
-import type { Locale } from "./site";
+import type { CategoryId, Locale } from "./site";
 
 // Curated display examples. These records never enter the publishing API.
 const samples = [
@@ -47,4 +47,19 @@ export function getHomeStories(articles: PublicArticleSummary[], locale: Locale,
   // Fill only the initial preview slots when the publication has little content.
   if (published.length >= 12) return published.slice(0, limit);
   return [...published, ...example.slice(0, 12 - published.length)].slice(0, limit);
+}
+
+// Keep category previews within their own channel and prefer published articles.
+export function getCategoryStories(articles: PublicArticleSummary[], locale: Locale, category: CategoryId | "news"): HomeStory[] {
+  const matching = category === "news" ? articles : articles.filter((article) => article.categoryId === category);
+  const published = matching.filter((article) => !article.isSample);
+  if (published.length) return getHomeStories(published, locale, published.length);
+  const previews = getHomeStories([], locale).filter((story) => category === "news" || story.categoryId === category);
+  if (previews.length) return previews;
+  return matching.filter((article) => article.isSample).map((article) => ({
+    slug: article.slug, title: article.title, description: article.excerpt,
+    categoryId: article.categoryId, categoryName: article.categoryName,
+    image: article.featuredImageUrl, imageAlt: article.featuredImageAlt ?? article.title,
+    href: "/" + locale + "/article/" + article.slug, readMinutes: article.readMinutes, isSample: true,
+  }));
 }

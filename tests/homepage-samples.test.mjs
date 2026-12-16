@@ -40,3 +40,24 @@ test("carousel can use more published stories without adding previews", () => {
   assert.equal(stories.length, 25);
   assert.ok(stories.every((story) => !story.isSample));
 });
+
+test("category stories prefer published articles and never mix categories", async () => {
+  const { getCategoryStories } = await import("../app/media/lib/homepage-samples.ts");
+  const articles = [
+    { slug: "anime", title: "Anime", excerpt: "", categoryId: "anime", categoryName: "Anime", isSample: false },
+    { slug: "manga", title: "Manga", excerpt: "", categoryId: "manga", categoryName: "Manga", isSample: false },
+    { slug: "sample", title: "Sample", excerpt: "", categoryId: "anime", categoryName: "Anime", isSample: true },
+  ];
+  const anime = getCategoryStories(articles, "id", "anime");
+  assert.deepEqual(anime.map((story) => story.href), ["/id/article/anime"]);
+  assert.ok(anime.every((story) => !story.isSample));
+});
+
+test("category previews link to the matching preview and empty channels stay empty", async () => {
+  const { getCategoryStories } = await import("../app/media/lib/homepage-samples.ts");
+  const manga = getCategoryStories([], "en", "manga");
+  assert.ok(manga.length > 0);
+  assert.ok(manga.every((story) => story.categoryId === "manga" && story.isSample && story.href.startsWith("/en/preview/")));
+  assert.deepEqual(getCategoryStories([], "id", "culture"), []);
+  assert.equal(getCategoryStories([], "id", "news").length, 12);
+});

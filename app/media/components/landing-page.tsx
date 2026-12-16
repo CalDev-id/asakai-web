@@ -1,6 +1,6 @@
 import Link from "@media/components/media-link";
 import { ArrowRight, ArrowUpRight, BookOpen, Clapperboard, Gamepad2, Camera, Landmark, Newspaper, Radio } from "lucide-react";
-import { MediaInlineSearch } from "@media/components/media-inline-search";
+import { MediaTopicNav } from "@media/components/media-topic-nav";
 import { NewsHeroCarousel } from "@media/components/news-hero-carousel";
 import { StoryCard, StoryImage, StoryMeta } from "@media/components/news-story";
 import { StoryRail } from "@media/components/story-rail";
@@ -42,15 +42,8 @@ export function LandingPage({ locale, articles }: { locale: Locale; articles: Pu
   return <div className="media-news-home">
     <h1 className="news-home-title">{t.homeTitle}</h1>
 
-    <nav className="media-topic-nav news-topic-nav" aria-label={t.categories}>
-      <div className="container media-topic-links">
-        <div className="media-topic-items">
-          <Link className="news-topic-active" href={"/" + locale + "/news"} prefetch={false}>{locale === "id" ? "Berita" : "News"}</Link>
-          {categories.map((category) => <Link key={category.id} href={"/" + locale + "/" + category.id} prefetch={false}>{category.name[locale]}</Link>)}
-        </div>
-        <MediaInlineSearch locale={locale} samples={stories.filter((story) => story.isSample).map(({ title, description, categoryName, href }) => ({ title, description, categoryName, href }))} />
-      </div>
-    </nav>
+    <MediaTopicNav locale={locale} active="home"
+      samples={stories.filter((story) => story.isSample).map(({ title, description, categoryName, href }) => ({ title, description, categoryName, href }))} />
 
     <div className="container news-content">
       {featured.length > 0 ? <div className="news-top news-columns">

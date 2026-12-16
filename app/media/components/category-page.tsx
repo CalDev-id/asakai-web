@@ -1,43 +1,64 @@
-import { ArticleCard } from "@media/components/article-card";
-import { PageHeading } from "@media/components/page-heading";
+import { ArrowRight, Newspaper } from "lucide-react";
+import Link from "@media/components/media-link";
+import { MediaTopicNav } from "@media/components/media-topic-nav";
+import { StoryCard, StoryImage, StoryMeta } from "@media/components/news-story";
+import { getCategoryStories } from "@media/lib/homepage-samples";
 import type { PublicArticleSummary } from "@media/lib/content";
-import { getCategory, type CategoryId, type Locale } from "@media/lib/site";
+import { categories, getCategory, type CategoryId, type Locale } from "@media/lib/site";
+import "@media/news-home.css";
 
-export function CategoryPage({
-  categoryId,
-  locale,
-  articles,
-}: {
-  categoryId: CategoryId;
-  locale: Locale;
-  articles: PublicArticleSummary[];
+export function CategoryPage({ categoryId, locale, articles }: {
+  categoryId: CategoryId | "news"; locale: Locale; articles: PublicArticleSummary[];
 }) {
-  const category = getCategory(categoryId);
-  if (!category) return null;
+  const category = categoryId === "news" ? undefined : getCategory(categoryId);
+  if (categoryId !== "news" && !category) return null;
+  const id = locale === "id";
+  const title = category?.name[locale] ?? (id ? "Berita" : "News");
+  const description = category?.description[locale] ?? (id
+    ? "Berita, ulasan, dan cerita dari seluruh kategori Asakai Media."
+    : "News, reviews, and stories from every Asakai Media category.");
+  const stories = getCategoryStories(articles, locale, categoryId);
+  const [featured, ...remaining] = stories;
+  const samples = stories.filter((story) => story.isSample).map(({ title, description, categoryName, href }) => ({ title, description, categoryName, href }));
 
-  return (
-    <div className="content-page">
-      <div className="container">
-        <PageHeading
-          eyebrow={locale === "id" ? "KANAL EDITORIAL" : "EDITORIAL CHANNEL"}
-          title={category.name[locale]}
-          description={category.description[locale]}
-        />
-        {articles.some((article) => article.isSample) && (
-          <div className="listing-note">
-            {locale === "id"
-              ? "Konten yang ditampilkan merupakan contoh editorial untuk pratinjau desain, bukan berita aktual."
-              : "The content shown is editorial sample material for design preview, not real-world news."}
+  return <div className="media-category-page">
+    <MediaTopicNav locale={locale} active={categoryId} samples={samples} />
+    <div className="container category-content">
+      <header className="category-heading">
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </header>
+      {featured ? <>
+        <article className="category-feature">
+          <Link href={featured.href} prefetch={false}>
+            <div className="category-feature-image"><StoryImage story={featured} priority sizes="(max-width: 760px) 90vw, 55vw" /></div>
+            <div className="category-feature-copy">
+              <span className="category-feature-label">{id ? "BERITA PILIHAN" : "FEATURED STORY"}</span>
+              <StoryMeta story={featured} locale={locale} />
+              <h2>{featured.title}</h2>
+              <p>{featured.description}</p>
+              <span className="category-read">{id ? "Baca artikel" : "Read story"} <ArrowRight size={16} aria-hidden="true" /></span>
+            </div>
+          </Link>
+        </article>
+        {remaining.length > 0 && <section className="category-latest">
+          <div className="news-section-heading"><h2 className="news-section-title">{id ? "Artikel lainnya" : "More stories"}</h2></div>
+          <div className="news-grid">
+            {remaining.map((story) => <StoryCard key={story.href} story={story} locale={locale} />)}
           </div>
-        )}
-        {articles.length > 0 ? (
-          <div className="article-grid">
-            {articles.map((article) => <ArticleCard key={article.slug} article={article} locale={locale} />)}
-          </div>
-        ) : (
-          <p className="empty-results">{locale === "id" ? "Belum ada artikel yang diterbitkan dalam kategori ini." : "There are no published articles in this category yet."}</p>
-        )}
-      </div>
+        </section>}
+      </> : <section className="category-empty">
+        <Newspaper size={24} aria-hidden="true" />
+        <h2>{id ? "Belum ada artikel" : "No stories yet"}</h2>
+        <p>{id ? "Artikel kategori ini akan muncul setelah diterbitkan." : "Stories in this category will appear when published."}</p>
+        <Link href={"/" + locale + "/news"} prefetch={false}>{id ? "Lihat semua berita" : "View all news"} <ArrowRight size={15} aria-hidden="true" /></Link>
+      </section>}
+      <nav className="category-explore" aria-label={id ? "Kategori lainnya" : "Other categories"}>
+        <h2 className="news-section-title">{id ? "Jelajahi kategori" : "Explore categories"}</h2>
+        <div>{categories.filter((item) => item.id !== categoryId).map((item) =>
+          <Link key={item.id} href={"/" + locale + "/" + item.id} prefetch={false}>{item.name[locale]} <ArrowRight size={15} aria-hidden="true" /></Link>
+        )}</div>
+      </nav>
     </div>
-  );
+  </div>;
 }
