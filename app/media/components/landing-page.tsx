@@ -1,126 +1,141 @@
 import Link from "@media/components/media-link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Compass, Search } from "lucide-react";
-import { ArticleCard } from "@media/components/article-card";
+import { ArrowRight, Search } from "lucide-react";
+import { getHomeStories, type HomeStory } from "@media/lib/homepage-samples";
 import type { PublicArticleSummary } from "@media/lib/content";
 import { categories, type Locale } from "@media/lib/site";
+import "@media/news-home.css";
 
 const copy = {
   id: {
-    eyebrow: "MEDIA UNTUK ANIME & POP CULTURE",
-    title: "Cerita dan kabar dari",
-    titleAccent: "dunia yang kamu sukai.",
-    description: "Asakai Media menghadirkan berita, ulasan, dan perspektif tentang anime, manga, gaming, VTuber, serta budaya pop Jepang — dalam Bahasa Indonesia dan English.",
-    explore: "Jelajahi topik",
-    featured: "PILIHAN EDITORIAL",
-    latestKicker: "RUANG EDITORIAL",
-    latestTitle: "Jelajahi cerita pilihan.",
-    latestDescription: "Ikuti kabar, sudut pandang, ulasan, dan cerita pilihan dari kanal Asakai Media.",
-    more: "Lihat semua berita",
-    preview: "CONTOH KONTEN — BUKAN BERITA AKTUAL",
+    title: "Berita Anime & Pop Culture",
+    subtitle: "Kabar anime, manga, gaming, VTuber, dan budaya Jepang.",
+    lead: "Berita utama", highlights: "Sorotan", latest: "Berita terbaru",
+    all: "Semua berita", news: "Berita", search: "Cari artikel",
+    categories: "Kategori Media", sample: "Contoh",
+    notice: "Kartu berlabel Contoh adalah pratinjau desain.",
+    empty: "Berita akan tampil setelah artikel diterbitkan.",
+    read: "menit baca",
   },
   en: {
-    eyebrow: "MEDIA FOR ANIME & POP CULTURE",
-    title: "Stories and news from",
-    titleAccent: "the worlds you love.",
-    description: "Asakai Media brings news, reviews, and perspectives on anime, manga, gaming, VTubers, and Japanese pop culture — in Indonesian and English.",
-    explore: "Explore topics",
-    featured: "EDITORIAL SPOTLIGHT",
-    latestKicker: "THE EDITORIAL DESK",
-    latestTitle: "Explore selected stories.",
-    latestDescription: "Follow news, perspectives, reviews, and selected stories from Asakai Media.",
-    more: "Browse all stories",
-    preview: "SAMPLE CONTENT — NOT REAL NEWS",
+    title: "Anime & Pop Culture News",
+    subtitle: "Anime, manga, gaming, VTubers, and Japanese culture.",
+    lead: "Top story", highlights: "Highlights", latest: "Latest news",
+    all: "All news", news: "News", search: "Search articles",
+    categories: "Media categories", sample: "Sample",
+    notice: "Cards marked Sample are design previews.",
+    empty: "Published stories will appear here.",
+    read: "min read",
   },
 } as const;
 
-export function LandingPage({
-  locale,
-  articles,
-}: {
-  locale: Locale;
-  articles: PublicArticleSummary[];
-}) {
+function storyDate(story: HomeStory, locale: Locale) {
+  if (story.date) {
+    return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
+      day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+    }).format(new Date(story.date + "T00:00:00Z"));
+  }
+  return story.readMinutes ? story.readMinutes + " " + copy[locale].read : "";
+}
+
+function StoryImage({ story, priority = false }: { story: HomeStory; priority?: boolean }) {
+  return story.image ? (
+    <Image src={story.image} alt={story.imageAlt} width={1200} height={675}
+      sizes={priority ? "(max-width: 800px) 90vw, 740px" : "(max-width: 600px) 45vw, (max-width: 900px) 30vw, 260px"}
+      priority={priority} unoptimized={story.isSample} />
+  ) : <span className="news-image-fallback" aria-hidden="true">{story.categoryName}</span>;
+}
+
+function StoryMeta({ story, locale }: { story: HomeStory; locale: Locale }) {
+  return <div className="news-meta">
+    <span className="news-category">{story.categoryName}</span>
+    {story.isSample && <span className="news-sample-label">{copy[locale].sample}</span>}
+    {storyDate(story, locale) && <span className="news-date">{storyDate(story, locale)}</span>}
+  </div>;
+}
+
+export function LandingPage({ locale, articles }: { locale: Locale; articles: PublicArticleSummary[] }) {
   const t = copy[locale];
-  const featured = articles.find((article) => article.featured) ?? articles[0];
-  const latest = articles.filter((article) => article.slug !== featured?.slug).slice(0, 3);
+  const stories = getHomeStories(articles, locale);
+  const [lead, ...rest] = stories;
+  const highlights = rest.slice(0, 3);
+  const latest = rest.slice(3);
+  const hasSamples = stories.some((story) => story.isSample);
 
   return (
-    <>
-      <section className="media-home-hero">
-        <div className="container media-home-grid">
-          <div className="media-home-intro">
-            <p className="eyebrow"><span className="eyebrow-dot" />{t.eyebrow}</p>
-            <h1>{t.title} <span>{t.titleAccent}</span></h1>
-            <p className="hero-copy">{t.description}</p>
-            <div className="hero-actions">
-              <Link className="button-primary" href="#media-topics">
-                {t.explore}<ArrowUpRight size={16} />
-              </Link>
-              <Link className="text-link" href={"/" + locale + "/news"}>
-                {t.more}<ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="media-home-feature">
-            {featured ? (
-              <Link className="hero-feature-card" href={"/" + locale + "/article/" + featured.slug}>
-                <div className={"hero-feature-visual article-visual-" + featured.categoryId}>
-                  {featured.featuredImageUrl ? (
-                    <Image className="hero-feature-image" src={featured.featuredImageUrl} alt={featured.featuredImageAlt ?? featured.title} width={720} height={420} sizes="(max-width: 900px) 100vw, 520px" fetchPriority="high" />
-                  ) : <strong>{featured.symbol}</strong>}
-                  <span>ASAKAI / FEATURE</span>
-                  {featured.isSample && <small>{t.preview}</small>}
-                </div>
-                <div className="hero-feature-copy">
-                  <span>{t.featured}</span>
-                  <strong>{featured.title}</strong>
-                  <small>{featured.readMinutes} {locale === "id" ? "menit baca" : "min read"}</small>
-                </div>
-              </Link>
-            ) : (
-              <div className="hero-feature-empty">{locale === "id" ? "Artikel pilihan segera hadir." : "Featured stories coming soon."}</div>
-            )}
-          </div>
+    <div className="media-news-home">
+      <header className="container news-masthead">
+        <div>
+          <p className="news-brand"><span aria-hidden="true" /> ASAKAI MEDIA</p>
+          <h1>{t.title}</h1>
+          <p className="news-subtitle">{t.subtitle}</p>
         </div>
-      </section>
+        {hasSamples && <p className="news-notice">{t.notice}</p>}
+      </header>
 
-      <nav className="media-topic-nav" id="media-topics" aria-label={locale === "id" ? "Kategori Media" : "Media categories"}>
+      <nav className="media-topic-nav news-topic-nav" id="media-topics" aria-label={t.categories}>
         <div className="container media-topic-links">
           <div className="media-topic-items">
-            <Link href={"/" + locale + "/news"} prefetch={false}>{locale === "id" ? "Berita" : "News"}</Link>
-            {categories.map(category => (
+            <Link className="news-topic-active" href={"/" + locale + "/news"} prefetch={false}>{t.news}</Link>
+            {categories.map((category) => (
               <Link key={category.id} href={"/" + locale + "/" + category.id} prefetch={false}>{category.name[locale]}</Link>
             ))}
           </div>
-          <Link className="media-topic-search" href={"/" + locale + "/search"} prefetch={false} aria-label={locale === "id" ? "Cari artikel" : "Search articles"}><Search size={17} aria-hidden="true" /></Link>
+          <Link className="media-topic-search" href={"/" + locale + "/search"} prefetch={false} aria-label={t.search}><Search size={17} aria-hidden="true" /></Link>
         </div>
       </nav>
 
-      <section className="section section-border" id="latest">
-        <div className="container">
-          <div className="section-heading section-heading-row">
-            <div>
-              <p className="section-kicker">{t.latestKicker}</p>
-              <h2 className="section-title">{t.latestTitle}</h2>
-              <p className="section-description">{t.latestDescription}</p>
-            </div>
-            <Link className="section-more" href={"/" + locale + "/news"}>{t.more}<ArrowRight size={15} /></Link>
-          </div>
-          {latest.length > 0 ? (
-            <div className="article-grid">
-              {latest.map((article) => <ArticleCard key={article.slug} article={article} locale={locale} />)}
-            </div>
-          ) : (
-            <div className="editorial-note">
-              <span className="empty-icon"><Compass size={20} /></span>
-              <div><strong>{locale === "id" ? "Belum ada artikel terbaru" : "No latest stories yet"}</strong><p>{locale === "id" ? "Artikel yang diterbitkan akan tampil di sini." : "Published stories will appear here."}</p></div>
-            </div>
-          )}
-        </div>
-      </section>
+      <div className="container news-content">
+        {lead ? (
+          <section className="news-top" aria-label={t.lead}>
+            <article className="news-lead">
+              <Link href={lead.href} prefetch={false} className="news-lead-link">
+                <div className="news-lead-image"><StoryImage story={lead} priority /></div>
+                <div className="news-lead-shade" aria-hidden="true" />
+                <div className="news-lead-copy">
+                  <StoryMeta story={lead} locale={locale} />
+                  <h2>{lead.title}</h2>
+                  <p>{lead.description}</p>
+                </div>
+              </Link>
+            </article>
+            {highlights.length > 0 && <aside className="news-highlights" aria-label={t.highlights}>
+              <h2 className="news-section-title">{t.highlights}</h2>
+              <div className="news-highlight-list">
+                {highlights.map((story) => (
+                  <article className="news-highlight" key={story.href}>
+                    <Link href={story.href} prefetch={false}>
+                      <div className="news-highlight-image"><StoryImage story={story} /></div>
+                      <div className="news-highlight-copy">
+                        <StoryMeta story={story} locale={locale} />
+                        <h3>{story.title}</h3>
+                      </div>
+                    </Link>
+                  </article>
+                ))}
+              </div>
+            </aside>}
+          </section>
+        ) : <p className="news-empty">{t.empty}</p>}
 
-    </>
+        {latest.length > 0 && <section className="news-latest" id="latest">
+          <div className="news-section-heading">
+            <h2 className="news-section-title">{t.latest}</h2>
+            <Link className="news-more" href={"/" + locale + "/news"} prefetch={false}>{t.all}<ArrowRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <div className="news-grid">
+            {latest.map((story) => (
+              <article className="news-card" key={story.href}>
+                <Link href={story.href} prefetch={false}>
+                  <div className="news-card-image"><StoryImage story={story} /></div>
+                  <StoryMeta story={story} locale={locale} />
+                  <h3>{story.title}</h3>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </section>}
+      </div>
+    </div>
   );
 }
