@@ -127,8 +127,3 @@
   .media-site .media-public .article-reader .reader-related-grid { grid-template-columns: minmax(0, 1fr); }
   .media-site .media-public .article-reader .reader-cover { border-radius: 8px; }
 }
-@media (min-width: 1001px) {
-  body:has(.media-site .article-reader) .site-header .wrap {
-    width: min(1376px, 90%);
-  }
-}

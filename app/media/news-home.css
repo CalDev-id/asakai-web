@@ -431,8 +431,7 @@
   padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
 }
 @media (min-width: 1001px) {
-  .media-site .media-public :is(.media-news-home, .media-category-page) .container,
-  body:has(.media-site :is(.media-news-home, .media-category-page)) .site-header .wrap {
+  .media-site .media-public :is(.media-news-home, .media-category-page) .container {
     width: min(1376px, 90%);
   }
   .media-site .media-public :is(.media-news-home, .media-category-page) .news-columns {
