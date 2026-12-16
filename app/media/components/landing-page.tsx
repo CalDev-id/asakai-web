@@ -16,11 +16,7 @@ const copy = {
     latestKicker: "RUANG EDITORIAL",
     latestTitle: "Jelajahi cerita pilihan.",
     latestDescription: "Ikuti kabar, sudut pandang, ulasan, dan cerita pilihan dari kanal Asakai Media.",
-    categoriesKicker: "JELAJAHI MINATMU",
-    categoriesTitle: "Dunia yang layak untuk diikuti.",
-    categoriesDescription: "Lima kanal utama menjadi rumah bagi berita, ulasan, rekomendasi, dan cerita pilihan Asakai Media.",
     more: "Lihat semua berita",
-    note: "Dibangun untuk pembaca yang penasaran.",
     preview: "CONTOH KONTEN — BUKAN BERITA AKTUAL",
   },
   en: {
@@ -33,11 +29,7 @@ const copy = {
     latestKicker: "THE EDITORIAL DESK",
     latestTitle: "Explore selected stories.",
     latestDescription: "Follow news, perspectives, reviews, and selected stories from Asakai Media.",
-    categoriesKicker: "EXPLORE YOUR INTERESTS",
-    categoriesTitle: "Worlds worth following.",
-    categoriesDescription: "Five core channels will host news, reviews, recommendations, and selected stories from Asakai Media.",
     more: "Browse all stories",
-    note: "Built for curious readers.",
     preview: "SAMPLE CONTENT — NOT REAL NEWS",
   },
 } as const;
@@ -129,35 +121,6 @@ export function LandingPage({
         </div>
       </section>
 
-      <section className="section" id="categories">
-        <div className="container">
-          <div className="section-heading">
-            <p className="section-kicker">{t.categoriesKicker}</p>
-            <h2 className="section-title">{t.categoriesTitle}</h2>
-            <p className="section-description">{t.categoriesDescription}</p>
-          </div>
-          <div className="category-grid">
-            {categories.map((category) => (
-              <Link className="category-tile" href={"/" + locale + "/" + category.id} key={category.id}>
-                <span className="category-number">{category.number} / 05</span>
-                <h3>{category.name[locale]}</h3>
-                <p>{category.description[locale]}</p>
-                <span className="category-arrow"><ArrowUpRight size={15} /></span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-border" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div className="editorial-note">
-            <span className="empty-icon"><Compass size={20} /></span>
-            <div><strong>ASAKAI MEDIA</strong><p>{t.note}</p></div>
-            <span className="editorial-note-tag">{featured?.isSample ? t.preview : t.featured}</span>
-          </div>
-        </div>
-      </section>
     </>
   );
 }
