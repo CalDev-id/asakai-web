@@ -13,7 +13,7 @@ export function MediaTopicNav({ locale, active, samples }: {
       <div className="media-topic-items">
         <Link className={active === "home" ? "news-topic-active" : undefined}
           aria-current={active === "home" ? "page" : undefined}
-          href={"/" + locale} prefetch={false}>{locale === "id" ? "Beranda" : "Home"}</Link>
+          href={"/" + locale} prefetch={false}>{locale === "id" ? "Berita" : "News"}</Link>
         {categories.map((category) => <Link key={category.id}
           className={active === category.id ? "news-topic-active" : undefined}
           aria-current={active === category.id ? "page" : undefined}
