@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import type { AnalyticsReport } from "@media/lib/ga4-report";
-import { ArrowRight, BookOpen, UserRound, Users } from "lucide-react";
+import { ArrowRight, BookOpen, UserRound, Eye, ImageOff } from "lucide-react";
 import { AdminAnalyticsPanel } from "@media/components/admin-analytics-panel";
 import MediaLink from "@media/components/media-link";
 import { prefetchAdminData, useAdminData } from "@media/lib/admin-data";
@@ -14,6 +15,14 @@ type DashboardData = {
   stats: { postsCount: number; publishedCount: number; mediaCount: number };
   recentPosts: { id: string; title: string; slug: string; updatedAt: string }[];
 };
+
+function RecentThumbnail({ id }: { id: string }) {
+  const { data } = useAdminData<{ initial?: { featuredImage?: { url: string; originalName: string } | null } }>("articles/" + id);
+  const image = data?.initial?.featuredImage;
+  return <span className="dashboard-recent-thumbnail">
+    {image?.url ? <Image src={image.url} alt="" width={96} height={64} sizes="96px" /> : <ImageOff size={18} aria-hidden="true" />}
+  </span>;
+}
 
 export function AdminDashboardClient() {
   const { data, loading, error } = useAdminData<DashboardData>("dashboard");
@@ -40,7 +49,7 @@ export function AdminDashboardClient() {
         <div className="admin-stat-card"><span><BookOpen size={17} /></span><strong>{data.stats.postsCount}</strong><small>Total artikel</small></div>
         {data.adminRole === "SUPER_ADMIN" && <>
         <div className="admin-stat-card"><span><UserRound size={17} /></span><strong>{analytics ? analytics.users.toLocaleString("id-ID") : "—"}</strong><small>Pengguna aktif · 30 hari</small></div>
-        <div className="admin-stat-card"><span><Users size={17} /></span><strong>{analytics ? analytics.sessions.toLocaleString("id-ID") : "—"}</strong><small>Kunjungan (sesi) · 30 hari</small></div>
+        <div className="admin-stat-card"><span><Eye size={17} /></span><strong>{analytics ? analytics.views.toLocaleString("id-ID") : "—"}</strong><small>Tayangan halaman · 30 hari</small></div>
         </>}
       </div>
       {data.adminRole === "SUPER_ADMIN" && <AdminAnalyticsPanel onReport={setAnalytics} />}
@@ -68,7 +77,7 @@ export function AdminDashboardClient() {
               onFocus={() => warmArticleEditor(post.id)}
               onTouchStart={() => warmArticleEditor(post.id)}
             >
-              <span><strong>{post.title}</strong><small>{post.slug}</small></span>
+              <RecentThumbnail id={post.id} /><span><strong>{post.title}</strong><small>{post.slug}</small></span>
               <span className="admin-recent-date">{new Date(post.updatedAt).toLocaleDateString("id-ID", { day: "2-digit", month: "short" })}</span>
             </MediaLink>
           ))}

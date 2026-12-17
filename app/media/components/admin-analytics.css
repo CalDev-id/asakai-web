@@ -62,3 +62,8 @@
 .media-site .admin-analytics-standalone .analytics-empty { border: 1px solid #e3eaf2; border-radius: 14px; background: #fff; padding: 20px; }
 
 .media-site .admin-recent-section { max-width: none; padding-top: 36px; }
+
+.media-site .dashboard-recent-thumbnail { width: 80px; height: 54px; flex: 0 0 80px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: #edf3f9; color: #8293a7; }
+.media-site .dashboard-recent-thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+.media-site .admin-recent-item { justify-content: flex-start; gap: 16px; }
+.media-site .admin-recent-date { margin-left: auto; white-space: nowrap; }
