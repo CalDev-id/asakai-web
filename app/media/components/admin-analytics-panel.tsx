@@ -63,14 +63,11 @@ function AnalyticsDetails({ report }: { report: AnalyticsReport }) {
       {report.pages.length ? <ol>{report.pages.map((page, index) => <li key={page.path + page.title}>
         <span className="analytics-rank">{index + 1}</span>
         <span className="analytics-page-name"><strong>{page.title}</strong><small>{page.path}</small></span>
-        <b>{number.format(page.views)}</b>
+        <b>{number.format(page.views)} <small>tayangan</small></b>
       </li>)}</ol> : <p>Belum ada tayangan halaman.</p>}
       <small>Tayangan · 30 hari terakhir</small>
     </div>
-    <div className="analytics-breakdowns">
-      <BreakdownList title="Sumber kunjungan" items={report.channels} />
-      <BreakdownList title="Perangkat" items={report.devices} />
-    </div>
+
   </div>;
 }
 
@@ -135,7 +132,7 @@ export function AdminAnalyticsPanel() {
       <div><span>Pengguna aktif</span><strong>{report ? number.format(report.users) : "—"}</strong></div>
       <small>30 hari terakhir</small>
     </div>
-    {state === "ready" && report ? <><ViewsChart report={report} /><p className="analytics-note">Laporan harian dapat tertunda 24–48 jam. Data ringkasan diperbarui sekitar 15 menit sekali.</p><AnalyticsDetails report={report} /></> :
+    {state === "ready" && report ? <><div className="analytics-overview-grid"><div className="analytics-chart-card"><div className="analytics-chart-heading"><div><h3>Tren tayangan</h3><p>Performa halaman selama 30 hari</p></div><span>Harian</span></div><ViewsChart report={report} /><p className="analytics-note">Data GA4 dapat tertunda 24–48 jam.</p></div><div className="analytics-side"><BreakdownList title="Sumber kunjungan" items={report.channels} /><BreakdownList title="Perangkat" items={report.devices} /></div></div><AnalyticsDetails report={report} /></> :
       <div className="analytics-empty" role="status">
         <BarChart3 size={22} />
         <span>{state === "loading" ? "Memuat analitik..." : state === "setup_required"
