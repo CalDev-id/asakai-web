@@ -1,4 +1,5 @@
 import SiteFrame from "./site-frame";
+import SiteAnalytics from "./site-analytics";
 import { brands } from "./data";
 import { rootEntities, serializeEntitySchema } from "./entity-schema";
 import "./globals.css";
@@ -56,7 +57,7 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body><SiteFrame>{children}</SiteFrame></body>
+      <body><SiteAnalytics /><SiteFrame>{children}</SiteFrame></body>
     </html>
   );
 }
