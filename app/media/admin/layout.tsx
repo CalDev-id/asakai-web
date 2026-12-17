@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { AdminSidebar } from "@media/components/admin-sidebar";
 import { requireMediaAdmin } from "@media/lib/server-api";
+import "@media/admin-theme.css";
 
 export const dynamic = "force-dynamic";
 

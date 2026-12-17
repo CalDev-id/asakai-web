@@ -1,0 +1,98 @@
+/* Asakai Media administration */
+.media-site .admin-shell {
+  background: #f4f7fb;
+  color: #172035;
+  font-family: Outfit, Manrope, Arial, sans-serif;
+}
+.media-site .admin-sidebar {
+  background: #101b2e;
+  color: #c4cedd;
+  padding: 30px 18px;
+}
+.media-site .admin-brand { padding-bottom: 26px; border-color: #26364e; }
+.media-site .admin-brand .brand-mark {
+  border-radius: 12px;
+  background: #126cba;
+  box-shadow: none;
+}
+.media-site .admin-brand .brand-name { font-family: Outfit, sans-serif; letter-spacing: .06em; }
+.media-site .admin-label { color: #92a4bd; font-size: 10px; }
+.media-site .admin-nav { gap: 6px; }
+.media-site .admin-nav-item {
+  min-height: 46px;
+  border-radius: 10px;
+  color: #c1ccdb;
+  font-size: 14px;
+  transition: background .18s, color .18s;
+}
+.media-site a.admin-nav-item:hover { color: #fff; background: #1b304b; }
+.media-site .admin-nav-item-active,
+.media-site a.admin-nav-item-active:hover { color: #fff; background: #165f9e; }
+.media-site .admin-nav-item-disabled { color: #8899ad; }
+.media-site .admin-sidebar-bottom { border-color: #26364e; font-size: 11px; }
+.media-site .admin-signout { min-height: 42px; border-radius: 9px; font-size: 13px; }
+.media-site .admin-main { padding: 38px clamp(24px, 4vw, 60px) 64px; }
+.media-site .admin-topline { margin-bottom: 34px; }
+.media-site .admin-breadcrumb { color: #607087; font-size: 13px; }
+.media-site .admin-status {
+  border-color: #cbe2f6; color: #126cba; background: #eaf4fc;
+  font-size: 10px; letter-spacing: .06em;
+}
+.media-site .admin-title {
+  color: #172035; font-family: Outfit, Manrope, sans-serif;
+  font-size: clamp(30px, 3vw, 42px); font-weight: 700; line-height: 1.2;
+}
+.media-site .admin-intro { color: #53627a; font-size: 15px; line-height: 1.6; }
+.media-site .admin-stats-grid { gap: 16px; margin: 28px 0 36px; }
+.media-site .admin-stat-card {
+  min-height: 144px; padding: 20px; border-color: #e1e7ef;
+  border-radius: 14px; box-shadow: 0 8px 24px rgba(32,62,101,.04);
+}
+.media-site .admin-stat-card > span {
+  width: 40px; height: 40px; border-radius: 10px; color: #126cba; background: #e8f3fc;
+}
+.media-site .admin-stat-card strong {
+  color: #172035; font-family: Outfit, sans-serif; font-size: 30px; font-weight: 700;
+}
+.media-site .admin-stat-card small { color: #53627a; font-size: 13px; }
+.media-site .admin-section-heading h2,
+.media-site .admin-media-heading h2 {
+  color: #172035; font-family: Outfit, sans-serif; font-size: 23px; font-weight: 700;
+}
+.media-site .admin-form-eyebrow { color: #126cba; font-size: 10px; }
+.media-site .admin-text-link { color: #126cba; font-size: 13px; }
+.media-site .admin-recent-list,
+.media-site .admin-table-wrap,
+.media-site .admin-panel,
+.media-site .admin-media-card { border-color: #e1e7ef; border-radius: 14px; }
+.media-site .admin-recent-item { min-height: 76px; padding: 16px 20px; }
+.media-site .admin-recent-item:hover { background: #f6faff; }
+.media-site .admin-recent-item strong { color: #172035; font-size: 14px; }
+.media-site .admin-recent-item small,
+.media-site .admin-recent-date { color: #607087; font-size: 12px; }
+.media-site .admin-button { min-height: 42px; border-radius: 9px; padding: 0 16px; font-size: 13px; }
+.media-site .admin-button-primary { background: #126cba; }
+.media-site .admin-button-primary:hover:not(:disabled) { background: #0c599a; }
+.media-site .admin-panel { padding: 24px; }
+.media-site .admin-panel-title { color: #172035; font-size: 16px; }
+.media-site .admin-form-field > label { font-size: 13px; }
+.media-site .admin-input { min-height: 44px; border-radius: 9px; font-size: 14px; }
+.media-site .admin-input:focus { border-color: #126cba; box-shadow: 0 0 0 3px rgba(18,108,186,.12); }
+.media-site .admin-input-title { font-family: Outfit, sans-serif; font-size: 19px; }
+.media-site .admin-locale-tab { min-height: 40px; border-radius: 8px; font-size: 13px; }
+.media-site .admin-locale-tab.active { border-color: #cbe2f6; color: #126cba; background: #eaf4fc; }
+.media-site .admin-checkbox-row input { accent-color: #126cba; }
+.media-site .admin-table th { font-size: 11px; color: #607087; }
+.media-site .admin-table td { font-size: 13px; }
+.media-site .admin-table-title { font-size: 14px; }
+.media-site .admin-table-title:hover { color: #126cba; }
+.media-site .admin-table-subtitle { font-size: 12px; }
+.media-site .admin-media-card-body > strong { font-size: 13px; }
+.media-site .admin-media-card-body > small,
+.media-site .admin-media-card-body > p { font-size: 12px; }
+@media (max-width: 760px) {
+  .media-site .admin-sidebar { min-height: auto; padding: 16px 18px; }
+  .media-site .admin-main { padding: 28px 20px 48px; }
+  .media-site .admin-panel { padding: 18px; }
+  .media-site .admin-nav-item { font-size: 13px; }
+}
