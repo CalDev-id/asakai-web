@@ -60,3 +60,5 @@
 .media-site .admin-analytics-standalone { margin-top: 24px; }
 .media-site .admin-analytics-standalone .analytics-overview-grid { margin-top: 0; }
 .media-site .admin-analytics-standalone .analytics-empty { border: 1px solid #e3eaf2; border-radius: 14px; background: #fff; padding: 20px; }
+
+.media-site .admin-recent-section { max-width: none; padding-top: 36px; }
