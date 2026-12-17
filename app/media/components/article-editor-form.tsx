@@ -268,7 +268,7 @@ export function ArticleEditorForm({
               {imageError ? <p className="admin-form-error" role="alert">{imageError}</p> : null}
               {featuredImagePreview ? (
                 <div className="admin-featured-upload-preview">
-                  <Image src={featuredImagePreview.url} alt={translations.id.title || featuredImagePreview.originalName} width={640} height={360} sizes="(max-width: 900px) 100vw, 380px" loading="lazy" decoding="async" />
+                  <Image src={featuredImagePreview.url} alt={translations.id.title || featuredImagePreview.originalName} width={640} height={360} sizes="(max-width: 900px) 100vw, 380px" loading="lazy" decoding="async" unoptimized={featuredImagePreview.url.startsWith("https://")} />
                   <span>{featuredImagePreview.originalName} · {featuredImagePreview.source === "current" ? "gambar artikel saat ini" : "gambar baru · siap dipakai"}</span>
                 </div>
               ) : null}

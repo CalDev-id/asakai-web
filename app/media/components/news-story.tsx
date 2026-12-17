@@ -17,7 +17,7 @@ export function StoryImage({ story, priority = false, sizes = "260px" }: {
 }) {
   return story.image ? (
     <Image src={story.image} alt="" width={1200} height={675} sizes={sizes}
-      priority={priority} unoptimized={story.isSample} />
+      priority={priority} unoptimized={story.isSample || story.image.startsWith("https://")} />
   ) : <span className="news-image-fallback" aria-hidden="true">{story.categoryName}</span>;
 }
 

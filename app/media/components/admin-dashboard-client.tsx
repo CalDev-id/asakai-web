@@ -20,7 +20,7 @@ function RecentThumbnail({ id }: { id: string }) {
   const { data } = useAdminData<{ initial?: { featuredImage?: { url: string; originalName: string } | null } }>("articles/" + id);
   const image = data?.initial?.featuredImage;
   return <span className="dashboard-recent-thumbnail">
-    {image?.url ? <Image src={image.url} alt="" width={96} height={64} sizes="96px" /> : <ImageOff size={18} aria-hidden="true" />}
+    {image?.url ? <Image src={image.url} alt="" width={96} height={64} sizes="96px" unoptimized={image.url.startsWith("https://")} /> : <ImageOff size={18} aria-hidden="true" />}
   </span>;
 }
 

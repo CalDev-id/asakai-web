@@ -61,7 +61,7 @@ export function ArticleDetail({
           {article.featuredImageUrl && <figure className="reader-cover">
             <Image src={article.featuredImageUrl} alt={article.featuredImageAlt ?? article.title}
               width={1200} height={675} sizes="(max-width: 1100px) 90vw, 1000px"
-              unoptimized={article.featuredImageUrl.startsWith("/media-news-samples/")} priority />
+              unoptimized={(article.featuredImageUrl.startsWith("/media-news-samples/") || article.featuredImageUrl.startsWith("https://"))} priority />
           </figure>}
           <div className="reader-content">
             {article.contentJson ? <RichArticleContent document={article.contentJson} /> :
@@ -88,7 +88,7 @@ export function ArticleDetail({
               <Link href={story.href} prefetch={false}>
                 {story.image && <div className="reader-related-image"><Image src={story.image} alt={story.alt}
                   width={720} height={405} sizes="(max-width: 650px) 90vw, 330px"
-                  unoptimized={story.image.startsWith("/media-news-samples/")} /></div>}
+                  unoptimized={(story.image.startsWith("/media-news-samples/") || story.image.startsWith("https://"))} /></div>}
                 <div className="reader-related-copy">
                   <span>{story.categoryName}</span>
                   <h3>{story.title}</h3>

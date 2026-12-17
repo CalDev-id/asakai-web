@@ -39,7 +39,7 @@ function ArticleThumbnail({ id }: { id: string }) {
     return () => { active = false; observer.disconnect(); };
   }, [id]);
   return <span ref={container} className="admin-article-thumbnail">
-    {url ? <Image src={url} alt="" width={80} height={56} sizes="80px" /> : <ImageOff size={18} aria-hidden="true" />}
+    {url ? <Image src={url} alt="" width={80} height={56} sizes="80px" unoptimized={url.startsWith("https://")} /> : <ImageOff size={18} aria-hidden="true" />}
   </span>;
 }
 
