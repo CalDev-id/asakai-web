@@ -52,3 +52,8 @@
 .media-site .analytics-live { background: #f5faf8; margin-top: 20px; }
 @media (max-width: 1100px) { .media-site .analytics-overview-grid { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .media-site .analytics-side { grid-template-columns: 1fr; } .media-site .analytics-chart-card, .media-site .analytics-pages { padding: 16px; } }
+
+.media-site .analytics-overview-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+.media-site .analytics-overview-grid .analytics-details { margin: 0; min-width: 0; }
+.media-site .analytics-overview-grid .analytics-pages { height: 100%; box-sizing: border-box; }
+@media (max-width: 760px) { .media-site .analytics-overview-grid { grid-template-columns: 1fr; } }

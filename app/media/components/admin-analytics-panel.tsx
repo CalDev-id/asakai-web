@@ -4,7 +4,7 @@ import "./admin-analytics.css";
 
 import { useEffect, useState } from "react";
 import { BarChart3, ExternalLink, RefreshCw, FileText, Radio } from "lucide-react";
-import type { AnalyticsReport, Breakdown } from "@media/lib/ga4-report";
+import type { AnalyticsReport } from "@media/lib/ga4-report";
 
 const reportUrl = "https://datastudio.google.com/reporting/947e2e2f-e060-484d-b0bd-2d35348082b3/page/t4gFG";
 const number = new Intl.NumberFormat("id-ID");
@@ -42,17 +42,6 @@ function ViewsChart({ report }: { report: AnalyticsReport }) {
         {[0, 7, 14, 21, 29].map(i => <span key={i}>{report.days[i] ? shortDate(report.days[i].date) : ""}</span>)}
       </div>
     </div>
-  </div>;
-}
-
-function BreakdownList({ title, items }: { title: string; items: Breakdown[] }) {
-  const total = items.reduce((sum, item) => sum + item.sessions, 0);
-  return <div className="analytics-detail-card">
-    <h3>{title}</h3>
-    {items.length ? items.map(item => <div className="analytics-breakdown" key={item.label}>
-      <div><span>{item.label}</span><strong>{number.format(item.sessions)}</strong></div>
-      <div className="analytics-bar"><i style={{ width: (total ? item.sessions / total * 100 : 0) + "%" }} /></div>
-    </div>) : <p>Belum ada data.</p>}
   </div>;
 }
 
@@ -132,7 +121,7 @@ export function AdminAnalyticsPanel() {
       <div><span>Pengguna aktif</span><strong>{report ? number.format(report.users) : "—"}</strong></div>
       <small>30 hari terakhir</small>
     </div>
-    {state === "ready" && report ? <><div className="analytics-overview-grid"><div className="analytics-chart-card"><div className="analytics-chart-heading"><div><h3>Tren tayangan</h3><p>Performa halaman selama 30 hari</p></div><span>Harian</span></div><ViewsChart report={report} /><p className="analytics-note">Data GA4 dapat tertunda 24–48 jam.</p></div><div className="analytics-side"><BreakdownList title="Sumber kunjungan" items={report.channels} /><BreakdownList title="Perangkat" items={report.devices} /></div></div><AnalyticsDetails report={report} /></> :
+    {state === "ready" && report ? <><div className="analytics-overview-grid"><div className="analytics-chart-card"><div className="analytics-chart-heading"><div><h3>Tren tayangan</h3><p>Performa halaman selama 30 hari</p></div><span>Harian</span></div><ViewsChart report={report} /><p className="analytics-note">Data GA4 dapat tertunda 24–48 jam.</p></div><AnalyticsDetails report={report} /></div></> :
       <div className="analytics-empty" role="status">
         <BarChart3 size={22} />
         <span>{state === "loading" ? "Memuat analitik..." : state === "setup_required"
