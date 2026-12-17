@@ -1,6 +1,8 @@
 "use client";
 
-import { ArrowRight, BookOpen, FileImage, Globe2 } from "lucide-react";
+import { useState } from "react";
+import type { AnalyticsReport } from "@media/lib/ga4-report";
+import { ArrowRight, BookOpen, Eye, Users } from "lucide-react";
 import { AdminAnalyticsPanel } from "@media/components/admin-analytics-panel";
 import MediaLink from "@media/components/media-link";
 import { prefetchAdminData, useAdminData } from "@media/lib/admin-data";
@@ -15,6 +17,7 @@ type DashboardData = {
 
 export function AdminDashboardClient() {
   const { data, loading, error } = useAdminData<DashboardData>("dashboard");
+  const [analytics, setAnalytics] = useState<AnalyticsReport | null>(null);
   const warmArticles = () => {
     void prefetchAdminData("articles").catch(() => undefined);
   };
@@ -35,10 +38,12 @@ export function AdminDashboardClient() {
       <p className="admin-intro">Ringkasan aktivitas editorial Asakai Media. Kelola artikel bilingual dari satu workspace.</p>
       <div className="admin-stats-grid">
         <div className="admin-stat-card"><span><BookOpen size={17} /></span><strong>{data.stats.postsCount}</strong><small>Total artikel</small></div>
-        <div className="admin-stat-card"><span><Globe2 size={17} /></span><strong>{data.stats.publishedCount}</strong><small>Terjemahan terbit</small></div>
-        <div className="admin-stat-card"><span><FileImage size={17} /></span><strong>{data.stats.mediaCount}</strong><small>Media tersimpan</small></div>
+        {data.adminRole === "SUPER_ADMIN" && <>
+        <div className="admin-stat-card"><span><Eye size={17} /></span><strong>{analytics ? analytics.views.toLocaleString("id-ID") : "—"}</strong><small>Tayangan halaman · 30 hari</small></div>
+        <div className="admin-stat-card"><span><Users size={17} /></span><strong>{analytics ? analytics.sessions.toLocaleString("id-ID") : "—"}</strong><small>Kunjungan (sesi) · 30 hari</small></div>
+        </>}
       </div>
-      {data.adminRole === "SUPER_ADMIN" && <AdminAnalyticsPanel />}
+      {data.adminRole === "SUPER_ADMIN" && <AdminAnalyticsPanel onReport={setAnalytics} />}
       <section className="admin-recent-section">
         <div className="admin-section-heading">
           <div><p className="admin-form-eyebrow">EDITORIAL WORKFLOW</p><h2>Artikel terbaru</h2></div>

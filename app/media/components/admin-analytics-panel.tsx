@@ -59,7 +59,7 @@ function AnalyticsDetails({ report }: { report: AnalyticsReport }) {
   </div>;
 }
 
-export function AdminAnalyticsPanel() {
+export function AdminAnalyticsPanel({ onReport }: { onReport: (report: AnalyticsReport) => void }) {
   const [state, setState] = useState<"loading" | "ready" | "setup_required" | "unavailable">("loading");
   const [report, setReport] = useState<AnalyticsReport | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -70,12 +70,12 @@ export function AdminAnalyticsPanel() {
         const data = await response.json() as { status?: string; report?: AnalyticsReport };
         if (controller.signal.aborted) return;
         if (response.ok && data.status === "ready" && data.report?.days?.length === 30) {
-          setReport(data.report); setState("ready");
+          setReport(data.report); onReport(data.report); setState("ready");
         } else setState(data.status === "setup_required" ? "setup_required" : "unavailable");
       })
       .catch(() => { if (!controller.signal.aborted) setState("unavailable"); });
     return () => controller.abort();
-  }, [attempt]);
+  }, [attempt, onReport]);
 
   return <section className="admin-analytics-standalone" aria-label="Analitik halaman">
     {state === "ready" && report ? <><div className="analytics-overview-grid"><div className="analytics-chart-card"><div className="analytics-chart-heading"><div><h3>Tren tayangan</h3><p>Performa halaman selama 30 hari</p></div><span>Harian</span></div><ViewsChart report={report} /><p className="analytics-note">Data GA4 dapat tertunda 24–48 jam.</p></div><AnalyticsDetails report={report} /></div></> :
