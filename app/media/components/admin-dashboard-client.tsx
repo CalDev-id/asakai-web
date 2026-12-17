@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, BookOpen, FileImage, Globe2 } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, FileImage, Globe2 } from "lucide-react";
 import MediaLink from "@media/components/media-link";
 import { prefetchAdminData, useAdminData } from "@media/lib/admin-data";
 import { AdminPageDataError, AdminPageDataLoading } from "@media/components/admin-data-loading";
@@ -37,6 +37,24 @@ export function AdminDashboardClient() {
         <div className="admin-stat-card"><span><Globe2 size={17} /></span><strong>{data.stats.publishedCount}</strong><small>Terjemahan terbit</small></div>
         <div className="admin-stat-card"><span><FileImage size={17} /></span><strong>{data.stats.mediaCount}</strong><small>Media tersimpan</small></div>
       </div>
+      {data.adminRole === "SUPER_ADMIN" && (
+        <section className="admin-analytics-panel" aria-labelledby="analytics-title">
+          <div className="admin-section-heading">
+            <div><p className="admin-form-eyebrow">GOOGLE ANALYTICS</p><h2 id="analytics-title">Kunjungan website</h2></div>
+            <a className="admin-text-link" href="https://datastudio.google.com/reporting/947e2e2f-e060-484d-b0bd-2d35348082b3/page/t4gFG" target="_blank" rel="noopener noreferrer">
+              Buka laporan <ExternalLink size={14} />
+            </a>
+          </div>
+          <p className="admin-analytics-note">Grafik tayangan harian dari GA4. Gunakan akun Google yang memiliki akses laporan.</p>
+          <iframe
+            title="Grafik kunjungan website Asakai"
+            src="https://datastudio.google.com/embed/reporting/947e2e2f-e060-484d-b0bd-2d35348082b3/page/t4gFG"
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          />
+        </section>
+      )}
       <section className="admin-recent-section">
         <div className="admin-section-heading">
           <div><p className="admin-form-eyebrow">EDITORIAL WORKFLOW</p><h2>Artikel terbaru</h2></div>
