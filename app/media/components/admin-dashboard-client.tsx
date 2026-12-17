@@ -46,7 +46,7 @@ export function AdminDashboardClient() {
       {data.adminRole === "SUPER_ADMIN" && <AdminAnalyticsPanel onReport={setAnalytics} />}
       <section className="admin-recent-section">
         <div className="admin-section-heading">
-          <div><p className="admin-form-eyebrow">EDITORIAL WORKFLOW</p><h2>Artikel terbaru</h2></div>
+          <div><h2>Artikel terbaru</h2></div>
           <MediaLink
             className="admin-text-link"
             href="/admin/articles"

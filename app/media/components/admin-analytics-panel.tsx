@@ -48,7 +48,7 @@ function AnalyticsDetails({ report }: { report: AnalyticsReport }) {
   return <div className="analytics-details">
     <div className="analytics-detail-card analytics-pages">
       <h3><FileText size={17} /> Halaman terpopuler</h3>
-      {report.pages.length ? <ol>{report.pages.map((page, index) => <li key={page.path + page.title}>
+      {report.pages.length ? <ol>{report.pages.slice(0, 5).map((page, index) => <li key={page.path + page.title}>
         <span className="analytics-rank">{index + 1}</span>
         <span className="analytics-page-name"><strong>{page.title}</strong><small>{page.path}</small></span>
         <b>{number.format(page.views)} <small>tayangan</small></b>
