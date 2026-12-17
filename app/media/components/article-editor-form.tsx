@@ -172,7 +172,7 @@ export function ArticleEditorForm({
         await invalidatePublicMediaCache();
         // The destination page fetches the saved article itself; refreshing
         // again here would issue a second Server Component request.
-        router.replace("/media/admin/articles/" + result.postId);
+        router.replace(initial?.id ? "/media/admin/articles/" + result.postId : "/media/admin/articles?created=1");
       } catch (cause) {
         console.error("[ARTICLE_EDITOR_SUBMIT]", cause);
         setError("Permintaan ke server gagal. Salin dulu isi artikel, lalu muat ulang halaman dan coba lagi. Jika masih gagal, kirim pesan error yang tampil.");

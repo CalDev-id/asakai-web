@@ -1,6 +1,9 @@
 "use client";
 
-import { ExternalLink, FileText, Plus } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import "./admin-articles.css";
+import { CheckCircle2, ExternalLink, FileText, ImageOff, Plus } from "lucide-react";
 import MediaLink from "@media/components/media-link";
 import { prefetchAdminData, useAdminData } from "@media/lib/admin-data";
 import { AdminArticlesDataLoading, AdminPageDataError } from "@media/components/admin-data-loading";
@@ -15,8 +18,42 @@ type ArticleRow = {
   updatedAt: string;
 };
 
+function ArticleThumbnail({ id }: { id: string }) {
+  const container = useRef<HTMLSpanElement>(null);
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    const node = container.current;
+    if (!node) return;
+    let active = true;
+    const load = () => {
+      void prefetchAdminData("articles/" + id).then(value => {
+        const image = (value as { initial?: { featuredImage?: { url?: string } | null } }).initial?.featuredImage;
+        if (active && image?.url) setUrl(image.url);
+      }).catch(() => undefined);
+    };
+    if (!("IntersectionObserver" in window)) { load(); return () => { active = false; }; }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { observer.disconnect(); load(); }
+    }, { rootMargin: "100px" });
+    observer.observe(node);
+    return () => { active = false; observer.disconnect(); };
+  }, [id]);
+  return <span ref={container} className="admin-article-thumbnail">
+    {url ? <Image src={url} alt="" width={80} height={56} sizes="80px" /> : <ImageOff size={18} aria-hidden="true" />}
+  </span>;
+}
+
 export function AdminArticlesClient() {
   const { data, loading, error } = useAdminData<{ articles: ArticleRow[] }>("articles");
+  const [created, setCreated] = useState(false);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("created") === "1") {
+      setCreated(true);
+      url.searchParams.delete("created");
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    }
+  }, []);
   if (!data) return loading
     ? <AdminArticlesDataLoading />
     : <AdminPageDataError title="Daftar artikel belum dapat dimuat" message={error?.message ?? "Coba muat ulang halaman."} />;
@@ -36,6 +73,7 @@ export function AdminArticlesClient() {
           <Plus size={15} /> Tulis artikel
         </MediaLink>
       </div>
+      {created && <div className="admin-article-success" role="status"><CheckCircle2 size={18} /><span>Artikel berhasil dibuat dan diterbitkan.</span><button type="button" onClick={() => setCreated(false)} aria-label="Tutup notifikasi">×</button></div>}
       <h1 className="admin-title">Artikel</h1>
       <p className="admin-intro">Semua artikel di sini sudah terbit. Buat artikel baru untuk langsung menayangkannya.</p>
       <div className="admin-table-wrap">
@@ -45,6 +83,7 @@ export function AdminArticlesClient() {
             {data.articles.map((article) => (
               <tr key={article.id}>
                 <td>
+                  <div className="admin-article-cell"><ArticleThumbnail id={article.id} /><div>
                   <MediaLink
                     className="admin-table-title"
                     href={"/admin/articles/" + article.id}
@@ -55,6 +94,7 @@ export function AdminArticlesClient() {
                     {article.idTitle}
                   </MediaLink>
                   <span className="admin-table-subtitle">{article.idSlug}</span>
+                  </div></div>
                 </td>
                 <td>{article.categoryName}</td>
                 <td><span className="admin-status-pill published">{article.idStatus === "PUBLISHED" ? "Terbit" : "—"}</span></td>
