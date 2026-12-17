@@ -1,8 +1,10 @@
 "use client";
 
+import "./admin-analytics.css";
+
 import { useEffect, useState } from "react";
-import { BarChart3, ExternalLink, RefreshCw } from "lucide-react";
-import type { AnalyticsReport } from "@media/lib/ga4-report";
+import { BarChart3, ExternalLink, RefreshCw, FileText, Radio } from "lucide-react";
+import type { AnalyticsReport, Breakdown } from "@media/lib/ga4-report";
 
 const reportUrl = "https://datastudio.google.com/reporting/947e2e2f-e060-484d-b0bd-2d35348082b3/page/t4gFG";
 const number = new Intl.NumberFormat("id-ID");
@@ -43,6 +45,63 @@ function ViewsChart({ report }: { report: AnalyticsReport }) {
   </div>;
 }
 
+function BreakdownList({ title, items }: { title: string; items: Breakdown[] }) {
+  const total = items.reduce((sum, item) => sum + item.sessions, 0);
+  return <div className="analytics-detail-card">
+    <h3>{title}</h3>
+    {items.length ? items.map(item => <div className="analytics-breakdown" key={item.label}>
+      <div><span>{item.label}</span><strong>{number.format(item.sessions)}</strong></div>
+      <div className="analytics-bar"><i style={{ width: (total ? item.sessions / total * 100 : 0) + "%" }} /></div>
+    </div>) : <p>Belum ada data.</p>}
+  </div>;
+}
+
+function AnalyticsDetails({ report }: { report: AnalyticsReport }) {
+  return <div className="analytics-details">
+    <div className="analytics-detail-card analytics-pages">
+      <h3><FileText size={17} /> Halaman terpopuler</h3>
+      {report.pages.length ? <ol>{report.pages.map((page, index) => <li key={page.path + page.title}>
+        <span className="analytics-rank">{index + 1}</span>
+        <span className="analytics-page-name"><strong>{page.title}</strong><small>{page.path}</small></span>
+        <b>{number.format(page.views)}</b>
+      </li>)}</ol> : <p>Belum ada tayangan halaman.</p>}
+      <small>Tayangan · 30 hari terakhir</small>
+    </div>
+    <div className="analytics-breakdowns">
+      <BreakdownList title="Sumber kunjungan" items={report.channels} />
+      <BreakdownList title="Perangkat" items={report.devices} />
+    </div>
+  </div>;
+}
+
+function RealtimeVisitors() {
+  const [active, setActive] = useState<number | null>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/media/admin/analytics-data/?realtime=1", { credentials: "same-origin", cache: "no-store", signal: controller.signal })
+      .then(async response => {
+        const data = await response.json() as { status?: string; realtime?: { activeUsers: number } };
+        if (controller.signal.aborted) return;
+        if (response.ok && data.status === "ready" && data.realtime) {
+          setActive(data.realtime.activeUsers); setStatus("ready");
+        } else setStatus("unavailable");
+      }).catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
+    return () => controller.abort();
+  }, [attempt]);
+  return <div className="analytics-live">
+    <span className="analytics-live-icon"><Radio size={20} /></span>
+    <div><strong>{status === "ready" && active !== null ? number.format(active) : "—"}</strong>
+      <span>Pengguna aktif · 30 menit terakhir</span></div>
+    <button type="button" aria-label="Perbarui data realtime" title="Perbarui data realtime"
+      disabled={status === "loading"} onClick={() => { setStatus("loading"); setAttempt(n => n + 1); }}>
+      <RefreshCw size={15} />
+    </button>
+    {status === "unavailable" && <small>Data realtime belum tersedia.</small>}
+  </div>;
+}
+
 export function AdminAnalyticsPanel() {
   const [state, setState] = useState<"loading" | "ready" | "setup_required" | "unavailable">("loading");
   const [report, setReport] = useState<AnalyticsReport | null>(null);
@@ -69,12 +128,14 @@ export function AdminAnalyticsPanel() {
         Buka laporan <ExternalLink size={14} />
       </a>
     </div>
+    <RealtimeVisitors />
     <div className="analytics-metrics">
       <div><span>Tayangan halaman</span><strong>{report ? number.format(report.views) : "—"}</strong></div>
       <div><span>Sesi</span><strong>{report ? number.format(report.sessions) : "—"}</strong></div>
+      <div><span>Pengguna aktif</span><strong>{report ? number.format(report.users) : "—"}</strong></div>
       <small>30 hari terakhir</small>
     </div>
-    {state === "ready" && report ? <ViewsChart report={report} /> :
+    {state === "ready" && report ? <><ViewsChart report={report} /><p className="analytics-note">Laporan harian dapat tertunda 24–48 jam. Data ringkasan diperbarui sekitar 15 menit sekali.</p><AnalyticsDetails report={report} /></> :
       <div className="analytics-empty" role="status">
         <BarChart3 size={22} />
         <span>{state === "loading" ? "Memuat analitik..." : state === "setup_required"
