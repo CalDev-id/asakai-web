@@ -3,10 +3,9 @@
 import "./admin-analytics.css";
 
 import { useEffect, useState } from "react";
-import { BarChart3, ExternalLink, RefreshCw, FileText, Radio } from "lucide-react";
+import { BarChart3, RefreshCw, FileText } from "lucide-react";
 import type { AnalyticsReport } from "@media/lib/ga4-report";
 
-const reportUrl = "https://datastudio.google.com/reporting/947e2e2f-e060-484d-b0bd-2d35348082b3/page/t4gFG";
 const number = new Intl.NumberFormat("id-ID");
 const shortDate = (date: string) => new Intl.DateTimeFormat("id-ID", {
   day: "numeric", month: "short", timeZone: "UTC",
@@ -60,34 +59,6 @@ function AnalyticsDetails({ report }: { report: AnalyticsReport }) {
   </div>;
 }
 
-function RealtimeVisitors() {
-  const [active, setActive] = useState<number | null>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "unavailable">("loading");
-  const [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch("/media/admin/analytics-data/?realtime=1", { credentials: "same-origin", cache: "no-store", signal: controller.signal })
-      .then(async response => {
-        const data = await response.json() as { status?: string; realtime?: { activeUsers: number } };
-        if (controller.signal.aborted) return;
-        if (response.ok && data.status === "ready" && data.realtime) {
-          setActive(data.realtime.activeUsers); setStatus("ready");
-        } else setStatus("unavailable");
-      }).catch(() => { if (!controller.signal.aborted) setStatus("unavailable"); });
-    return () => controller.abort();
-  }, [attempt]);
-  return <div className="analytics-live">
-    <span className="analytics-live-icon"><Radio size={20} /></span>
-    <div><strong>{status === "ready" && active !== null ? number.format(active) : "—"}</strong>
-      <span>Pengguna aktif · 30 menit terakhir</span></div>
-    <button type="button" aria-label="Perbarui data realtime" title="Perbarui data realtime"
-      disabled={status === "loading"} onClick={() => { setStatus("loading"); setAttempt(n => n + 1); }}>
-      <RefreshCw size={15} />
-    </button>
-    {status === "unavailable" && <small>Data realtime belum tersedia.</small>}
-  </div>;
-}
-
 export function AdminAnalyticsPanel() {
   const [state, setState] = useState<"loading" | "ready" | "setup_required" | "unavailable">("loading");
   const [report, setReport] = useState<AnalyticsReport | null>(null);
@@ -106,21 +77,7 @@ export function AdminAnalyticsPanel() {
     return () => controller.abort();
   }, [attempt]);
 
-  return <section className="admin-analytics-panel" aria-labelledby="analytics-title">
-    <div className="analytics-heading">
-      <span className="analytics-icon"><BarChart3 size={21} /></span>
-      <div><p className="admin-form-eyebrow">WEBSITE ANALYTICS</p><h2 id="analytics-title">Kunjungan website</h2></div>
-      <a className="admin-text-link" href={reportUrl} target="_blank" rel="noopener noreferrer">
-        Buka laporan <ExternalLink size={14} />
-      </a>
-    </div>
-    <RealtimeVisitors />
-    <div className="analytics-metrics">
-      <div><span>Tayangan halaman</span><strong>{report ? number.format(report.views) : "—"}</strong></div>
-      <div><span>Sesi</span><strong>{report ? number.format(report.sessions) : "—"}</strong></div>
-      <div><span>Pengguna aktif</span><strong>{report ? number.format(report.users) : "—"}</strong></div>
-      <small>30 hari terakhir</small>
-    </div>
+  return <section className="admin-analytics-standalone" aria-label="Analitik halaman">
     {state === "ready" && report ? <><div className="analytics-overview-grid"><div className="analytics-chart-card"><div className="analytics-chart-heading"><div><h3>Tren tayangan</h3><p>Performa halaman selama 30 hari</p></div><span>Harian</span></div><ViewsChart report={report} /><p className="analytics-note">Data GA4 dapat tertunda 24–48 jam.</p></div><AnalyticsDetails report={report} /></div></> :
       <div className="analytics-empty" role="status">
         <BarChart3 size={22} />

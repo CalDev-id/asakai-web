@@ -57,3 +57,6 @@
 .media-site .analytics-overview-grid .analytics-details { margin: 0; min-width: 0; }
 .media-site .analytics-overview-grid .analytics-pages { height: 100%; box-sizing: border-box; }
 @media (max-width: 760px) { .media-site .analytics-overview-grid { grid-template-columns: 1fr; } }
+.media-site .admin-analytics-standalone { margin-top: 24px; }
+.media-site .admin-analytics-standalone .analytics-overview-grid { margin-top: 0; }
+.media-site .admin-analytics-standalone .analytics-empty { border: 1px solid #e3eaf2; border-radius: 14px; background: #fff; padding: 20px; }
