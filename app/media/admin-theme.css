@@ -219,3 +219,22 @@
   .media-site .analytics-metrics small { margin-left: 0; }
   .media-site .analytics-dates span:nth-child(even) { display: none; }
 }
+
+@media (min-width: 901px) {
+  .media-site .admin-sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+    min-height: 0;
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding-top: clamp(14px, 2vh, 24px);
+    padding-bottom: clamp(12px, 2vh, 22px);
+  }
+  .media-site .admin-brand { padding-bottom: clamp(12px, 2vh, 22px); }
+  .media-site .admin-label { margin-top: clamp(12px, 2vh, 24px); margin-bottom: 8px; }
+  .media-site .admin-nav { gap: clamp(2px, .5vh, 6px); }
+  .media-site .admin-nav-item { min-height: clamp(37px, 5.1vh, 46px); }
+  .media-site .admin-sidebar-bottom { padding-top: clamp(8px, 1.5vh, 16px); }
+}
