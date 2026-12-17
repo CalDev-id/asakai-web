@@ -90,6 +90,83 @@
 .media-site .admin-media-card-body > strong { font-size: 13px; }
 .media-site .admin-media-card-body > small,
 .media-site .admin-media-card-body > p { font-size: 12px; }
+
+/* Shared details across the editorial workspace. */
+.media-site .admin-brand .admin-wordmark {
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 7px;
+}
+.media-site .admin-wordmark-name {
+  color: #fff; font-family: Outfit, Arial, sans-serif; font-size: 32px;
+  font-weight: 800; letter-spacing: -.075em; line-height: 1;
+}
+.media-site .admin-wordmark-name span { color: #53b9ee; }
+.media-site .admin-wordmark-subtitle {
+  color: #a9bad0; font-size: 10px; font-weight: 700; letter-spacing: .12em;
+}
+.media-site .admin-category-note {
+  padding: 15px 18px; border-color: #d9eaf8; border-radius: 10px;
+  color: #375a78; background: #f0f8ff; font-size: 13px;
+}
+.media-site .admin-category-number,
+.media-site .admin-settings-card-heading > span,
+.media-site .admin-security-icon,
+.media-site .admin-notice-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  color: #126cba; background: #e8f3fc; font-family: Outfit, sans-serif;
+}
+.media-site .admin-category-card-heading h2 { color: #172035; font-size: 15px; letter-spacing: .03em; }
+.media-site .admin-category-card-heading small,
+.media-site .admin-category-fixed,
+.media-site .admin-category-feedback,
+.media-site .admin-category-card-footer .admin-form-success { font-size: 12px; }
+.media-site .admin-category-fields .admin-form-field label { font-size: 12px; }
+.media-site .admin-category-fields { gap: 16px 14px; }
+.media-site .admin-account-avatar {
+  background: #126cba; font-family: Outfit, sans-serif; font-size: 19px; font-weight: 700;
+}
+.media-site .admin-account-summary strong { font-size: 15px; }
+.media-site .admin-account-summary > div > span,
+.media-site .admin-account-summary small,
+.media-site .admin-settings-card-heading p,
+.media-site .admin-password-security ul,
+.media-site .admin-password-security > p { font-size: 13px; }
+.media-site .admin-account-summary small { color: #126cba; }
+.media-site .admin-form-field > label span,
+.media-site .admin-field-hint,
+.media-site .admin-publish-hint,
+.media-site .admin-checkbox-row,
+.media-site .admin-form-error,
+.media-site .admin-form-success { font-size: 12px; }
+.media-site .admin-form-field > label span { color: #607087; }
+.media-site .admin-field-hint,
+.media-site .admin-publish-hint { color: #607087; line-height: 1.55; }
+.media-site .admin-status-pill { font-size: 11px; padding: 6px 9px; }
+.media-site .admin-media-card-body { padding: 16px; gap: 8px; }
+.media-site .admin-media-audit-status > small,
+.media-site .admin-media-used-by { color: #607087; font-size: 12px; }
+.media-site .admin-media-empty strong,
+.media-site .admin-table-empty strong { font-size: 15px; }
+.media-site .admin-media-empty span,
+.media-site .admin-table-empty span,
+.media-site .admin-recent-empty { color: #607087; font-size: 13px; }
+.media-site .admin-shell .rich-editor { border-color: #dfe5ed; border-radius: 10px; }
+.media-site .admin-shell .rich-editor-toolbar { background: #f7f9fc; }
+.media-site .admin-shell .rich-editor-toolbar button:hover,
+.media-site .admin-shell .rich-editor-toolbar button[aria-pressed="true"] {
+  border-color: #cbe2f6; color: #126cba; background: #eaf4fc;
+}
+.media-site .admin-shell .rich-editor .tiptap h2 { font-family: Outfit, sans-serif; }
+.media-site .admin-shell .rich-editor .tiptap a { color: #126cba; }
+.media-site .admin-shell .rich-editor .tiptap blockquote { border-color: #126cba; background: #f4f9fd; }
+.media-site .admin-shell .rich-editor-footer { color: #607087; font-size: 12px; }
+.media-site .admin-user-actions button {
+  border-color: #dfe5ed; background: #fff; color: #53627a;
+}
+.media-site .admin-user-actions button:hover { border-color: #126cba; color: #126cba; }
+.media-site .admin-shell input[type="file"]::file-selector-button {
+  margin-right: 10px; padding: 7px 10px; border: 0; border-radius: 6px;
+  color: #126cba; background: #eaf4fc; font: inherit; font-weight: 700; cursor: pointer;
+}
 @media (max-width: 760px) {
   .media-site .admin-sidebar { min-height: auto; padding: 16px 18px; }
   .media-site .admin-main { padding: 28px 20px 48px; }
