@@ -9,7 +9,7 @@ export function storyDate(story: HomeStory, locale: Locale) {
       day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
     }).format(new Date(story.date + "T00:00:00Z"));
   }
-  return story.readMinutes ? story.readMinutes + (locale === "id" ? " menit baca" : " min read") : "";
+  return "";
 }
 
 export function StoryImage({ story, priority = false, sizes = "260px" }: {

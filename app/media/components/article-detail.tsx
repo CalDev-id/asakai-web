@@ -1,6 +1,6 @@
 import Link from "@media/components/media-link";
 import { SafeArticleImage } from "@media/components/safe-article-image";
-import { ArrowLeft, CalendarDays, ChevronRight, Clock3, ExternalLink, UserRound } from "lucide-react";
+import { ArrowLeft, CalendarDays, ChevronRight, ExternalLink, UserRound } from "lucide-react";
 import type { HomeStory } from "@media/lib/homepage-samples";
 import type { PublicArticle, PublicArticleSummary } from "@media/lib/content";
 import type { Locale } from "@media/lib/site";
@@ -55,7 +55,6 @@ export function ArticleDetail({
             <div className="reader-meta">
               {article.authorName && <span><UserRound size={16} aria-hidden="true" />{article.authorName}</span>}
               {published && <span><CalendarDays size={16} aria-hidden="true" /><time dateTime={published}>{displayDate(published, locale)}</time></span>}
-              {article.readMinutes > 0 && <span><Clock3 size={16} aria-hidden="true" />{article.readMinutes} {id ? "menit baca" : "min read"}</span>}
             </div>
           </header>
           {article.featuredImageUrl && <figure className="reader-cover">
