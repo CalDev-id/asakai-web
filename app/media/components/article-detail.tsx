@@ -1,5 +1,5 @@
 import Link from "@media/components/media-link";
-import Image from "next/image";
+import { SafeArticleImage } from "@media/components/safe-article-image";
 import { ArrowLeft, CalendarDays, ChevronRight, Clock3, ExternalLink, UserRound } from "lucide-react";
 import type { HomeStory } from "@media/lib/homepage-samples";
 import type { PublicArticle, PublicArticleSummary } from "@media/lib/content";
@@ -59,7 +59,7 @@ export function ArticleDetail({
             </div>
           </header>
           {article.featuredImageUrl && <figure className="reader-cover">
-            <Image src={article.featuredImageUrl} alt={article.featuredImageAlt ?? article.title}
+            <SafeArticleImage src={article.featuredImageUrl} alt={article.featuredImageAlt ?? article.title}
               width={1200} height={675} sizes="(max-width: 1100px) 90vw, 1000px"
               unoptimized={(article.featuredImageUrl.startsWith("/media-news-samples/") || article.featuredImageUrl.startsWith("https://"))} priority />
           </figure>}
@@ -86,7 +86,7 @@ export function ArticleDetail({
           <div className="reader-related-grid">
             {stories.map(story => <article key={story.slug} className="reader-related-card">
               <Link href={story.href} prefetch={false}>
-                {story.image && <div className="reader-related-image"><Image src={story.image} alt={story.alt}
+                {story.image && <div className="reader-related-image"><SafeArticleImage src={story.image} alt={story.alt}
                   width={720} height={405} sizes="(max-width: 650px) 90vw, 330px"
                   unoptimized={(story.image.startsWith("/media-news-samples/") || story.image.startsWith("https://"))} /></div>}
                 <div className="reader-related-copy">

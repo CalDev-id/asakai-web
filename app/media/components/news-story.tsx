@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { SafeArticleImage } from "@media/components/safe-article-image";
 import Link from "@media/components/media-link";
 import type { HomeStory } from "@media/lib/homepage-samples";
 import type { Locale } from "@media/lib/site";
@@ -16,7 +16,7 @@ export function StoryImage({ story, priority = false, sizes = "260px" }: {
   story: HomeStory; priority?: boolean; sizes?: string;
 }) {
   return story.image ? (
-    <Image src={story.image} alt="" width={1200} height={675} sizes={sizes}
+    <SafeArticleImage src={story.image} alt="" width={1200} height={675} sizes={sizes}
       priority={priority} unoptimized={story.isSample || story.image.startsWith("https://")} />
   ) : <span className="news-image-fallback" aria-hidden="true">{story.categoryName}</span>;
 }
