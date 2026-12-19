@@ -258,23 +258,23 @@
   .media-site .admin-shell:has(> .admin-sidebar[data-collapsed="true"]) {
     grid-template-columns: 76px minmax(0, 1fr);
   }
-  .media-site .admin-sidebar[data-collapsed="true"] { padding-inline: 10px; z-index: 2; }
+  .media-site .admin-sidebar { z-index: 2; }
+  .media-site .admin-sidebar[data-collapsed="true"] { padding-inline: 10px; }
+  .media-site .admin-shell > .admin-main { padding-left: clamp(48px, 4vw, 60px); }
   .media-site .admin-sidebar[data-collapsed="true"] .admin-brand {
     justify-content: center; padding-inline: 0;
   }
-  .media-site .admin-sidebar[data-collapsed="true"] .admin-sidebar-toggle {
-    position: fixed; top: clamp(14px, 2vh, 24px); left: 76px; z-index: 1;
+  .media-site .admin-sidebar .admin-sidebar-toggle {
+    position: fixed; top: 50%; left: 250px; transform: translateY(-50%); z-index: 1;
     width: 36px; height: 40px;
     border: 1px solid #26364e; border-left: 0; border-radius: 0 10px 10px 0;
     background: #101b2e; color: #a4d9f4;
     box-shadow: 3px 2px 8px rgba(16,27,46,.12);
     transition: background .18s, color .18s;
   }
-  .media-site .admin-sidebar[data-collapsed="true"] .admin-sidebar-toggle:hover {
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-sidebar-toggle { left: 76px; }
+  .media-site .admin-sidebar .admin-sidebar-toggle:hover {
     background: #165f9e; color: #fff;
-  }
-  .media-site .admin-shell:has(> .admin-sidebar[data-collapsed="true"]) > .admin-main {
-    padding-left: clamp(48px, 4vw, 60px);
   }
   .media-site .admin-sidebar[data-collapsed="true"] .admin-wordmark-name,
   .media-site .admin-sidebar[data-collapsed="true"] .admin-wordmark-subtitle,

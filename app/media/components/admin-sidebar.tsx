@@ -7,7 +7,8 @@ import {
   FolderOpen,
   Image as ImageIcon,
   LayoutDashboard,
-  Menu,
+  ChevronLeft,
+  ChevronRight,
   Settings,
   ShieldCheck,
   Users,
@@ -39,7 +40,7 @@ export function AdminSidebar({ isSuperAdmin = false }: { isSuperAdmin?: boolean 
         <button className="admin-sidebar-toggle" type="button" aria-label={toggleLabel}
           aria-expanded={!collapsed} aria-controls="admin-navigation" title={toggleLabel}
           onClick={() => setCollapsed(value => !value)}>
-          <Menu size={20} aria-hidden="true" />
+          {collapsed ? <ChevronRight size={20} aria-hidden="true" /> : <ChevronLeft size={20} aria-hidden="true" />}
         </button>
       </div>
 
