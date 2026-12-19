@@ -1,9 +1,13 @@
-import Link from "@media/components/media-link";
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
 import {
   BookOpen,
   FolderOpen,
   Image as ImageIcon,
   LayoutDashboard,
+  Menu,
   Settings,
   ShieldCheck,
   Users,
@@ -21,33 +25,41 @@ const items = [
 ];
 
 export function AdminSidebar({ isSuperAdmin = false }: { isSuperAdmin?: boolean }) {
+  const [collapsed, setCollapsed] = useState(false);
+  const toggleLabel = collapsed ? "Buka sidebar" : "Tutup sidebar";
+
   return (
-    <aside className="admin-sidebar">
+    <aside className="admin-sidebar" data-collapsed={collapsed}>
       <div className="admin-brand">
-        <Link className="admin-wordmark" href="/admin" prefetch={true} aria-label="Asakai Media Admin">
+        <Link className="admin-wordmark" href="/" prefetch={false} aria-label="Beranda Asakai" title="Beranda Asakai">
           <span className="admin-wordmark-name">asakai<span>.</span></span>
+          <span className="admin-wordmark-name admin-wordmark-compact" aria-hidden="true">a<span>.</span></span>
           <span className="admin-wordmark-subtitle">MEDIA ADMIN</span>
         </Link>
+        <button className="admin-sidebar-toggle" type="button" aria-label={toggleLabel}
+          aria-expanded={!collapsed} aria-controls="admin-navigation" title={toggleLabel}
+          onClick={() => setCollapsed(value => !value)}>
+          <Menu size={20} aria-hidden="true" />
+        </button>
       </div>
 
       <p className="admin-label">Workspace</p>
-      <nav className="admin-nav" aria-label="Admin navigation">
+      <nav className="admin-nav" id="admin-navigation" aria-label="Admin navigation">
         {(isSuperAdmin ? [...items, { label: "Pengguna", href: "/admin/users", icon: Users, disabled: false }] : items).map(({ label, href, icon: Icon, disabled }) =>
           disabled ? (
-            <span className="admin-nav-item admin-nav-item-disabled" aria-disabled="true" key={label}>
-              <Icon size={16} />{label}<span className="admin-soon">Soon</span>
+            <span className="admin-nav-item admin-nav-item-disabled" aria-disabled="true" aria-label={label} title={label} key={label}>
+              <Icon size={16} aria-hidden="true" /><span className="admin-nav-label">{label}</span><span className="admin-soon">Soon</span>
             </span>
           ) : (
-            <AdminNavLink href={href} prefetch={href !== "/admin/media"} key={label}>
-              <Icon size={16} />{label}
+            <AdminNavLink href={href} label={label} prefetch={href !== "/admin/media"} key={label}>
+              <Icon size={16} aria-hidden="true" /><span className="admin-nav-label">{label}</span>
             </AdminNavLink>
           ),
         )}
       </nav>
 
       <div className="admin-sidebar-bottom">
-        Asakai Media CMS<br />
-        Version 1.0 · Editorial
+        <span className="admin-sidebar-caption">Asakai Media CMS<br />Version 1.0 · Editorial</span>
         <AdminSignOutButton />
       </div>
     </aside>

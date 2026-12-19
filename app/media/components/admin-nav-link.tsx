@@ -16,10 +16,12 @@ const adminDataByRoute: Record<string, string> = {
 
 export function AdminNavLink({
   href,
+  label,
   prefetch = true,
   children,
 }: {
   href: string;
+  label?: string;
   prefetch?: boolean;
   children: ReactNode;
 }) {
@@ -34,6 +36,8 @@ export function AdminNavLink({
     <Link
       className={"admin-nav-item" + (active ? " admin-nav-item-active" : "")}
       href={href}
+      aria-label={label}
+      title={label}
       prefetch={prefetch}
       aria-current={active ? "page" : undefined}
       onMouseEnter={warmData}

@@ -238,3 +238,45 @@
   .media-site .admin-nav-item { min-height: clamp(37px, 5.1vh, 46px); }
   .media-site .admin-sidebar-bottom { padding-top: clamp(8px, 1.5vh, 16px); }
 }
+
+/* Sidebar collapse control and compact navigation. */
+.media-site .admin-brand {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.media-site .admin-brand .admin-wordmark { min-width: 0; }
+.media-site .admin-wordmark-compact { display: none; }
+.media-site .admin-sidebar-toggle {
+  display: inline-grid; place-items: center; flex: 0 0 36px;
+  width: 36px; height: 36px; padding: 0;
+  border: 1px solid #34465e; border-radius: 9px;
+  background: transparent; color: #c4cedd; cursor: pointer;
+}
+.media-site .admin-sidebar-toggle:hover { background: #1b304b; color: #fff; }
+.media-site .admin-sidebar-toggle:focus-visible { outline: 2px solid #53b9ee; outline-offset: 3px; }
+.media-site .admin-nav-item svg, .media-site .admin-signout svg { flex-shrink: 0; }
+@media (min-width: 761px) {
+  .media-site .admin-shell:has(> .admin-sidebar[data-collapsed="true"]) {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .media-site .admin-sidebar[data-collapsed="true"] { padding-inline: 10px; }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-brand {
+    flex-direction: column; gap: 12px; padding-inline: 0;
+  }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-wordmark-name,
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-wordmark-subtitle,
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-label,
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-nav-label,
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-soon,
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-sidebar-caption,
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-signout-label { display: none; }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-wordmark-compact { display: inline; }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-nav { margin-top: 16px; }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-nav-item,
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-signout { justify-content: center; padding-inline: 0; }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-sidebar-bottom { padding-inline: 0; }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-signout-error { overflow-wrap: anywhere; }
+}
+@media (max-width: 760px) {
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-brand { padding-bottom: 0; border-bottom: 0; }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-nav { display: none; }
+}

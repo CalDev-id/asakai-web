@@ -29,9 +29,9 @@ export function AdminSignOutButton() {
 
   return (
     <div className="admin-signout-wrap">
-      <button className="admin-signout" type="button" onClick={signOut} disabled={pending}>
+      <button className="admin-signout" type="button" onClick={signOut} disabled={pending} aria-label={pending ? "Keluar..." : "Keluar"} title="Keluar">
         {pending ? <LoaderCircle size={14} /> : <LogOut size={14} />}
-        {pending ? "Keluar..." : "Keluar"}
+        <span className="admin-signout-label">{pending ? "Keluar..." : "Keluar"}</span>
       </button>
       {error ? <span className="admin-signout-error" role="alert">{error}</span> : null}
     </div>
