@@ -1,7 +1,7 @@
  "use client";
 
 import { useState, type FormEvent } from "react";
-import { LockKeyhole, LoaderCircle } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { authClient } from "@media/lib/auth-client";
 
 export function AdminLoginForm() {
@@ -9,6 +9,7 @@ export function AdminLoginForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -53,29 +54,35 @@ export function AdminLoginForm() {
         required
         value={email}
         onChange={(event) => setEmail(event.target.value)}
-        placeholder="admin@example.com"
+        placeholder="nama@domain.com"
       />
 
       <label className="admin-login-label" htmlFor="admin-password">Kata sandi</label>
-      <input
-        id="admin-password"
-        className="admin-login-input"
-        type="password"
-        name="password"
-        autoComplete="current-password"
-        minLength={8}
-        maxLength={128}
-        required
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-        placeholder="Masukkan kata sandi"
-      />
+      <div className="admin-login-password">
+        <input
+          id="admin-password"
+          className="admin-login-input"
+          type={showPassword ? "text" : "password"}
+          name="password"
+          autoComplete="current-password"
+          minLength={8}
+          maxLength={128}
+          required
+          value={password}
+          onChange={(event) => setPassword(event.target.value)}
+          placeholder="Masukkan kata sandi"
+        />
+        <button type="button" className="admin-login-password-toggle" aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} aria-pressed={showPassword} onClick={() => setShowPassword(value => !value)}>
+          {showPassword ? <EyeOff size={19} aria-hidden="true" /> : <Eye size={19} aria-hidden="true" />}
+        </button>
+      </div>
 
       {error ? <p className="admin-login-error" role="alert">{error}</p> : null}
 
       <button className="admin-login-button" type="submit" disabled={pending}>
-        {pending ? <LoaderCircle size={16} className="admin-login-spinner" /> : <LockKeyhole size={16} />}
-        {pending ? "Memeriksa..." : "Masuk ke workspace"}
+        {pending ? <LoaderCircle size={18} className="admin-login-spinner" aria-hidden="true" /> : null}
+        {pending ? "Memeriksa..." : "Masuk"}
+        {!pending ? <ArrowRight size={18} aria-hidden="true" /> : null}
       </button>
     </form>
   );

@@ -1,0 +1,164 @@
+/* Login only: follows the corporate Asakai palette and saved theme. */
+.media-site .admin-login-page {
+  --login-bg: #0b101c;
+  --login-card: #111827;
+  --login-input: #0d1421;
+  --login-ink: #f5f7fc;
+  --login-muted: #a0aec2;
+  --login-border: #253044;
+  --login-accent: #70d8f5;
+  --login-button: #78dbf6;
+  --login-button-ink: #081524;
+  --login-error: #fca5a5;
+  --login-glow: rgba(64,123,220,.16);
+  --login-shadow: 0 24px 80px rgba(0,0,0,.25);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  isolation: isolate;
+  position: relative;
+  color: var(--login-ink);
+  font-family: Outfit, Manrope, Arial, sans-serif;
+  background: radial-gradient(ellipse at 50% 42%, var(--login-glow), transparent 65%), var(--login-bg);
+}
+:root[data-theme="light"] .media-site .admin-login-page {
+  --login-bg: #fff;
+  --login-card: #fff;
+  --login-input: #f7f9fc;
+  --login-ink: #172035;
+  --login-muted: #53627a;
+  --login-border: #e1e7ef;
+  --login-accent: #126cba;
+  --login-button: #126cba;
+  --login-button-ink: #fff;
+  --login-error: #b42318;
+  --login-glow: rgba(78,142,214,.12);
+  --login-shadow: 0 24px 70px rgba(32,62,101,.09);
+}
+.media-site .admin-login-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--login-border) 1px, transparent 1px);
+  background-size: 25px 25px;
+  mask-image: radial-gradient(ellipse at center, #000 8%, transparent 74%);
+}
+.media-site .admin-login-page .admin-login-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1120px, 90%);
+  min-height: 82px;
+  margin-inline: auto;
+}
+.media-site .admin-login-page .admin-login-wordmark {
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -.075em;
+  font-weight: 800;
+  color: var(--login-ink);
+}
+.media-site .admin-login-page .admin-login-wordmark span { color: var(--login-accent); }
+.media-site .admin-login-page .admin-login-back { color: var(--login-muted); font-size: 14px; font-weight: 500; gap: 7px; }
+.media-site .admin-login-page .admin-login-back:hover { color: var(--login-accent); }
+.media-site .admin-login-page .admin-login-center {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px 48px;
+}
+.media-site .admin-login-page .admin-login-card {
+  width: min(100%, 448px);
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid var(--login-border);
+  border-radius: 22px;
+  background: var(--login-card);
+  box-shadow: var(--login-shadow);
+}
+.media-site .admin-login-page .admin-login-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 22px;
+  border: 1px solid color-mix(in srgb, var(--login-accent) 30%, var(--login-border));
+  border-radius: 15px;
+  color: var(--login-accent);
+  background: color-mix(in srgb, var(--login-accent) 10%, var(--login-card));
+}
+.media-site .admin-login-page .admin-login-heading h1 {
+  margin: 0 0 10px;
+  font-family: inherit;
+  font-size: clamp(26px, 4vw, 32px);
+  font-weight: 750;
+  line-height: 1.16;
+  letter-spacing: -.04em;
+  color: var(--login-ink);
+}
+.media-site .admin-login-page .admin-login-heading p { margin: 0 0 24px; font-size: 15px; line-height: 1.6; color: var(--login-muted); }
+.media-site .admin-login-page .admin-login-form { gap: 9px; }
+.media-site .admin-login-page .admin-login-label { font-size: 14px; font-weight: 600; color: var(--login-ink); }
+.media-site .admin-login-page .admin-login-input {
+  min-height: 50px;
+  background: var(--login-input);
+  border: 1px solid var(--login-border);
+  border-radius: 11px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: var(--login-ink);
+}
+.media-site .admin-login-page .admin-login-input::placeholder { color: var(--login-muted); opacity: .85; }
+.media-site .admin-login-page .admin-login-input:focus {
+  border-color: var(--login-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--login-accent) 17%, transparent);
+  outline: none;
+}
+.media-site .admin-login-page .admin-login-password { position: relative; }
+.media-site .admin-login-page .admin-login-password .admin-login-input { padding-right: 52px; }
+.media-site .admin-login-page .admin-login-password-toggle {
+  display: grid; place-items: center;
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 42px; height: 42px; border: 0; border-radius: 8px;
+  color: var(--login-muted); background: transparent;
+}
+.media-site .admin-login-page .admin-login-password-toggle:hover { color: var(--login-accent); }
+.media-site .admin-login-page .admin-login-button {
+  min-height: 50px;
+  margin-top: 16px;
+  border-radius: 11px;
+  color: var(--login-button-ink);
+  background: var(--login-button);
+  font-size: 15px;
+  font-weight: 700;
+}
+.media-site .admin-login-page .admin-login-button:hover:not(:disabled) { background: color-mix(in srgb, var(--login-button) 87%, var(--login-ink)); }
+.media-site .admin-login-page .admin-login-error {
+  color: var(--login-error); font-size: 13px;
+  padding: 10px 12px; border-radius: 9px;
+  background: color-mix(in srgb, var(--login-error) 9%, transparent);
+}
+.media-site .admin-login-page .admin-login-footnote {
+  margin: 24px 0 0; padding-top: 18px;
+  border-color: var(--login-border); color: var(--login-muted); font-size: 13px;
+}
+.media-site .admin-login-page .admin-login-copyright {
+  position: static; margin: 0; padding: 18px 20px 25px;
+  text-align: center; color: var(--login-muted); font-size: 12px;
+  font-weight: 400; letter-spacing: 0;
+}
+@media (max-width: 520px) {
+  .media-site .admin-login-page .admin-login-top { min-height: 72px; }
+  .media-site .admin-login-page .admin-login-back { font-size: 13px; }
+  .media-site .admin-login-page .admin-login-wordmark { font-size: 30px; }
+  .media-site .admin-login-page .admin-login-center { padding: 18px 16px 32px; }
+  .media-site .admin-login-page .admin-login-input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media-site .admin-login-page * { transition: none !important; }
+}
