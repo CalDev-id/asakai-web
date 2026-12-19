@@ -263,15 +263,18 @@
     justify-content: center; padding-inline: 0;
   }
   .media-site .admin-sidebar[data-collapsed="true"] .admin-sidebar-toggle {
-    position: fixed; top: clamp(14px, 2vh, 24px); left: 88px; z-index: 1;
-    border-color: #d9e2ee; background: #fff; color: #375a78;
-    box-shadow: 0 2px 8px rgba(32,62,101,.08);
+    position: fixed; top: clamp(14px, 2vh, 24px); left: 76px; z-index: 1;
+    width: 36px; height: 40px;
+    border: 1px solid #26364e; border-left: 0; border-radius: 0 10px 10px 0;
+    background: #101b2e; color: #a4d9f4;
+    box-shadow: 3px 2px 8px rgba(16,27,46,.12);
+    transition: background .18s, color .18s;
   }
   .media-site .admin-sidebar[data-collapsed="true"] .admin-sidebar-toggle:hover {
-    background: #eaf4fc; color: #126cba;
+    background: #165f9e; color: #fff;
   }
   .media-site .admin-shell:has(> .admin-sidebar[data-collapsed="true"]) > .admin-main {
-    padding-left: max(58px, 4vw);
+    padding-left: clamp(48px, 4vw, 60px);
   }
   .media-site .admin-sidebar[data-collapsed="true"] .admin-wordmark-name,
   .media-site .admin-sidebar[data-collapsed="true"] .admin-wordmark-subtitle,
