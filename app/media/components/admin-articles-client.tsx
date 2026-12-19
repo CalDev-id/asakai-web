@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import "./admin-articles.css";
-import { CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, FileText, ImageOff, Plus, Search } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, FileText, ImageOff, Plus, Search, RotateCcw } from "lucide-react";
+import { AdminDateRange } from "@media/components/admin-date-range";
 import MediaLink from "@media/components/media-link";
 import { prefetchAdminData } from "@media/lib/admin-data";
 import { formatPublicationDate } from "@media/lib/publication-date";
@@ -26,7 +27,6 @@ export function AdminArticlesClient() {
   const [draft, setDraft] = useState(emptyFilters);
   const [filters, setFilters] = useState(emptyFilters);
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(25);
   const [revision, setRevision] = useState(0);
   const [data, setData] = useState<ArticlePage | null>(null);
   const [loading, setLoading] = useState(true);
@@ -37,7 +37,7 @@ export function AdminArticlesClient() {
     const controller = new AbortController();
     setLoading(true);
     setError("");
-    const params = new URLSearchParams({ ...filters, page: String(page), pageSize: String(pageSize) });
+    const params = new URLSearchParams({ ...filters, page: String(page), pageSize: "10" });
     fetch("/media/admin/article-list-data?" + params, { cache: "no-store", credentials: "same-origin", signal: controller.signal })
       .then(async response => {
         if (response.status === 401) { window.location.replace("/media/login/"); return null; }
@@ -49,10 +49,11 @@ export function AdminArticlesClient() {
       .catch(cause => { if (!controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Daftar artikel tidak dapat dimuat."); })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [filters, page, pageSize, revision]);
+  }, [filters, page, revision]);
 
   function applyFilters(event: React.FormEvent) {
     event.preventDefault();
+    if (draft.from && !draft.to) return;
     setPage(1);
     setFilters({ ...draft, q: draft.q.trim() });
   }
@@ -100,11 +101,10 @@ export function AdminArticlesClient() {
       <form className="admin-article-filters" onSubmit={applyFilters}>
         <label className="admin-article-search"><span>Cari judul</span><input className="admin-input" value={draft.q} onChange={e => setDraft({ ...draft, q: e.target.value })} placeholder="Cari artikel..." maxLength={100} /></label>
         <label><span>Kategori</span><select className="admin-input" value={draft.category} onChange={e => setDraft({ ...draft, category: e.target.value })}><option value="">Semua kategori</option>{categories.map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
-        <label><span>Terbit dari (WIB)</span><input className="admin-input" type="date" value={draft.from} max={draft.to || undefined} onChange={e => setDraft({ ...draft, from: e.target.value })} /></label>
-        <label><span>Terbit sampai (WIB)</span><input className="admin-input" type="date" value={draft.to} min={draft.from || undefined} onChange={e => setDraft({ ...draft, to: e.target.value })} /></label>
+        <AdminDateRange from={draft.from} to={draft.to} onChange={(from, to) => setDraft(current => ({ ...current, from, to }))} />
         <label><span>Urutkan</span><select className="admin-input" value={draft.sort} onChange={e => setDraft({ ...draft, sort: e.target.value })}><option value="newest">Terbaru</option><option value="oldest">Terlama</option><option value="views" disabled={!data.viewsAvailable}>Terbanyak dilihat</option></select></label>
-        <button className="admin-button admin-button-primary" type="submit" disabled={loading}><Search size={16} /> Filter</button>
-        <button className="admin-button admin-button-secondary" type="button" onClick={resetFilters}>Reset</button>
+        <button className="admin-button admin-button-primary admin-article-filter-icon" type="submit" title="Terapkan filter" aria-label="Terapkan filter" disabled={loading || Boolean(draft.from && !draft.to)}><Search size={18} /></button>
+        <button className="admin-button admin-button-secondary admin-article-filter-icon" type="button" title="Reset filter" aria-label="Reset filter" onClick={resetFilters}><RotateCcw size={18} /></button>
       </form>
       {error && <p className="admin-form-error" role="alert">{error}</p>}
       <div className="admin-table-wrap" aria-busy={loading}>
@@ -156,7 +156,6 @@ export function AdminArticlesClient() {
       <div className="admin-article-pagination">
         <span>{data.total ? "Menampilkan " + ((data.page - 1) * data.pageSize + 1) + "–" + Math.min(data.page * data.pageSize, data.total) + " dari " + data.total + " artikel" : "0 artikel"}{loading ? " · Memuat..." : ""}</span>
         <div>
-          <label>Per halaman <select className="admin-input" value={pageSize} onChange={e => { setPageSize(Number(e.target.value)); setPage(1); }}>{[10, 25, 50, 100].map(size => <option key={size}>{size}</option>)}</select></label>
           <button className="admin-button admin-button-secondary" type="button" aria-label="Halaman sebelumnya" disabled={loading || data.page <= 1} onClick={() => setPage(data.page - 1)}><ChevronLeft size={18} /></button>
           <span>Halaman {data.page} / {Math.max(1, Math.ceil(data.total / data.pageSize))}</span>
           <button className="admin-button admin-button-secondary" type="button" aria-label="Halaman berikutnya" disabled={loading || data.page >= Math.ceil(data.total / data.pageSize)} onClick={() => setPage(data.page + 1)}><ChevronRight size={18} /></button>

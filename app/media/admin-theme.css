@@ -295,3 +295,13 @@
   .media-site .admin-sidebar[data-collapsed="true"] .admin-brand { padding-bottom: 0; border-bottom: 0; }
   .media-site .admin-sidebar[data-collapsed="true"] .admin-nav { display: none; }
 }
+
+/* Consistent inset for native admin dropdown indicators. */
+.media-site .admin-shell select.admin-input {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23607087' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 16px 16px;
+}

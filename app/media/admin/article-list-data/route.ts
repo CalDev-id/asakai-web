@@ -25,7 +25,7 @@ export async function GET(request: Request) {
     const { user } = await session.json() as { user?: { role?: string } };
     if (user?.role !== "SUPER_ADMIN" && user?.role !== "ADMIN") return Response.json({ error: "Akses ditolak." }, { status: 403, headers });
     const params = new URL(request.url).searchParams;
-    const pageSize = [10, 25, 50, 100].includes(Number(params.get("pageSize"))) ? Number(params.get("pageSize")) : 25;
+    const pageSize = [10, 25, 50, 100].includes(Number(params.get("pageSize"))) ? Number(params.get("pageSize")) : 10;
     const requestedPage = Math.max(1, Math.min(100000, Math.floor(Number(params.get("page")) || 1)));
     const sort = params.get("sort") || "newest";
     const filters = new URLSearchParams();
