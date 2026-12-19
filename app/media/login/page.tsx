@@ -28,6 +28,20 @@ export default async function AdminLoginPage() {
         </MediaLink>
       </header>
       <div className="admin-login-center">
+        <div className="admin-login-studio" aria-hidden="true">
+          <div className="admin-login-studio-art">
+            <div className="admin-login-studio-ring admin-login-studio-ring-one" />
+            <div className="admin-login-studio-ring admin-login-studio-ring-two" />
+            <div className="admin-login-studio-image admin-login-studio-image-one" />
+            <div className="admin-login-studio-image admin-login-studio-image-two" />
+            <div className="admin-login-studio-image admin-login-studio-image-three" />
+          </div>
+          <div className="admin-login-studio-content">
+            <span className="admin-login-studio-kicker">asakai<span>.</span> media</span>
+            <div className="admin-login-studio-title">Where stories<br />come to <em>life.</em></div>
+            <p>Anime · Manga · Gaming · VTuber · Culture</p>
+          </div>
+        </div>
         <section className="admin-login-card" aria-labelledby="admin-login-title">
           <div className="admin-login-icon"><ShieldCheck size={26} aria-hidden="true" /></div>
           <div className="admin-login-heading">
