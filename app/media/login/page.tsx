@@ -32,9 +32,9 @@ export default async function AdminLoginPage() {
           <div className="admin-login-studio-art">
             <div className="admin-login-studio-ring admin-login-studio-ring-one" />
             <div className="admin-login-studio-ring admin-login-studio-ring-two" />
-            <div className="admin-login-studio-image admin-login-studio-image-one" />
-            <div className="admin-login-studio-image admin-login-studio-image-two" />
-            <div className="admin-login-studio-image admin-login-studio-image-three" />
+            <img className="admin-login-studio-image admin-login-studio-image-one" src="/media-news-samples/demon-slayer.webp" alt="" />
+            <img className="admin-login-studio-image admin-login-studio-image-two" src="/media-news-samples/apothecary.webp" alt="" />
+            <img className="admin-login-studio-image admin-login-studio-image-three" src="/media-news-samples/haikyu.webp" alt="" />
           </div>
           <div className="admin-login-studio-content">
             <span className="admin-login-studio-kicker">asakai<span>.</span> media</span>

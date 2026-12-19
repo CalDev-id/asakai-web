@@ -172,6 +172,7 @@
   grid-template-columns: minmax(0,1.13fr) minmax(0,.87fr);
   gap: 0;
   align-items: stretch;
+  justify-items: stretch;
   align-content: center;
   padding: 28px 0 42px;
 }
@@ -179,6 +180,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  width: 100%;
   min-height: 584px;
   display: flex;
   align-items: flex-end;
@@ -206,20 +208,20 @@
 .media-site .admin-login-page .admin-login-studio-image {
   position: absolute; border-radius: 15px;
   border: 1px solid #dcf4ff55;
-  background-position: center; background-size: cover;
+  object-fit: cover; object-position: center; display: block;
   box-shadow: 0 18px 45px #0006;
 }
 .media-site .admin-login-page .admin-login-studio-image-one {
   width: 63%; height: 34%; left: 9%; top: 10%;
-  transform: rotate(-7deg); background-image: url('/media-news-samples/demon-slayer.webp');
+  transform: rotate(-7deg);
 }
 .media-site .admin-login-page .admin-login-studio-image-two {
   width: 52%; height: 30%; left: 46%; top: 29%;
-  transform: rotate(8deg); background-image: url('/media-news-samples/apothecary.webp');
+  transform: rotate(8deg);
 }
 .media-site .admin-login-page .admin-login-studio-image-three {
   width: 42%; height: 27%; left: 6%; top: 41%;
-  transform: rotate(-5deg); background-image: url('/media-news-samples/haikyu.webp');
+  transform: rotate(-5deg);
 }
 .media-site .admin-login-page .admin-login-studio-content { position: relative; z-index: 1; }
 .media-site .admin-login-page .admin-login-studio-kicker {
