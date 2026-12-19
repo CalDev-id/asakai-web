@@ -37,7 +37,7 @@ export function getHomeStories(articles: PublicArticleSummary[], locale: Locale,
     image: article.featuredImageUrl, imageAlt: article.featuredImageAlt ?? article.title,
     href: "/" + locale + "/article/" + article.slug, readMinutes: article.readMinutes, isSample: false,
     date: article.publishedAt && /^\d{4}-\d{2}-\d{2}/.test(article.publishedAt) && Number.isFinite(Date.parse(article.publishedAt))
-      ? article.publishedAt.slice(0, 10) : undefined,
+      ? article.publishedAt : undefined,
     authorName: article.authorName,
   }));
   const example: HomeStory[] = samples.map((sample) => ({

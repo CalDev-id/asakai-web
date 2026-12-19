@@ -4,12 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { PublicArticleSummary } from "@media/lib/content";
 import type { Locale } from "@media/lib/site";
 
-function formatPublishedDate(value: string | undefined, locale: Locale) {
-  if (!value || !Number.isFinite(Date.parse(value))) return "";
-  return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
-    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-  }).format(new Date(value));
-}
+import { formatPublicationDate } from "@media/lib/publication-date";
 
 export function ArticleCard({
   article,
@@ -36,7 +31,7 @@ export function ArticleCard({
         </h2>
         <p className="article-card-excerpt">{article.excerpt}</p>
         <div className="article-card-bottom">
-          <span>{formatPublishedDate(article.publishedAt, locale)}</span>
+          <span>{formatPublicationDate(article.publishedAt, locale)}</span>
           <Link href={"/" + locale + "/article/" + article.slug} aria-label={locale === "id" ? "Baca artikel" : "Read article"}>
             <ArrowUpRight size={16} />
           </Link>

@@ -7,12 +7,7 @@ import type { Locale } from "@media/lib/site";
 import { RichArticleContent } from "@media/components/rich-article-content";
 import "@media/article-reader.css";
 
-function displayDate(value: string, locale: Locale) {
-  const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(value);
-  return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
-    dateStyle: "medium", timeZone: dateOnly ? "UTC" : "Asia/Jakarta",
-  }).format(new Date(value));
-}
+import { formatPublicationDate } from "@media/lib/publication-date";
 
 function validDate(value?: string): value is string {
   return !!value && Number.isFinite(Date.parse(value));
@@ -54,7 +49,7 @@ export function ArticleDetail({
             {article.excerpt && <p className="reader-excerpt">{article.excerpt}</p>}
             <div className="reader-meta">
               {article.authorName && <span><UserRound size={16} aria-hidden="true" />{article.authorName}</span>}
-              {published && <span><CalendarDays size={16} aria-hidden="true" /><time dateTime={published}>{displayDate(published, locale)}</time></span>}
+              {published && <span><CalendarDays size={16} aria-hidden="true" /><time dateTime={published}>{formatPublicationDate(published, locale)}</time></span>}
             </div>
           </header>
           {article.featuredImageUrl && <figure className="reader-cover">
@@ -70,7 +65,7 @@ export function ArticleDetail({
                   {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
                 </section>
               ))}
-            {updated && <p className="reader-updated"><time dateTime={updated}>{id ? "Diperbarui" : "Updated"} {displayDate(updated, locale)}</time></p>}
+            {updated && <p className="reader-updated"><time dateTime={updated}>{id ? "Diperbarui" : "Updated"} {formatPublicationDate(updated, locale)}</time></p>}
             {article.sources.length > 0 && <aside className="reader-sources">
               <h2>{id ? "Sumber" : "Sources"}</h2>
               <ul>{article.sources.map(source => <li key={source.url}>
@@ -91,7 +86,7 @@ export function ArticleDetail({
                 <div className="reader-related-copy">
                   <span>{story.categoryName}</span>
                   <h3>{story.title}</h3>
-                  {validDate(story.date) && <time dateTime={story.date}>{displayDate(story.date, locale)}</time>}
+                  {validDate(story.date) && <time dateTime={story.date}>{formatPublicationDate(story.date, locale)}</time>}
                 </div>
               </Link>
             </article>)}

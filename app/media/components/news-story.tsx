@@ -3,13 +3,10 @@ import Link from "@media/components/media-link";
 import type { HomeStory } from "@media/lib/homepage-samples";
 import type { Locale } from "@media/lib/site";
 
+import { formatPublicationDate } from "@media/lib/publication-date";
+
 export function storyDate(story: HomeStory, locale: Locale) {
-  if (story.date) {
-    return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
-      day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-    }).format(new Date(story.date + "T00:00:00Z"));
-  }
-  return "";
+  return formatPublicationDate(story.date, locale);
 }
 
 export function StoryImage({ story, priority = false, sizes = "260px" }: {

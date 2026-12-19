@@ -34,7 +34,7 @@ test("full published feed has no design samples", () => {
 test("story cards retain available publication dates and authors", () => {
   const base = { slug: "story", title: "Story", excerpt: "", categoryId: "anime", categoryName: "Anime", isSample: false };
   const [story] = getHomeStories([{ ...base, publishedAt: "2026-12-16T08:00:00Z", authorName: "Editor" }], "en");
-  assert.equal(story.date, "2026-12-16");
+  assert.equal(story.date, "2026-12-16T08:00:00Z");
   assert.equal(story.authorName, "Editor");
   assert.equal(getHomeStories([{ ...base, publishedAt: "invalid" }], "en")[0].date, undefined);
 });
