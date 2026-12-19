@@ -1,6 +1,7 @@
 import "server-only";
 import { createSign } from "node:crypto";
 import { unstable_cache } from "next/cache";
+import { aggregateArticleViews } from "@media/lib/article-list";
 
 type ServiceAccount = { client_email: string; private_key: string };
 type ReportRow = { dimensionValues?: { value: string }[]; metricValues?: { value: string }[] };
@@ -95,3 +96,26 @@ async function fetchRealtime() {
 // Cache aggregates only. Credentials and access tokens stay on the server.
 export const getAnalyticsReport = unstable_cache(fetchReport, ["asakai-ga4-overview-v2"], { revalidate: 900 });
 export const getAnalyticsRealtime = unstable_cache(fetchRealtime, ["asakai-ga4-realtime-v1"], { revalidate: 60 });
+
+
+// Article metrics aggregate both public locale URLs and ignore non-article pages.
+async function fetchArticleViews() {
+  const rows: { path: string; views: number }[] = [];
+  const limit = 10000;
+  for (let offset = 0; ; offset += limit) {
+    const result = await analyticsRequest("runReport", {
+      dateRanges: [{ startDate: jakartaDate(-29), endDate: jakartaDate(0) }],
+      dimensions: [{ name: "pagePath" }],
+      metrics: [{ name: "screenPageViews" }],
+      dimensionFilter: { filter: { fieldName: "pagePath", stringFilter: {
+        matchType: "FULL_REGEXP", value: "^/media/(id|en)/article/[^/]+/?$", caseSensitive: true,
+      } } },
+      orderBys: [{ dimension: { dimensionName: "pagePath" } }],
+      limit: String(limit), offset: String(offset),
+    }) as Report & { rowCount?: number };
+    for (const row of result.rows ?? []) rows.push({ path: dimension(row), views: metric(row) });
+    if ((result.rows?.length ?? 0) < limit || offset + limit >= (result.rowCount ?? Infinity)) break;
+  }
+  return aggregateArticleViews(rows);
+}
+export const getArticleViews = unstable_cache(fetchArticleViews, ["asakai-ga4-article-views-v1"], { revalidate: 900 });

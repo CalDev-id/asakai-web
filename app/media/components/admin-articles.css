@@ -4,3 +4,21 @@
 .media-site .admin-article-cell > div { min-width: 0; }
 .media-site .admin-article-thumbnail { width: 72px; height: 52px; flex: 0 0 72px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: #edf3f9; color: #8293a7; }
 .media-site .admin-article-thumbnail img { width: 100%; height: 100%; object-fit: cover; }
+.media-site .admin-article-filters { display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; padding:18px; margin:0 0 18px; border:1px solid #e1e6ee; border-radius:12px; background:#fff; }
+.media-site .admin-article-filters label { display:grid; gap:6px; min-width:130px; flex:1; color:#526276; font-size:12px; font-weight:650; }
+.media-site .admin-article-filters .admin-article-search { flex:2; min-width:190px; }
+.media-site .admin-article-filters .admin-input { width:100%; min-width:0; box-sizing:border-box; }
+.media-site .admin-article-filters .admin-button { flex:none; min-height:44px; }
+.media-site .admin-article-actions { display:flex; gap:8px; align-items:flex-start; }
+.media-site .admin-article-actions .admin-icon-link,.media-site .admin-article-delete { display:grid; place-items:center; width:34px; height:34px; border-radius:8px; }
+.media-site .admin-article-delete { border:1px solid #f3d7d5; background:#fff4f3; color:#b42318; cursor:pointer; }
+.media-site .admin-article-delete:hover { background:#fce1df; }
+.media-site .admin-article-delete:disabled { opacity:.5; cursor:wait; }
+.media-site .admin-article-views { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.media-site .admin-article-pagination { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px 0 6px; color:#526276; font-size:13px; }
+.media-site .admin-article-pagination > div,.media-site .admin-article-pagination label { display:flex; align-items:center; gap:10px; }
+.media-site .admin-article-pagination select { width:auto; min-height:36px; }
+.media-site .admin-article-pagination .admin-button { min-height:36px; padding:0 9px; }
+.media-site .admin-article-pagination .admin-button:disabled { opacity:.45; cursor:not-allowed; }
+.media-site .admin-article-analytics-note { color:#687587; font-size:12px; margin:8px 0; }
+@media(max-width:640px) { .media-site .admin-article-filters { padding:12px; } .media-site .admin-article-filters label { min-width:120px; } .media-site .admin-article-pagination > div { flex-wrap:wrap; } }
