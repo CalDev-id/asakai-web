@@ -1,6 +1,5 @@
 "use client";
 
-import { FolderOpen } from "lucide-react";
 import { CategoryManager } from "@media/components/category-manager";
 import { useAdminData } from "@media/lib/admin-data";
 import { AdminPageDataError, AdminPageDataLoading } from "@media/components/admin-data-loading";
@@ -26,8 +25,7 @@ export function AdminCategoriesClient() {
     <>
       <div className="admin-topline"><span className="admin-breadcrumb">Workspace / Kategori</span></div>
       <h1 className="admin-title">Kategori</h1>
-      <p className="admin-intro">Atur nama dan deskripsi kategori dalam Bahasa Indonesia dan English. Key internal tetap agar URL dan relasi artikel tidak berubah.</p>
-      <div className="admin-category-note"><FolderOpen size={16} /><span>V1 mengelola lima kategori utama. Penambahan atau penghapusan kategori belum diaktifkan agar struktur URL dan kategori artikel tetap konsisten.</span></div>
+      <p className="admin-intro">Kelola nama dan deskripsi kategori dalam dua bahasa.</p>
       <CategoryManager categories={data.categories} />
     </>
   );
