@@ -258,9 +258,20 @@
   .media-site .admin-shell:has(> .admin-sidebar[data-collapsed="true"]) {
     grid-template-columns: 76px minmax(0, 1fr);
   }
-  .media-site .admin-sidebar[data-collapsed="true"] { padding-inline: 10px; }
+  .media-site .admin-sidebar[data-collapsed="true"] { padding-inline: 10px; z-index: 2; }
   .media-site .admin-sidebar[data-collapsed="true"] .admin-brand {
-    flex-direction: column; gap: 12px; padding-inline: 0;
+    justify-content: center; padding-inline: 0;
+  }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-sidebar-toggle {
+    position: fixed; top: clamp(14px, 2vh, 24px); left: 88px; z-index: 1;
+    border-color: #d9e2ee; background: #fff; color: #375a78;
+    box-shadow: 0 2px 8px rgba(32,62,101,.08);
+  }
+  .media-site .admin-sidebar[data-collapsed="true"] .admin-sidebar-toggle:hover {
+    background: #eaf4fc; color: #126cba;
+  }
+  .media-site .admin-shell:has(> .admin-sidebar[data-collapsed="true"]) > .admin-main {
+    padding-left: max(58px, 4vw);
   }
   .media-site .admin-sidebar[data-collapsed="true"] .admin-wordmark-name,
   .media-site .admin-sidebar[data-collapsed="true"] .admin-wordmark-subtitle,
