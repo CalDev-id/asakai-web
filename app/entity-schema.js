@@ -4,11 +4,11 @@ export const websiteId = origin + "/#website";
 export const mediaOrganizationId = origin + "/media/#organization";
 
 export function brandEntityId(slug) {
-  return slug === "media" ? mediaOrganizationId : slug === "merch" ? origin + "/merch/#brand" : origin + "/id/brands/" + slug + "/#brand";
+  return slug === "media" ? mediaOrganizationId : slug === "merch" ? origin + "/merch/en/#brand" : origin + "/id/brands/" + slug + "/#brand";
 }
 
 export function brandEntity(brand, locale, description) {
-  const profileUrl = brand.slug === "merch" ? origin + "/merch/" : origin + "/id/brands/" + brand.slug + "/";
+  const profileUrl = brand.slug === "merch" ? origin + "/merch/en/" : origin + "/id/brands/" + brand.slug + "/";
   const planned = brand.status === "Direncanakan";
   const entity = {
     "@type": brand.slug === "media" ? "NewsMediaOrganization" : "Brand",
@@ -56,7 +56,7 @@ export function rootEntities(brands) {
 }
 
 export function brandProfileEntities(brand, locale, description) {
-  const url = brand.slug === "merch" ? origin + (locale === "id" ? "/id/merch/" : "/merch/") : origin + "/" + locale + "/brands/" + brand.slug + "/";
+  const url = brand.slug === "merch" ? origin + (locale === "id" ? "/merch/id/" : "/merch/en/") : origin + "/" + locale + "/brands/" + brand.slug + "/";
   const entity = brandEntity(brand, locale, description);
   return {
     "@context": "https://schema.org",
@@ -91,7 +91,7 @@ export function brandDirectoryEntities(brands, locale, descriptions) {
             "@type": "ListItem",
             position: index + 1,
             item: { "@id": brandEntityId(brand.slug) },
-            url: brand.slug === "merch" ? origin + (locale === "id" ? "/id/merch/" : "/merch/") : origin + "/" + locale + "/brands/" + brand.slug + "/",
+            url: brand.slug === "merch" ? origin + (locale === "id" ? "/merch/id/" : "/merch/en/") : origin + "/" + locale + "/brands/" + brand.slug + "/",
           })),
         },
       },

@@ -30,9 +30,9 @@ export default function sitemap() {
       priority: path === "/" ? 1 : path === "/brands/" ? 0.9 : 0.7,
       alternates: alternates(corporateUrl, path),
     }))),
-    ...["/merch/", "/id/merch/"].map((path) => ({
+    ...["/merch/en/", "/merch/id/"].map((path) => ({
       url: BASE + path, changeFrequency: "monthly", priority: 0.7,
-      alternates: { languages: { en: BASE + "/merch/", id: BASE + "/id/merch/", "x-default": BASE + "/merch/" } },
+      alternates: { languages: { en: BASE + "/merch/en/", id: BASE + "/merch/id/", "x-default": BASE + "/merch/en/" } },
     })),
     ...locales.flatMap((locale) => mediaPages.map((path) => ({
       url: mediaUrl(locale, path),

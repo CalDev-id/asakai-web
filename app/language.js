@@ -8,7 +8,7 @@ const idToEn={"Informasi anime, manga, hiburan, dan budaya pop Jepang.":"Anime, 
 export function translate(value,lang){return lang==="id"?(enToId[value]||value):(idToEn[value]||value)}
 export function LanguageProvider({children}){
  const pathname=usePathname();
- const routeLang=mediaLocale(pathname)||pathname?.match(/^\/(en|id)(?:\/|$)/)?.[1]||"en";
+ const routeLang=mediaLocale(pathname)||pathname?.match(/^\/merch\/(en|id)(?:\/|$)/)?.[1]||pathname?.match(/^\/(en|id)(?:\/|$)/)?.[1]||"en";
  const [lang,setLanguage]=useState(routeLang);
  useLayoutEffect(()=>{document.documentElement.lang=routeLang;setLanguage(routeLang);try{localStorage.setItem("asakai-language",routeLang)}catch{}},[routeLang]);
  function setLang(next){if(next!=="en"&&next!=="id")return;document.documentElement.lang=next;setLanguage(next);try{localStorage.setItem("asakai-language",next)}catch{}}
@@ -44,7 +44,7 @@ export function LanguageToggle(){
   }
   const withoutLocale=currentPath.replace(/^\/(?:en|id)(?=\/|$)/,"")||"/";
   const normalized=withoutLocale==="/"?"/":`${withoutLocale.replace(/\/+$/, "")}/`;
-  if (normalized === "/merch/") router.push(code === "id" ? "/id/merch/" : "/merch/");
+  if (/^\/merch(?:\/(?:en|id))?\/$/.test(normalized)) router.push("/merch/"+code+"/");
   else router.push(`/${code}${normalized}`);
   close();
  }

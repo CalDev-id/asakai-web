@@ -121,42 +121,62 @@
     },
     {
       "source": "/brands/merch",
-      "destination": "/merch/",
+      "destination": "/merch/en/",
       "statusCode": 301
     },
     {
       "source": "/brands/merch/",
-      "destination": "/merch/",
+      "destination": "/merch/en/",
       "statusCode": 301
     },
     {
       "source": "/en/brands/merch",
-      "destination": "/merch/",
+      "destination": "/merch/en/",
       "statusCode": 301
     },
     {
       "source": "/en/brands/merch/",
-      "destination": "/merch/",
+      "destination": "/merch/en/",
       "statusCode": 301
     },
     {
       "source": "/id/brands/merch",
-      "destination": "/id/merch/",
+      "destination": "/merch/id/",
       "statusCode": 301
     },
     {
       "source": "/id/brands/merch/",
-      "destination": "/id/merch/",
+      "destination": "/merch/id/",
       "statusCode": 301
     },
     {
       "source": "/en/merch",
-      "destination": "/merch/",
+      "destination": "/merch/en/",
       "statusCode": 301
     },
     {
       "source": "/en/merch/",
-      "destination": "/merch/",
+      "destination": "/merch/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/merch",
+      "destination": "/merch/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/merch/",
+      "destination": "/merch/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/id/merch",
+      "destination": "/merch/id/",
+      "statusCode": 301
+    },
+    {
+      "source": "/id/merch/",
+      "destination": "/merch/id/",
       "statusCode": 301
     }
   ],

@@ -1,3 +1,3 @@
-import {MerchPage,merchMetadata} from "../../merch/merch-page";
+import {MerchPage,merchMetadata} from "../merch-page";
 export const metadata=merchMetadata("id");
 export default function Page(){return <MerchPage locale="id"/>}
