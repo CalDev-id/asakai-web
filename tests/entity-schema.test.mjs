@@ -24,7 +24,7 @@ test("planned brands never claim active external platforms", () => {
     const entity=brandEntity(brand,"id","Planned initiative");
     assert.equal(entity["@type"],"Brand");
     assert.equal(entity.sameAs,undefined);
-    assert.equal(entity.url,"https://asakai.id/id/brands/"+brand.slug+"/");
+    assert.equal(entity.url,brand.slug==="merch"?"https://asakai.id/merch/":"https://asakai.id/id/brands/"+brand.slug+"/");
   }
 });
 test("social profiles belong to their own entity, not the parent", () => {

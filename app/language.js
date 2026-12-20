@@ -44,7 +44,8 @@ export function LanguageToggle(){
   }
   const withoutLocale=currentPath.replace(/^\/(?:en|id)(?=\/|$)/,"")||"/";
   const normalized=withoutLocale==="/"?"/":`${withoutLocale.replace(/\/+$/, "")}/`;
-  router.push(`/${code}${normalized}`);
+  if (normalized === "/merch/") router.push(code === "id" ? "/id/merch/" : "/merch/");
+  else router.push(`/${code}${normalized}`);
   close();
  }
  function key(e){

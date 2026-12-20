@@ -2,7 +2,7 @@ import { brands } from "./data";
 
 const BASE = "https://asakai.id";
 const locales = ["id", "en"];
-const corporatePages = ["/", "/about/", "/brands/", "/contact/", ...brands.map((brand) => "/brands/" + brand.slug + "/")];
+const corporatePages = ["/", "/about/", "/brands/", "/contact/", ...brands.filter((brand) => brand.slug !== "merch").map((brand) => "/brands/" + brand.slug + "/")];
 const mediaPages = ["about", "contact", "editorial-policy", "privacy-policy"];
 
 function corporateUrl(locale, path) {
@@ -30,6 +30,10 @@ export default function sitemap() {
       priority: path === "/" ? 1 : path === "/brands/" ? 0.9 : 0.7,
       alternates: alternates(corporateUrl, path),
     }))),
+    ...["/merch/", "/id/merch/"].map((path) => ({
+      url: BASE + path, changeFrequency: "monthly", priority: 0.7,
+      alternates: { languages: { en: BASE + "/merch/", id: BASE + "/id/merch/", "x-default": BASE + "/merch/" } },
+    })),
     ...locales.flatMap((locale) => mediaPages.map((path) => ({
       url: mediaUrl(locale, path),
       changeFrequency: "monthly",

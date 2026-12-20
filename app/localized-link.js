@@ -10,6 +10,7 @@ function localizedHref(href, lang) {
   let path = pathname.replace(/^\/(?:en|id)(?=\/|$)/, "") || "/";
   if (!path.startsWith("/")) path = "/" + path;
   if (path !== "/" && !path.endsWith("/")) path += "/";
+  if (path === "/brands/merch/" || path === "/merch/") return (lang === "id" ? "/id/merch/" : "/merch/") + suffix;
   return `/${lang}${path}${suffix}`;
 }
 
