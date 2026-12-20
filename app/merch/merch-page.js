@@ -1,4 +1,5 @@
 import "./merch.css";
+import Catalog from "./catalog";
 import {brandSeoContent} from "../brand-content";
 import {brands} from "../data";
 import {createPageMetadata} from "../seo";
@@ -52,7 +53,7 @@ export function MerchPage({locale="en"}) {
       <div className="merch-kicker"><span/>{t.eyebrow}</div>
       <h1>{t.title}<br/><em>{t.titleAccent}</em></h1>
       <p>{t.intro}</p>
-      <div className="merch-actions"><a className="merch-btn merch-btn-primary" href="#merch-story">{t.explore}<span aria-hidden="true">↘</span></a><span className="merch-status"><i/>{t.coming}</span></div>
+      <div className="merch-actions"><a className="merch-btn merch-btn-primary" href="#catalog">{locale==="id"?"Lihat koleksi":"Explore collection"}<span aria-hidden="true">↘</span></a><span className="merch-status"><i/>{t.coming}</span></div>
      </div>
      <div className="merch-visual">
       <img className="merch-concept" src="/merch/concept.webp" alt="" />
@@ -62,6 +63,7 @@ export function MerchPage({locale="en"}) {
     </div>
     <div className="wrap merch-scroll"><span>ASAKAI MERCH / 01</span><span>ANIME · STREETWEAR · COMMUNITY</span></div>
    </section>
+   <Catalog locale={locale}/>
    <section className="wrap merch-story" id="merch-story">
     <div><div className="merch-overline">{t.first}</div><h2>{t.heading}<br/><em>{t.headingAccent}</em></h2></div>
     <p>{t.description}</p>
