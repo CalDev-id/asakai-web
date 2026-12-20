@@ -163,7 +163,7 @@ export const brandSeoContent = {
   "merch": {
     "id": {
       "title": "Asakai Merch: Merchandise Anime & Streetwear",
-      "description": "Asakai Merch adalah inisiatif merchandise dan streetwear bertema anime yang sedang direncanakan.",
+      "description": "Asakai Merch menghadirkan koleksi desain streetwear yang terinspirasi anime dan budaya kreatif.",
       "keywords": [
         "merchandise anime",
         "streetwear anime",
@@ -178,7 +178,7 @@ export const brandSeoContent = {
     },
     "en": {
       "title": "Asakai Merch: Anime Merchandise & Streetwear",
-      "description": "Asakai Merch is a planned anime-inspired merchandise and streetwear initiative within the Asakai ecosystem.",
+      "description": "Asakai Merch showcases streetwear designs inspired by anime and creative culture.",
       "keywords": [
         "anime merchandise",
         "anime streetwear",
