@@ -1,3 +1,5 @@
+import { ExternalArticleImage, ArticleYoutube } from "./article-multimedia";
+import { safeExternalImage, safeYoutubeId } from "@media/lib/article-media";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
@@ -87,6 +89,18 @@ function renderNode(node: unknown, key: string): ReactNode {
       return <hr key={key} />;
     case "hardBreak":
       return <br key={key} />;
+    case "externalImage": {
+      const attrs = isRecord(node.attrs) ? node.attrs : {};
+      const src = safeExternalImage(attrs.src);
+      if (!src) return null;
+      const dim = (v: unknown) => typeof v === "number" && Number.isInteger(v) && v >= 320 && v <= 16000 ? v : 1200;
+      return <ExternalArticleImage key={key} src={src} alt={typeof attrs.alt === "string" ? attrs.alt.slice(0,220) : ""} title={typeof attrs.title === "string" ? attrs.title.slice(0,220) : ""} width={dim(attrs.width)} height={dim(attrs.height)} />;
+    }
+    case "youtube": {
+      const attrs = isRecord(node.attrs) ? node.attrs : {};
+      const videoId = safeYoutubeId(attrs.videoId);
+      return videoId ? <ArticleYoutube key={key} videoId={videoId} title={typeof attrs.title === "string" ? attrs.title.slice(0,220) : ""} /> : null;
+    }
     case "image": {
       const attrs = isRecord(node.attrs) ? node.attrs : {};
       const src = safeMediaSrc(attrs.src);

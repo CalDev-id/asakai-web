@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { EditorContent, useEditor, type JSONContent } from "@tiptap/react";
+import { Node } from "@tiptap/core";
+import { safeExternalImage, safeYoutubeId } from "@media/lib/article-media";
 import { StarterKit } from "@tiptap/starter-kit";
 import { Image } from "@tiptap/extension-image";
 import { Placeholder } from "@tiptap/extension-placeholder";
@@ -24,6 +26,16 @@ import {
   Undo2,
 } from "lucide-react";
 
+const ExternalImage = Node.create({
+  name: "externalImage", group: "block", atom: true, draggable: true,
+  addAttributes() { return { src: { default: "" }, alt: { default: "" }, title: { default: "" }, width: { default: 1200 }, height: { default: 800 } }; },
+  renderHTML({ node }) { const src = safeExternalImage(node.attrs.src); return src ? ["img", { src, alt: node.attrs.alt, title: node.attrs.title, loading: "lazy", style: "max-width:100%;height:auto", "data-external-image": "true" }] : ["div", {}, "Image unavailable"]; },
+});
+const Youtube = Node.create({
+  name: "youtube", group: "block", atom: true, draggable: true,
+  addAttributes() { return { videoId: { default: "" }, title: { default: "" } }; },
+  renderHTML({ node }) { const id = safeYoutubeId(node.attrs.videoId); return ["div", { "data-youtube": id || "", style: "border:1px solid currentColor;padding:12px;border-radius:8px" }, id ? "YouTube: " + (node.attrs.title || id) : "Video unavailable"]; },
+});
 const EMPTY_DOCUMENT: JSONContent = {
   type: "doc",
   content: [{ type: "paragraph" }],
@@ -47,6 +59,8 @@ export function RichTextEditor({
     immediatelyRender: false,
     extensions: [
       StarterKit,
+      ExternalImage,
+      Youtube,
       Image.configure({ allowBase64: false }),
       Placeholder.configure({ placeholder }),
     ],
