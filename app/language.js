@@ -44,7 +44,8 @@ export function LanguageToggle(){
   }
   const withoutLocale=currentPath.replace(/^\/(?:en|id)(?=\/|$)/,"")||"/";
   const normalized=withoutLocale==="/"?"/":`${withoutLocale.replace(/\/+$/, "")}/`;
-  if (/^\/merch(?:\/(?:en|id))?\/$/.test(normalized)) router.push("/merch/"+code+"/");
+  if (/^\/merch\/(?:en|id)(?:\/|$)/.test(normalized)) router.push(normalized.replace(/^\/merch\/(?:en|id)(?=\/)/, "/merch/"+code));
+  else if (normalized === "/merch/") router.push("/merch/"+code+"/");
   else router.push(`/${code}${normalized}`);
   close();
  }
