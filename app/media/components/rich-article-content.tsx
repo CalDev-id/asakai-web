@@ -71,7 +71,7 @@ function renderChildren(content: unknown[], key: string): ReactNode[] {
       }
       const rendered = group.map((node, index) => renderNode(node, key + "-media-" + index));
       out.push(group.length > 1
-        ? <div key={key + "-media-grid-" + i} className={"rich-article-media-grid media-count-" + Math.min(group.length, 3)}>{rendered}</div>
+        ? <div key={key + "-media-grid-" + i} className={"rich-article-media-grid media-count-" + Math.min(group.length, 6)}>{rendered}</div>
         : rendered[0]);
       continue;
     }
