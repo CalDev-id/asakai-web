@@ -320,6 +320,7 @@
 .media-site .rich-editor .tiptap p.is-editor-empty:first-child::before { float: left; height: 0; color: #a1a8b5; content: attr(data-placeholder); pointer-events: none; }
 .media-site .rich-editor-footer { display: flex; justify-content: space-between; padding: 9px 13px; border-top: 1px solid #edf0f4; color: #8a93a3; font-size: 9px; }
 .media-site .rich-article-content { color: #30394b; font-size: 15px; line-height: 1.95; }
+.media-site .rich-article-content img { display: block; width: auto; max-width: 100%; max-height: 620px; height: auto; object-fit: contain; margin: 24px auto; border-radius: 9px; }
 .media-site .rich-article-content p { margin: 0 0 20px; }
 .media-site .rich-article-content h2 { margin: 38px 0 14px; color: #20283a; font-family: Georgia,serif; font-size: 28px; font-weight: 600; line-height: 1.25; }
 .media-site .rich-article-content h3 { margin: 28px 0 12px; color: #20283a; font-size: 20px; font-weight: 700; }
