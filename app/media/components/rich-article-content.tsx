@@ -56,11 +56,38 @@ function renderMarks(content: ReactNode, marks: unknown): ReactNode {
   }, content);
 }
 
+function renderChildren(content: unknown[], key: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  let i = 0;
+  while (i < content.length) {
+    const item = content[i];
+    if (isRecord(item) && item.type === "externalImage") {
+      const group: unknown[] = [];
+      while (i < content.length) {
+        const next = content[i];
+        if (!isRecord(next) || next.type !== "externalImage") break;
+        group.push(next);
+        i += 1;
+      }
+      const rendered = group.map((node, index) => renderNode(node, key + "-media-" + index));
+      out.push(group.length > 1
+        ? <div key={key + "-media-grid-" + i} className={"rich-article-media-grid media-count-" + Math.min(group.length, 3)}>{rendered}</div>
+        : rendered[0]);
+      continue;
+    }
+    out.push(renderNode(item, key + "-" + i));
+    i += 1;
+  }
+  return out;
+}
+
 function renderNode(node: unknown, key: string): ReactNode {
   if (!isRecord(node) || typeof node.type !== "string") return null;
 
   const children = Array.isArray(node.content)
-    ? node.content.map((child, index) => renderNode(child, key + "-" + index))
+    ? node.type === "doc"
+      ? renderChildren(node.content, key)
+      : node.content.map((child, index) => renderNode(child, key + "-" + index))
     : [];
 
   switch (node.type) {
