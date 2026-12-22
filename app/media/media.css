@@ -328,7 +328,7 @@
 .media-site .rich-article-media-grid.media-count-5,
 .media-site .rich-article-media-grid.media-count-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .media-site .rich-article-media-grid .rich-article-image { min-width: 0; margin: 0; }
-.media-site .rich-article-media-grid img { width: 100%; height: 360px; max-height: 360px; object-fit: contain; margin: 0; background: #f7f8fb; }
+.media-site .rich-article-media-grid img { width: 100%; height: 360px; max-height: 360px; object-fit: contain; margin: 0; background: transparent; }
 @media (max-width: 760px) { .media-site .rich-article-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .media-site .rich-article-media-grid img { height: 260px; max-height: 260px; } }
 
 .media-site .rich-article-content p { margin: 0 0 20px; }
