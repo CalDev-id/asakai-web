@@ -35,6 +35,14 @@
 .media-site .media-public .article-reader .reader-meta span {
   display: inline-flex; align-items: center; gap: 6px;
 }
+.media-site .media-public .article-reader .reader-meta .reader-source-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted); text-decoration: none;
+}
+.media-site .media-public .article-reader .reader-meta .reader-source-icon:hover,
+.media-site .media-public .article-reader .reader-meta .reader-source-icon:focus-visible {
+  color: var(--accent);
+}
 .media-site .media-public .article-reader .reader-cover {
   margin: 0; overflow: hidden; border-radius: 12px; background: var(--surface);
 }

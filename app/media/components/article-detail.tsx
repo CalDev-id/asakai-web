@@ -49,6 +49,10 @@ export function ArticleDetail({
             {article.excerpt && <p className="reader-excerpt">{article.excerpt}</p>}
             <div className="reader-meta">
               {article.authorName && <span><UserRound size={16} aria-hidden="true" />{article.authorName}</span>}
+              {article.sources.map(source => <a key={source.url} className="reader-source-icon" href={source.url}
+                target="_blank" rel="noopener noreferrer" aria-label={source.label} title={source.label}>
+                <ExternalLink size={16} aria-hidden="true" />
+              </a>)}
               {published && <span><CalendarDays size={16} aria-hidden="true" /><time dateTime={published}>{formatPublicationDate(published, locale)}</time></span>}
             </div>
           </header>
@@ -66,12 +70,6 @@ export function ArticleDetail({
                 </section>
               ))}
             {updated && <p className="reader-updated"><time dateTime={updated}>{id ? "Diperbarui" : "Updated"} {formatPublicationDate(updated, locale)}</time></p>}
-            {article.sources.length > 0 && <aside className="reader-sources">
-              <h2>{id ? "Sumber" : "Sources"}</h2>
-              <ul>{article.sources.map(source => <li key={source.url}>
-                <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<ExternalLink size={14} aria-hidden="true" /></a>
-              </li>)}</ul>
-            </aside>}
             <Link className="reader-back" href={"/" + locale + "/news"}><ArrowLeft size={16} />{id ? "Kembali ke berita" : "Back to news"}</Link>
           </div>
         </article>
