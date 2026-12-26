@@ -8,7 +8,7 @@ const hero=main.querySelector(".hero");let stopOrbit=()=>{};
 if(hero){
  const layer=hero.querySelector(".orbit-layer"),items=[...hero.querySelectorAll(".orbit")];
  if(layer&&items.length){
-  let frame=0,start=0,splitStart=null,finalStart=null;
+  let frame=0,start=0,splitStart=null,finalStart=null,layout=null;
   const content=hero.querySelector(".hero-content"),subtitle=content?.querySelector(":scope > p"),actions=content?.querySelector(":scope > .actions");
   const easeOut=t=>1-Math.pow(1-t,3);
   const clamp=t=>Math.max(0,Math.min(1,t));
@@ -23,29 +23,26 @@ if(hero){
    // One shared start signal for the subtitle, both buttons and brand retreat.
    if(splitStart===null&&content?.dataset.headlinePhase==="final"&&subtitle&&actions){
     if(finalStart===null)finalStart=now;
-    const headline=content.querySelector(".hero-type");
-    const matrix=headline?getComputedStyle(headline).transform:"none";
-    const shift=matrix==="none"?0:new DOMMatrixReadOnly(matrix).m42;
-    if(Math.abs(shift)<.5||now-finalStart>=500){
+    if(now-finalStart>=500){
      splitStart=now;
      content.dataset.heroReveal="true";
     }
    }
    const split=splitStart===null?0:easeOut(clamp((now-splitStart)/950));
-   // One true circle with equally spaced brand positions.
-   // Sort by final bearing so the retreat doesn't make adjacent paths cross.
-   // Reference proportions: a wide ring around the headline, not a tight cluster.
-   const headlineWidth=content?.querySelector(".typewriter-first")?.offsetWidth||w*.65;
-   const radius=mobile?Math.min(132,w*.34,h*.26):Math.min(280,w*.30,h*.36,Math.max(215,headlineWidth*.27));
-   const orbitSize=mobile?Math.min(60,radius*.46):Math.min(104,radius*.42);
-   const positions=items.map(el=>({el,fx:el.offsetLeft+el.offsetWidth/2,fy:el.offsetTop+el.offsetHeight/2}));
-   positions.sort((a,b)=>Math.atan2(a.fy-cy,a.fx-cx)-Math.atan2(b.fy-cy,b.fx-cx));
-   const step=Math.PI*2/positions.length;
-   const firstAngle=-Math.PI/2-step;
-   positions.forEach(({el,fx,fy},i)=>{
+   if(!layout){
+    // Measure the orbit geometry once; repeated layout reads caused animation jank.
+    const headlineWidth=content?.querySelector(".typewriter-first")?.offsetWidth||w*.65;
+    const radius=mobile?Math.min(132,w*.34,h*.26):Math.min(280,w*.30,h*.36,Math.max(215,headlineWidth*.27));
+    const orbitSize=mobile?Math.min(60,radius*.46):Math.min(104,radius*.42);
+    const positions=items.map(el=>({el,fx:el.offsetLeft+el.offsetWidth/2,fy:el.offsetTop+el.offsetHeight/2,ow:el.offsetWidth}));
+    positions.sort((a,b)=>Math.atan2(a.fy-cy,a.fx-cx)-Math.atan2(b.fy-cy,b.fx-cx));
+    layout={cx,cy,radius,orbitSize,positions,firstAngle:-Math.PI/2-(Math.PI*2/positions.length)};
+   }
+   const {radius,orbitSize,positions,firstAngle}=layout;
+   positions.forEach(({el,fx,fy,ow},i)=>{
     const a=firstAngle+i*Math.PI*2/positions.length-(1-spin)*Math.PI*2;
     const x=cx+Math.cos(a)*radius*spawn,y=cy+Math.sin(a)*radius*spawn;
-    const orbitScale=orbitSize/el.offsetWidth;
+    const orbitScale=orbitSize/ow;
     const px=x+(fx-x)*split,py=y+(fy-y)*split,scale=.04+(orbitScale-.04)*spawn+(1-orbitScale)*split;
     el.style.transform="translate3d("+(px-fx)+"px,"+(py-fy)+"px,0) scale("+scale+")";
     el.style.opacity=String(clamp(ms/280));
